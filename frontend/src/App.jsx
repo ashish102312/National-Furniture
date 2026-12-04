@@ -1,0 +1,82 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Furniture from './pages/Furniture';
+import ProductDetails from './pages/ProductDetails';
+import DesignServices from './pages/DesignServices';
+import Collections from './pages/Collections';
+import Journal from './pages/Journal';
+import ArticleDetails from './pages/ArticleDetails';
+import OurStory from './pages/OurStory';
+import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
+import NotFound from './pages/NotFound';
+import AdminLogin from './pages/admin/AdminLogin';
+import AdminLayout from './pages/admin/AdminLayout';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminProducts from './pages/admin/AdminProducts';
+import AdminCategories from './pages/admin/AdminCategories';
+import AdminEnquiries from './pages/admin/AdminEnquiries';
+import AdminNewsletter from './pages/admin/AdminNewsletter';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
+  return null;
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Routes>
+          {/* Admin routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="categories" element={<AdminCategories />} />
+            <Route path="enquiries" element={<AdminEnquiries />} />
+            <Route path="newsletter" element={<AdminNewsletter />} />
+          </Route>
+
+          {/* Public storefront routes */}
+          <Route
+            path="*"
+            element={
+              <Layout>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/furniture" element={<Furniture />} />
+                  <Route path="/furniture/:slug" element={<ProductDetails />} />
+                  <Route path="/design-services" element={<DesignServices />} />
+                  <Route path="/collections" element={<Collections />} />
+                  <Route path="/journal" element={<Journal />} />
+                  <Route path="/journal/:slug" element={<ArticleDetails />} />
+                  <Route path="/our-story" element={<OurStory />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Layout>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

@@ -1,0 +1,161 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pause, Play } from 'lucide-react';
+
+const Scene = lazy(() => import('./WorkshopScene.jsx'));
+
+const STAGES = [
+  'Timber arrives',
+  'Measured & cut',
+  'Frame assembled',
+  'Upholstered',
+  'Finishing touches',
+  'Ready for your home',
+];
+const STARTS = [0, 3, 8.5, 15, 21, 25];
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+export default function Hero3D() {
+  const box = useRef(null);
+  const paused = useRef(false);
+  const jump = useRef(null);
+  const [visible, setVisible] = useState(true);
+  const [stage, setStage] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [gl, setGl] = useState(true);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setGl(hasWebGL());
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const h = (e) => setReduced(e.matches);
+    mq.addEventListener?.('change', h);
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.05 });
+    if (box.current) io.observe(box.current);
+    const vis = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', vis);
+    return () => {
+      io.disconnect();
+      mq.removeEventListener?.('change', h);
+      document.removeEventListener('visibilitychange', vis);
+    };
+  }, []);
+
+  const toggle = () => {
+    paused.current = !paused.current;
+    setIsPaused(paused.current);
+  };
+
+  return (
+    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_40%,#FBF3E3_0%,#F0E3CC_55%,#E4D2B3_100%)] border-b border-line">
+      <div className="wrap grid min-h-[calc(100svh-6.5rem)] items-center gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-6">
+        <div className="relative z-10 max-w-xl">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm font-medium text-teak">Est. 1998 · Bengaluru &amp; Hyderabad</p>
+            <span className="px-3 py-0.5 rounded-full border border-teak/30 bg-paper/80 text-[11px] font-medium tracking-wider text-ink">
+              Code: PRIVILEGE15
+            </span>
+          </div>
+
+          <h1 className="h-xl mt-4 text-ink">
+            Crafted for Comfort. Designed for Life.
+          </h1>
+
+          <p className="mt-5 max-w-md text-lg text-mute leading-relaxed">
+            Handcrafted luxury furniture in seasoned teak, white oak and Italian leather, built by
+            master craftsmen and made to be lived in for generations.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/furniture" className="btn-dark">
+              Explore Collection
+            </Link>
+            <Link to="/our-story" className="btn-line">
+              Discover Our Craftsmanship
+            </Link>
+          </div>
+
+          <p className="mt-8 text-sm text-mute" aria-live="polite">
+            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-teak align-middle" />
+            Now: <span className="font-medium text-ink">{STAGES[stage]}</span>
+          </p>
+        </div>
+
+        <div ref={box} className="relative h-[420px] sm:h-[520px] lg:h-[min(680px,78svh)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[8%] bottom-[4%] h-[18%] rounded-[50%] bg-[#5A3720]/25 blur-2xl"
+          />
+          {gl ? (
+            <Suspense
+              fallback={
+                <div
+                  className="absolute inset-0 grid place-items-center text-sm text-mute"
+                  role="status"
+                >
+                  Setting up the workshop…
+                </div>
+              }
+            >
+              <Scene
+                reduced={reduced}
+                paused={paused}
+                jump={jump}
+                visible={visible}
+                onStage={(s) => setStage(s)}
+              />
+            </Suspense>
+          ) : (
+            <div className="absolute inset-0 grid place-items-center p-6 text-center text-mute">
+              3D view is not supported on this device. Browse the collection to see our furniture.
+            </div>
+          )}
+
+          <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-2 px-3 pb-2 sm:justify-between">
+            <ol
+              className="flex flex-wrap gap-1.5 rounded-full bg-paper/75 backdrop-blur-sm border border-line/80 px-3 py-2"
+              aria-label="Build steps"
+            >
+              {STAGES.map((s, i) => (
+                <li key={s}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      jump.current = STARTS[i];
+                      setStage(i);
+                    }}
+                    aria-label={`Jump to step ${i + 1}: ${s}`}
+                    aria-current={i === stage}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === stage ? 'w-10 bg-teak' : 'w-5 bg-ink/25 hover:bg-ink/50'
+                    }`}
+                  />
+                </li>
+              ))}
+            </ol>
+            {!reduced && (
+              <button
+                type="button"
+                onClick={toggle}
+                className="flex items-center gap-1.5 rounded-full bg-paper/80 backdrop-blur-sm border border-line px-3.5 py-1.5 text-xs text-mute hover:text-ink transition-colors"
+                aria-pressed={isPaused}
+              >
+                {isPaused ? <Play size={13} /> : <Pause size={13} />}
+                <span>{isPaused ? 'Play animation' : 'Pause animation'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F3EA;
+    color: #26231F;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8B5E3C;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink text-paper hover:bg-teak shadow-sm;
+  }
+
+  .btn-line {
+    @apply btn border border-ink/35 bg-paper/70 hover:border-ink hover:bg-ink hover:text-paper;
+  }
+}
+
+@layer utilities {
+  .h-xl,
+  .heading-hero {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2.25rem, 5.2vw, 4.4rem);
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .h-lg,
+  .heading-section {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    line-height: 1.12;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .tabular-price {
+    font-variant-numeric: tabular-nums;
+  }
+}
