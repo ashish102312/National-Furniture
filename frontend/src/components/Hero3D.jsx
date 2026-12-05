@@ -56,17 +56,23 @@ export default function Hero3D() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_70%_40%,#FBF3E3_0%,#F0E3CC_55%,#E4D2B3_100%)] border-b border-line">
+    <section className="relative isolate overflow-hidden -mt-16 pt-16 bg-[radial-gradient(ellipse_at_70%_40%,#FBF3E3_0%,#F0E3CC_55%,#E4D2B3_100%)] border-b border-line">
+      <video
+        src={`${import.meta.env.BASE_URL}hero-bg.mp4`}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover blur-[3px] scale-105"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-ivory/65"
+        aria-hidden="true"
+      />
       <div className="wrap grid min-h-[calc(100svh-6.5rem)] items-center gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-6">
         <div className="relative z-10 max-w-xl">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-medium text-teak">Est. 1998 · Bengaluru &amp; Hyderabad</p>
-            <span className="px-3 py-0.5 rounded-full border border-teak/30 bg-paper/80 text-[11px] font-medium tracking-wider text-ink">
-              Code: PRIVILEGE15
-            </span>
-          </div>
-
-          <h1 className="h-xl mt-4 text-ink">
+          <h1 className="h-xl text-ink">
             Crafted for Comfort. Designed for Life.
           </h1>
 
@@ -90,7 +96,7 @@ export default function Hero3D() {
           </p>
         </div>
 
-        <div ref={box} className="relative h-[420px] sm:h-[520px] lg:h-[min(680px,78svh)]">
+        <div ref={box} className="relative h-[420px] sm:h-[520px] lg:h-[min(680px,78svh)] w-full lg:ml-auto lg:translate-x-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-[8%] bottom-[4%] h-[18%] rounded-[50%] bg-[#5A3720]/25 blur-2xl"
@@ -122,7 +128,7 @@ export default function Hero3D() {
 
           <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-2 px-3 pb-2 sm:justify-between">
             <ol
-              className="flex flex-wrap gap-1.5 rounded-full bg-paper/75 backdrop-blur-sm border border-line/80 px-3 py-2"
+              className="flex flex-wrap gap-1.5 rounded-none bg-paper/75 backdrop-blur-sm border border-line/80 px-3 py-2"
               aria-label="Build steps"
             >
               {STAGES.map((s, i) => (
@@ -146,7 +152,7 @@ export default function Hero3D() {
               <button
                 type="button"
                 onClick={toggle}
-                className="flex items-center gap-1.5 rounded-full bg-paper/80 backdrop-blur-sm border border-line px-3.5 py-1.5 text-xs text-mute hover:text-ink transition-colors"
+                className="flex w-36 items-center justify-center gap-1.5 rounded-none bg-paper/80 backdrop-blur-sm border border-line px-3.5 py-1.5 text-xs text-mute hover:text-ink transition-all origin-center"
                 aria-pressed={isPaused}
               >
                 {isPaused ? <Play size={13} /> : <Pause size={13} />}
