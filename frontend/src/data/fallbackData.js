@@ -51,220 +51,1637 @@ export const FALLBACK_CATEGORIES = [
 
 export const FALLBACK_PRODUCTS = [
   {
-    _id: 'prod-1',
-    name: 'Indiranagar Modular Linen Sofa',
-    slug: 'indiranagar-modular-linen-sofa',
-    sku: 'NFI-SOF-001',
-    category: { name: 'Sofas & Seating', slug: 'sofas-seating' },
-    collection: 'Bengaluru Courtyard Living',
-    shortDescription: 'Deep-seated four-piece modular lounge in Belgian flax linen over a kiln-dried teak plinth.',
-    description: 'Proportioned for generous living rooms, the Indiranagar Modular Sofa pairs mortise-and-tenon seasoned teak framing with removable Belgian flax-linen slipcovers.',
-    price: 245000,
-    compareAtPrice: 275000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80', alt: 'Indiranagar Modular Linen Sofa', isPrimary: true }],
-    materials: ['Kiln-Dried Teak', 'Belgian Flax Linen'],
-    dimensions: '310 cm (W) × 104 cm (D) × 78 cm (H)',
-    finishOptions: ['Warm Oat Linen / Natural Teak', 'Stone Bouclé / Smoked Teak'],
-    stockStatus: 'made-to-order',
-    featured: true,
+    "_id": "prod-1",
+    "name": "Webster 48 Pair Shoe Rack in Sheesham Finish",
+    "slug": "webster-48-pair-shoe-rack-in-sheesham-finish-8701322",
+    "sku": "NFI-LIV-001",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Webster 48 Pair Shoe Rack in Sheesham Finish crafted in Engineered Wood.",
+    "description": "Webster 48 Pair Shoe Rack in Sheesham Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 22999,
+    "compareAtPrice": 33399,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Webster 48 Pair Shoe Rack in Sheesham Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
   },
   {
-    _id: 'prod-2',
-    name: 'Nizamabad Saddle Leather Armchair',
-    slug: 'nizamabad-saddle-leather-armchair',
-    sku: 'NFI-SOF-002',
-    category: { name: 'Sofas & Seating', slug: 'sofas-seating' },
-    collection: 'Deccan Atelier Editions',
-    shortDescription: 'Hand-stitched full-grain Italian saddle leather slung across sculpted solid teak armrests.',
-    price: 98000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80', alt: 'Nizamabad Saddle Leather Armchair', isPrimary: true }],
-    materials: ['Full-Grain Italian Leather', 'Seasoned Nilambur Teak'],
-    dimensions: '76 cm (W) × 84 cm (D) × 79 cm (H)',
-    finishOptions: ['Cognac Saddle / Natural Teak'],
-    stockStatus: 'in-stock',
-    featured: true,
+    "_id": "prod-2",
+    "name": "Dyson Abstract Metal Coffee Table In Teak Finish",
+    "slug": "dyson-abstract-metal-coffee-table-in-teak-finish-7518967-9420695",
+    "sku": "NFI-LIV-002",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Dyson Abstract Metal Coffee Table In Teak Finish crafted in Metal.",
+    "description": "Dyson Abstract Metal Coffee Table In Teak Finish — handcrafted by National Furniture & Interiors in Metal. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 6999,
+    "compareAtPrice": 11999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Dyson Abstract Metal Coffee Table In Teak Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Metal"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
   },
   {
-    _id: 'prod-3',
-    name: 'Malabar Cane & Teak Credenza',
-    slug: 'malabar-cane-teak-credenza',
-    sku: 'NFI-LIV-003',
-    category: { name: 'Living & Storage', slug: 'living-storage' },
-    collection: 'The Malabar Heritage Edit',
-    shortDescription: 'Architectural sideboard featuring hand-woven rattan shutters and solid brass pulls.',
-    price: 138000,
-    compareAtPrice: 154000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80', alt: 'Malabar Cane & Teak Credenza', isPrimary: true }],
-    materials: ['Kiln-Dried Teak', 'Hand-Woven Natural Cane'],
-    dimensions: '195 cm (W) × 48 cm (D) × 76 cm (H)',
-    finishOptions: ['Honey Teak / Natural Cane'],
-    stockStatus: 'made-to-order',
-    featured: true,
+    "_id": "prod-3",
+    "name": "Quinn Rectangular Solid Wood Coffee Table In Danish Walnut Finish",
+    "slug": "quinn-rectangular-solid-wood-coffee-table-in-danish-walnut-finish-8340209",
+    "sku": "NFI-LIV-003",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Quinn Rectangular Solid Wood Coffee Table In Danish Walnut Finish crafted in Solid Wood.",
+    "description": "Quinn Rectangular Solid Wood Coffee Table In Danish Walnut Finish — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 14999,
+    "compareAtPrice": 19999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Quinn Rectangular Solid Wood Coffee Table In Danish Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
   },
   {
-    _id: 'prod-4',
-    name: 'Hampi Monolith Dining Table',
-    slug: 'hampi-monolith-dining-table',
-    sku: 'NFI-DIN-004',
-    category: { name: 'Dining & Tables', slug: 'dining-tables' },
-    collection: 'Deccan Atelier Editions',
-    shortDescription: 'Eight-seater solid teak slab dining table anchored by chamfered architectural pillar legs.',
-    price: 185000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1200&q=80', alt: 'Hampi Monolith Dining Table', isPrimary: true }],
-    materials: ['Book-Matched Solid Teak'],
-    dimensions: '240 cm (L) × 105 cm (W) × 75 cm (H)',
-    finishOptions: ['Raw Matte Teak', 'Warm Amber Oil'],
-    stockStatus: 'made-to-order',
-    featured: true,
+    "_id": "prod-4",
+    "name": "Kevin Engineered Wood Study Table in Classic Walnut Finish",
+    "slug": "kevin-engineered-wood-study-table-in-classic-walnut-finish-7519500-9420853",
+    "sku": "NFI-STU-004",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Kevin Engineered Wood Study Table in Classic Walnut Finish crafted in Engineered Wood.",
+    "description": "Kevin Engineered Wood Study Table in Classic Walnut Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 2999,
+    "compareAtPrice": 5299,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Kevin Engineered Wood Study Table in Classic Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
   },
   {
-    _id: 'prod-5',
-    name: 'Coorg Canopy Platform Bed',
-    slug: 'coorg-canopy-platform-bed',
-    sku: 'NFI-BED-005',
-    category: { name: 'Beds & Bedroom', slug: 'beds-bedroom' },
-    collection: 'The Malabar Heritage Edit',
-    shortDescription: 'Low-profile king bed with softly upholstered linen headboard and floating teak perimeter.',
-    price: 164000,
-    compareAtPrice: 182000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=1200&q=80', alt: 'Coorg Canopy Platform Bed', isPrimary: true }],
-    materials: ['Kiln-Dried Teak', 'Heavyweight Cotton-Linen'],
-    dimensions: '215 cm (L) × 198 cm (W) × 105 cm (H)',
-    finishOptions: ['Natural Teak / Chalk Linen'],
-    stockStatus: 'made-to-order',
-    featured: true,
+    "_id": "prod-5",
+    "name": "Fidora Solid Wood Study Table in Teak Finish",
+    "slug": "fidora-study-table-finish-teak-8115735",
+    "sku": "NFI-STU-005",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Fidora Solid Wood Study Table in Teak Finish crafted in Solid Wood.",
+    "description": "Fidora Solid Wood Study Table in Teak Finish — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 18999,
+    "compareAtPrice": 34899,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Fidora Solid Wood Study Table in Teak Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
   },
   {
-    _id: 'prod-6',
-    name: 'Jubilee Executive Writing Desk',
-    slug: 'jubilee-executive-writing-desk',
-    sku: 'NFI-STU-006',
-    category: { name: 'Study & Office', slug: 'study-office' },
-    collection: 'Deccan Atelier Editions',
-    shortDescription: 'Refined study desk with saddle-leather inlay blotter, concealed cable channel, and brass legs.',
-    price: 129000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=80', alt: 'Jubilee Executive Writing Desk', isPrimary: true }],
-    materials: ['American White Oak & Teak', 'Italian Leather Inlay'],
-    dimensions: '175 cm (W) × 80 cm (D) × 75 cm (H)',
-    finishOptions: ['Smoked Oak / Espresso Leather'],
-    stockStatus: 'limited',
-    featured: true,
+    "_id": "prod-6",
+    "name": "Austen Compact Desk in Two Tone Finish",
+    "slug": "austen-compact-desk-finish-two-tone-amber-walnut-and-mahogany-8425970",
+    "sku": "NFI-STU-006",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Austen Compact Desk in Two Tone Finish crafted in Solid Wood.",
+    "description": "Austen Compact Desk in Two Tone Finish — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 10999,
+    "compareAtPrice": 17899,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Austen Compact Desk in Two Tone Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
   },
   {
-    _id: 'prod-7',
-    name: 'Kovalam Veranda Teak Daybed',
-    slug: 'kovalam-veranda-teak-daybed',
-    sku: 'NFI-OUT-007',
-    category: { name: 'Outdoor Living', slug: 'outdoor-living' },
-    collection: 'Bengaluru Courtyard Living',
-    shortDescription: 'All-weather Burma-grade teak daybed with quick-dry Sunbrella canvas bolsters.',
-    description: 'Engineered for covered pergolas, pool decks, and sunlit courtyards. Slatted teak ventilation meets UV-resistant outdoor fabric that resists monsoon humidity.',
-    price: 142000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', alt: 'Kovalam Veranda Teak Daybed', isPrimary: true }],
-    materials: ['Weather-Grade Teak', 'Solution-Dyed Outdoor Canvas'],
-    dimensions: '205 cm (W) × 95 cm (D) × 72 cm (H)',
-    finishOptions: ['Weathered Silver Teak / Ivory', 'Oiled Teak / Warm Taupe'],
-    stockStatus: 'made-to-order',
-    featured: false,
+    "_id": "prod-7",
+    "name": "Bradbury Desk Size Large In Amber Walnut Finish",
+    "slug": "bradbury-desk-size-large-in-amber-walnut-metal-channel-8340148",
+    "sku": "NFI-STU-007",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Bradbury Desk Size Large In Amber Walnut Finish crafted in Solid Wood.",
+    "description": "Bradbury Desk Size Large In Amber Walnut Finish — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 23999,
+    "compareAtPrice": 34999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Bradbury Desk Size Large In Amber Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
   },
   {
-    _id: 'prod-8',
-    name: 'Lavelle Curved Bouclé Lounge Sofa',
-    slug: 'lavelle-curved-boucle-sofa',
-    sku: 'NFI-SOF-008',
-    category: { name: 'Sofas & Seating', slug: 'sofas-seating' },
-    collection: 'Bengaluru Courtyard Living',
-    shortDescription: 'Gently sweeping three-seater conversational sofa in tactile European ivory bouclé.',
-    description: 'Soft architectural curves encourage effortless conversation in formal drawing rooms. Supported by a recessed solid walnut-stained teak plinth.',
-    price: 218000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=80', alt: 'Lavelle Curved Bouclé Lounge Sofa', isPrimary: true }],
-    materials: ['European Wool-Blend Bouclé', 'Kiln-Dried Teak Frame'],
-    dimensions: '255 cm (W) × 98 cm (D) × 76 cm (H)',
-    finishOptions: ['Alabaster Bouclé', 'Warm Sandstone Bouclé'],
-    stockStatus: 'made-to-order',
-    featured: false,
+    "_id": "prod-8",
+    "name": "Twain Engineered Wood Study Table in Cherry Melamine Finish",
+    "slug": "twain-engineered-wood-study-table-in-cherry-melamine-finish-7519505",
+    "sku": "NFI-STU-008",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Twain Engineered Wood Study Table in Cherry Melamine Finish crafted in Engineered Wood.",
+    "description": "Twain Engineered Wood Study Table in Cherry Melamine Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 9999,
+    "compareAtPrice": 15899,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Twain Engineered Wood Study Table in Cherry Melamine Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
   },
   {
-    _id: 'prod-9',
-    name: 'Travertine & Teak Plinth Coffee Table',
-    slug: 'travertine-teak-plinth-coffee-table',
-    sku: 'NFI-LIV-009',
-    category: { name: 'Living & Storage', slug: 'living-storage' },
-    collection: 'Deccan Atelier Editions',
-    shortDescription: 'Honed Roman travertine top set into a bevelled solid teak shadow-gap frame.',
-    description: 'Raw stone meets warm timber craftsmanship. Each travertine slab is sealed for daily hospitality while preserving natural mineral veining.',
-    price: 84000,
-    compareAtPrice: 92000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1200&q=80', alt: 'Travertine & Teak Plinth Coffee Table', isPrimary: true }],
-    materials: ['Honed Travertine Stone', 'Solid Seasoned Teak'],
-    dimensions: '140 cm (L) × 85 cm (W) × 34 cm (H)',
-    finishOptions: ['Ivory Travertine / Natural Teak', 'Silver Travertine / Dark Teak'],
-    stockStatus: 'in-stock',
-    featured: false,
+    "_id": "prod-9",
+    "name": "Truman Study Table Creamy Crust in Danish Walnut Finish",
+    "slug": "truman-study-table-creamy-crust-finish-danish-walnut-8425971",
+    "sku": "NFI-STU-009",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Truman Study Table Creamy Crust in Danish Walnut Finish crafted in Solid Wood.",
+    "description": "Truman Study Table Creamy Crust in Danish Walnut Finish — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 14999,
+    "compareAtPrice": 25299,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Truman Study Table Creamy Crust in Danish Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
   },
   {
-    _id: 'prod-10',
-    name: 'Chettinad Sculpted Dining Chair (Set of 2)',
-    slug: 'chettinad-sculpted-dining-chair',
-    sku: 'NFI-DIN-010',
-    category: { name: 'Dining & Tables', slug: 'dining-tables' },
-    collection: 'The Malabar Heritage Edit',
-    shortDescription: 'Steam-bent teak backrest with hand-upholstered linen seat cushion.',
-    description: 'Ergonomically contoured to support hours of unhurried dining. Traditional wedged tenons ensure zero wobble over decades.',
-    price: 54000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=1200&q=80', alt: 'Chettinad Sculpted Dining Chair', isPrimary: true }],
-    materials: ['Steam-Bent Solid Teak', 'Belgian Linen Seat Pad'],
-    dimensions: '54 cm (W) × 56 cm (D) × 81 cm (H)',
-    finishOptions: ['Natural Teak / Warm Oat', 'Smoked Teak / Charcoal Linen'],
-    stockStatus: 'in-stock',
-    featured: false,
+    "_id": "prod-10",
+    "name": "Graham Engineered Wood Study Table in Classic Walnut Finish",
+    "slug": "graham-engineered-wood-study-table-in-classic-walnut-finish-7519489",
+    "sku": "NFI-STU-010",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Graham Engineered Wood Study Table in Classic Walnut Finish crafted in Engineered Wood.",
+    "description": "Graham Engineered Wood Study Table in Classic Walnut Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 7999,
+    "compareAtPrice": 12799,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Graham Engineered Wood Study Table in Classic Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
   },
   {
-    _id: 'prod-11',
-    name: 'Banjara Architectural Bookcase',
-    slug: 'banjara-architectural-bookcase',
-    sku: 'NFI-STU-011',
-    category: { name: 'Study & Office', slug: 'study-office' },
-    collection: 'Deccan Atelier Editions',
-    shortDescription: 'Open-grid vertical shelving system in white oak and blackened brass dividers.',
-    description: 'Functions equally well anchored against a study wall or as a light-filtering room divider in open-plan residences.',
-    price: null,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=1200&q=80', alt: 'Banjara Architectural Bookcase', isPrimary: true }],
-    materials: ['American White Oak', 'Blackened Brass Stays'],
-    dimensions: 'Custom modular bays (Standard 210 × 40 × 225 cm)',
-    finishOptions: ['Natural White Oak', 'Smoked Teak'],
-    stockStatus: 'made-to-order',
-    featured: false,
+    "_id": "prod-11",
+    "name": "Bond Engineered Wood Study Table in Classic Walnut Finish",
+    "slug": "bond-engineered-wood-study-table-in-classic-walnut-finish-7519517",
+    "sku": "NFI-STU-011",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Bond Engineered Wood Study Table in Classic Walnut Finish crafted in Engineered Wood.",
+    "description": "Bond Engineered Wood Study Table in Classic Walnut Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 6999,
+    "compareAtPrice": 10999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Bond Engineered Wood Study Table in Classic Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
   },
   {
-    _id: 'prod-12',
-    name: 'Mysore Fluted Nightstand Pair',
-    slug: 'mysore-fluted-nightstand-pair',
-    sku: 'NFI-BED-012',
-    category: { name: 'Beds & Bedroom', slug: 'beds-bedroom' },
-    collection: 'The Malabar Heritage Edit',
-    shortDescription: 'Curved tambour-fluted solid teak bedside tables with honed marble inset tops.',
-    description: 'Compact architectural storage beside low platform beds, finished with hand-rubbed natural oils and solid brass pulls.',
-    price: 76000,
-    currency: 'INR',
-    images: [{ url: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80', alt: 'Mysore Fluted Nightstand Pair', isPrimary: true }],
-    materials: ['Fluted Solid Teak', 'Honed Banswara Marble', 'Brushed Brass'],
-    dimensions: '55 cm (W) × 44 cm (D) × 52 cm (H)',
-    finishOptions: ['Honey Teak / White Marble', 'Walnut Teak / Travertine'],
-    stockStatus: 'in-stock',
-    featured: false,
+    "_id": "prod-12",
+    "name": "Bennis Engineered Wood 3 Door Wardrobe Without Mirror in Dark Walnut Finish",
+    "slug": "bennis-engineered-wood-3-door-wardrobe-without-mirror-in-dark-walnut-finish-7519274",
+    "sku": "NFI-BED-012",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Bennis Engineered Wood 3 Door Wardrobe Without Mirror in Dark Walnut Finish crafted in Engineered Wood.",
+    "description": "Bennis Engineered Wood 3 Door Wardrobe Without Mirror in Dark Walnut Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 24999,
+    "compareAtPrice": 38099,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Bennis Engineered Wood 3 Door Wardrobe Without Mirror in Dark Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
   },
+  {
+    "_id": "prod-13",
+    "name": "Loretta Sliding Door Wardrobe With Mirror in Sonoma Oak Finish",
+    "slug": "loretta-sliding-door-wardrobe-with-mirror-8115744",
+    "sku": "NFI-BED-013",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Loretta Sliding Door Wardrobe With Mirror in Sonoma Oak Finish crafted in Engineered Wood.",
+    "description": "Loretta Sliding Door Wardrobe With Mirror in Sonoma Oak Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 59999,
+    "compareAtPrice": 82699,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Loretta Sliding Door Wardrobe With Mirror in Sonoma Oak Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-14",
+    "name": "Avalon Engineered Wood 2 Sliding Door Wardrobe in Chocolate Oak Finish",
+    "slug": "avalon-engineered-wood-2-sliding-door-wardrobe-choco-oak-bellford-oak-sliver-grey-8115755",
+    "sku": "NFI-BED-014",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Avalon Engineered Wood 2 Sliding Door Wardrobe in Chocolate Oak Finish crafted in Engineered Wood.",
+    "description": "Avalon Engineered Wood 2 Sliding Door Wardrobe in Chocolate Oak Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 46999,
+    "compareAtPrice": 72499,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Avalon Engineered Wood 2 Sliding Door Wardrobe in Chocolate Oak Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-15",
+    "name": "Rio Engineered Wood Queen Size Bed With Hydraulic Storage (Moss Green Colour)",
+    "slug": "rio-engineedred-wood-queen-size-hydraulic-storage-in-moss-green-9227341",
+    "sku": "NFI-BED-015",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Rio Engineered Wood Queen Size Bed With Hydraulic Storage (Moss Green Colour) crafted in Particle Board.",
+    "description": "Rio Engineered Wood Queen Size Bed With Hydraulic Storage (Moss Green Colour) — handcrafted by National Furniture & Interiors in Particle Board. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 39999,
+    "compareAtPrice": 64999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Rio Engineered Wood Queen Size Bed With Hydraulic Storage (Moss Green Colour)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Particle Board"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-16",
+    "name": "Sora Solid Wood Queen Size Bed Without Storage in Amber Walnut Finish",
+    "slug": "sora-solid-wood-queen-size-non-storage-bed-in-amber-walnut-finish-9972200",
+    "sku": "NFI-BED-016",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Sora Solid Wood Queen Size Bed Without Storage in Amber Walnut Finish crafted in Mango Wood.",
+    "description": "Sora Solid Wood Queen Size Bed Without Storage in Amber Walnut Finish — handcrafted by National Furniture & Interiors in Mango Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 54999,
+    "compareAtPrice": 89999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Sora Solid Wood Queen Size Bed Without Storage in Amber Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Mango Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  },
+  {
+    "_id": "prod-17",
+    "name": "Amy Engineered Wood Queen Size Bed With Box Storage (Classic Walnut Finish, Brown Colour)",
+    "slug": "amy-engineered-wood-queen-size-box-storage-bed-in-classic-walnut-finish-7520709-9420534",
+    "sku": "NFI-BED-017",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Amy Engineered Wood Queen Size Bed With Box Storage (Classic Walnut Finish, Brown Colour) crafted in Particle Board.",
+    "description": "Amy Engineered Wood Queen Size Bed With Box Storage (Classic Walnut Finish, Brown Colour) — handcrafted by National Furniture & Interiors in Particle Board. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 16999,
+    "compareAtPrice": 30699,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Amy Engineered Wood Queen Size Bed With Box Storage (Classic Walnut Finish, Brown Colour)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Particle Board"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-18",
+    "name": "Cambry Queen Size Box Storage Bed With Headboard Storage In Honey Finish",
+    "slug": "cambry-queen-size-storage-box-storage-bed-with-headboard-storage-in-honey-finish-8315093",
+    "sku": "NFI-BED-018",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Cambry Queen Size Box Storage Bed With Headboard Storage In Honey Finish crafted in Sheesham Wood.",
+    "description": "Cambry Queen Size Box Storage Bed With Headboard Storage In Honey Finish — handcrafted by National Furniture & Interiors in Sheesham Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 54999,
+    "compareAtPrice": 74999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Cambry Queen Size Box Storage Bed With Headboard Storage In Honey Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Sheesham Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-19",
+    "name": "Emry Rectangular Statuario Ceramic 6 Seater Dining Table With 6 Clarke Dining Chairs (Finish : Danish Walnut, Chair Colour : Tan Leatherette)",
+    "slug": "emry-rectangular-statuario-ceramic-6-seater-dining-table-with-clarke-dining-chair-9309315",
+    "sku": "NFI-DIN-019",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Emry Rectangular Statuario Ceramic 6 Seater Dining Table With 6 Clarke Dining Chairs (Finish : Danish Walnut, Chair Colour : Tan Leatherette) crafted in Solid Wood.",
+    "description": "Emry Rectangular Statuario Ceramic 6 Seater Dining Table With 6 Clarke Dining Chairs (Finish : Danish Walnut, Chair Colour : Tan Leatherette) — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 71996,
+    "compareAtPrice": 124996,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Emry Rectangular Statuario Ceramic 6 Seater Dining Table With 6 Clarke Dining Chairs (Finish : Danish Walnut, Chair Colour : Tan Leatherette)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-20",
+    "name": "Paloma 6 Seater Jupiter Spanish Ceramic Dining Table With 6 Beck Dining Chairs (Finish : Jupiter Spanish Ceramic, Chair Colour : Olive Leatherette)",
+    "slug": "paloma-6-seater-jupiter-spanish-ceramic-dining-table-with-beck-dining-chairs-9507684",
+    "sku": "NFI-DIN-020",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Paloma 6 Seater Jupiter Spanish Ceramic Dining Table With 6 Beck Dining Chairs (Finish : Jupiter Spanish Ceramic, Chair Colour : Olive Leatherette) crafted in Metal.",
+    "description": "Paloma 6 Seater Jupiter Spanish Ceramic Dining Table With 6 Beck Dining Chairs (Finish : Jupiter Spanish Ceramic, Chair Colour : Olive Leatherette) — handcrafted by National Furniture & Interiors in Metal. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 174996,
+    "compareAtPrice": 307996,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Paloma 6 Seater Jupiter Spanish Ceramic Dining Table With 6 Beck Dining Chairs (Finish : Jupiter Spanish Ceramic, Chair Colour : Olive Leatherette)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Metal"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-21",
+    "name": "Caribu 4 To 6 Extendable - Ingrid (Fabric) 6 Seater Dining Table Set (Colour- Dark Grey)",
+    "slug": "caribu-4-to-6-extendable-ingrid-fabric-6-seater-dining-table-set-colour-dark-grey-9777508",
+    "sku": "NFI-DIN-021",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Caribu 4 To 6 Extendable - Ingrid (Fabric) 6 Seater Dining Table Set (Colour- Dark Grey) crafted in Metal.",
+    "description": "Caribu 4 To 6 Extendable - Ingrid (Fabric) 6 Seater Dining Table Set (Colour- Dark Grey) — handcrafted by National Furniture & Interiors in Metal. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 69996,
+    "compareAtPrice": 106696,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Caribu 4 To 6 Extendable - Ingrid (Fabric) 6 Seater Dining Table Set (Colour- Dark Grey)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Metal"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-22",
+    "name": "Aeris Ceramic 4 To 6 Seater Extendable Dining Table With 4 Calix Dining Chairs (Finish : Rome Travertine, Chair Colour : Powder Blue)",
+    "slug": "aeris-ceramic-4-to-6-seater-extendable-dining-table-with-calix-dining-chair-9644399",
+    "sku": "NFI-DIN-022",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Aeris Ceramic 4 To 6 Seater Extendable Dining Table With 4 Calix Dining Chairs (Finish : Rome Travertine, Chair Colour : Powder Blue) crafted in Metal.",
+    "description": "Aeris Ceramic 4 To 6 Seater Extendable Dining Table With 4 Calix Dining Chairs (Finish : Rome Travertine, Chair Colour : Powder Blue) — handcrafted by National Furniture & Interiors in Metal. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 119997,
+    "compareAtPrice": 219997,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Aeris Ceramic 4 To 6 Seater Extendable Dining Table With 4 Calix Dining Chairs (Finish : Rome Travertine, Chair Colour : Powder Blue)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Metal"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-23",
+    "name": "Aeris 4 To 6 Seater Extendable Dining Table With 4 Tulip Chairs (Finish : Black Jade, Chair Colour : Tan Colour)",
+    "slug": "aeris-ceramic-4-to-6-seater-extendable-dining-table-with-tulip-dining-chair-9358798",
+    "sku": "NFI-DIN-023",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Aeris 4 To 6 Seater Extendable Dining Table With 4 Tulip Chairs (Finish : Black Jade, Chair Colour : Tan Colour) crafted in Metal.",
+    "description": "Aeris 4 To 6 Seater Extendable Dining Table With 4 Tulip Chairs (Finish : Black Jade, Chair Colour : Tan Colour) — handcrafted by National Furniture & Interiors in Metal. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 114995,
+    "compareAtPrice": 213395,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Aeris 4 To 6 Seater Extendable Dining Table With 4 Tulip Chairs (Finish : Black Jade, Chair Colour : Tan Colour)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Metal"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-24",
+    "name": "Brighton Square 4 Seater Dining Table With 4 Fabio Dining Chairs (Finish : Amber Walnut, Chair Colour : Matty Yellow)",
+    "slug": "brighton-square-4-seater-dining-table-with-fabio-dining-chair-set-8488920",
+    "sku": "NFI-DIN-024",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Brighton Square 4 Seater Dining Table With 4 Fabio Dining Chairs (Finish : Amber Walnut, Chair Colour : Matty Yellow) crafted in Solid Wood.",
+    "description": "Brighton Square 4 Seater Dining Table With 4 Fabio Dining Chairs (Finish : Amber Walnut, Chair Colour : Matty Yellow) — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 36997,
+    "compareAtPrice": 60197,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Brighton Square 4 Seater Dining Table With 4 Fabio Dining Chairs (Finish : Amber Walnut, Chair Colour : Matty Yellow)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-25",
+    "name": "Diner 4 Seater Dining Table Set",
+    "slug": "diner-4-seater-dining-table-set-9976631",
+    "sku": "NFI-DIN-025",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Diner 4 Seater Dining Table Set crafted in Solid Wood.",
+    "description": "Diner 4 Seater Dining Table Set — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 24997,
+    "compareAtPrice": 46097,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Diner 4 Seater Dining Table Set",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-26",
+    "name": "Ava 4 Seater Dining Table With 4 Chairs (Finish : Umber Walnut)",
+    "slug": "ava-4-seater-dining-table-set-in-umber-walnut-finish-9278471",
+    "sku": "NFI-DIN-026",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Ava 4 Seater Dining Table With 4 Chairs (Finish : Umber Walnut) crafted in Solid Wood.",
+    "description": "Ava 4 Seater Dining Table With 4 Chairs (Finish : Umber Walnut) — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 16997,
+    "compareAtPrice": 30597,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Ava 4 Seater Dining Table With 4 Chairs (Finish : Umber Walnut)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-27",
+    "name": "Diner 6 Seater Dining Table With 6 Dining Chairs (Finish : Golden Oak, Chair Colour : Oak)",
+    "slug": "diner-6-seater-dining-table-set-finish-golden-oak-8729608",
+    "sku": "NFI-DIN-027",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Diner 6 Seater Dining Table With 6 Dining Chairs (Finish : Golden Oak, Chair Colour : Oak) crafted in Solid Wood.",
+    "description": "Diner 6 Seater Dining Table With 6 Dining Chairs (Finish : Golden Oak, Chair Colour : Oak) — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 29996,
+    "compareAtPrice": 63296,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Diner 6 Seater Dining Table With 6 Dining Chairs (Finish : Golden Oak, Chair Colour : Oak)",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-28",
+    "name": "Dawson Fabric One Seater Manual Recliner in Coastal Blue Colour",
+    "slug": "dawson-fabric-one-seater-manual-recliner-in-coastal-blue-colour-7520169-8720972",
+    "sku": "NFI-SOF-028",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Dawson Fabric One Seater Manual Recliner in Coastal Blue Colour crafted in Fabric.",
+    "description": "Dawson Fabric One Seater Manual Recliner in Coastal Blue Colour — handcrafted by National Furniture & Interiors in Fabric. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 22999,
+    "compareAtPrice": 29299,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Dawson Fabric One Seater Manual Recliner in Coastal Blue Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Fabric"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-29",
+    "name": "Maurice Leather Recliner in Yellow Colour",
+    "slug": "maurice-leather-recliner-8294281",
+    "sku": "NFI-SOF-029",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Maurice Leather Recliner in Yellow Colour crafted in Leather.",
+    "description": "Maurice Leather Recliner in Yellow Colour — handcrafted by National Furniture & Interiors in Leather. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 49999,
+    "compareAtPrice": 115399,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Maurice Leather Recliner in Yellow Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Leather"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-30",
+    "name": "Leeroy Leather Three Seater Motorized Recliner in Hazelnut Tan Colour",
+    "slug": "leeroy-leather-three-seater-motorized-recliner-in-hazelnut-tan-colour-9684734",
+    "sku": "NFI-SOF-030",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Leeroy Leather Three Seater Motorized Recliner in Hazelnut Tan Colour crafted in Leather.",
+    "description": "Leeroy Leather Three Seater Motorized Recliner in Hazelnut Tan Colour — handcrafted by National Furniture & Interiors in Leather. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 219999,
+    "compareAtPrice": 399999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Leeroy Leather Three Seater Motorized Recliner in Hazelnut Tan Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Leather"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-31",
+    "name": "Colby 3 Seater Fabric Sofa In Saddle Tan Colour",
+    "slug": "colby-3-seater-fabric-sofa-in-saddle-tan-8115819",
+    "sku": "NFI-SOF-031",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Colby 3 Seater Fabric Sofa In Saddle Tan Colour crafted in Fabric.",
+    "description": "Colby 3 Seater Fabric Sofa In Saddle Tan Colour — handcrafted by National Furniture & Interiors in Fabric. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 54999,
+    "compareAtPrice": 124999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Colby 3 Seater Fabric Sofa In Saddle Tan Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Fabric"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-32",
+    "name": "Verona Essential 3 Seater Fabric Sofa In Moss Green Colour",
+    "slug": "verona-essential-3-seater-fabric-sofa-in-moss-green-9511733",
+    "sku": "NFI-SOF-032",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Verona Essential 3 Seater Fabric Sofa In Moss Green Colour crafted in Fabric.",
+    "description": "Verona Essential 3 Seater Fabric Sofa In Moss Green Colour — handcrafted by National Furniture & Interiors in Fabric. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 46999,
+    "compareAtPrice": 78199,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Verona Essential 3 Seater Fabric Sofa In Moss Green Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Fabric"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-33",
+    "name": "Luna 3 Seater Fabric Sofa in Slate Grey Colour",
+    "slug": "luna-3-seater-fabric-sofa-in-slate-grey-colour-10142171",
+    "sku": "NFI-SOF-033",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Luna 3 Seater Fabric Sofa in Slate Grey Colour crafted in Fabric.",
+    "description": "Luna 3 Seater Fabric Sofa in Slate Grey Colour — handcrafted by National Furniture & Interiors in Fabric. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 19999,
+    "compareAtPrice": 47999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Luna 3 Seater Fabric Sofa in Slate Grey Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Fabric"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-34",
+    "name": "Waverly 3 Seater Leather Sofa in Apricot Colour",
+    "slug": "waverly-3-seater-leather-sofa-in-apricot-9301484",
+    "sku": "NFI-SOF-034",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Waverly 3 Seater Leather Sofa in Apricot Colour crafted in Leather.",
+    "description": "Waverly 3 Seater Leather Sofa in Apricot Colour — handcrafted by National Furniture & Interiors in Leather. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 69999,
+    "compareAtPrice": 124999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Waverly 3 Seater Leather Sofa in Apricot Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Leather"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  },
+  {
+    "_id": "prod-35",
+    "name": "Raynor 3 Seater Wooden Sofa in Macadamia Brown Colour",
+    "slug": "raynor-3-seater-wooden-sofa-finish-amber-walnut-fabric-macadamia-brown-8115797",
+    "sku": "NFI-SOF-035",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Raynor 3 Seater Wooden Sofa in Macadamia Brown Colour crafted in Solid Wood.",
+    "description": "Raynor 3 Seater Wooden Sofa in Macadamia Brown Colour — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 33999,
+    "compareAtPrice": 47999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Raynor 3 Seater Wooden Sofa in Macadamia Brown Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-36",
+    "name": "Taran 3 Seater Wooden Sofa in Deep Olive Velvet Colour",
+    "slug": "taran-teak-wood-sofa-deep-olive-velvet-8281294",
+    "sku": "NFI-SOF-036",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Taran 3 Seater Wooden Sofa in Deep Olive Velvet Colour crafted in Solid Wood.",
+    "description": "Taran 3 Seater Wooden Sofa in Deep Olive Velvet Colour — handcrafted by National Furniture & Interiors in Solid Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 64999,
+    "compareAtPrice": 78760,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Taran 3 Seater Wooden Sofa in Deep Olive Velvet Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-37",
+    "name": "Apollo Compact 3 Seater Fabric Sofa in Lapis Blue Colour",
+    "slug": "apollo-compact-3-seater-fabric-sofa-9552548",
+    "sku": "NFI-SOF-037",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Apollo Compact 3 Seater Fabric Sofa in Lapis Blue Colour crafted in Fabric.",
+    "description": "Apollo Compact 3 Seater Fabric Sofa in Lapis Blue Colour — handcrafted by National Furniture & Interiors in Fabric. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 42999,
+    "compareAtPrice": 75199,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Apollo Compact 3 Seater Fabric Sofa in Lapis Blue Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Fabric"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  },
+  {
+    "_id": "prod-38",
+    "name": "Vetra 3 Seater Leather Sofa In Olive Colour",
+    "slug": "vetra-3-seater-leather-sofa-in-olive-9227440",
+    "sku": "NFI-SOF-038",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Vetra 3 Seater Leather Sofa In Olive Colour crafted in Leather.",
+    "description": "Vetra 3 Seater Leather Sofa In Olive Colour — handcrafted by National Furniture & Interiors in Leather. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 89999,
+    "compareAtPrice": 159999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Vetra 3 Seater Leather Sofa In Olive Colour",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Leather"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-39",
+    "name": "Mid-Century Swivel Italian Leather Armchair",
+    "slug": "mid-century-swivel-italian-leather-armchair",
+    "sku": "NFI-STU-039",
+    "category": {
+      "name": "Study & Office",
+      "slug": "study-office"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Mid-Century Swivel Italian Leather Armchair crafted in Italian Leather & Cast Aluminum.",
+    "description": "Mid-Century Swivel Italian Leather Armchair — handcrafted by National Furniture & Interiors in Italian Leather & Cast Aluminum. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 52000,
+    "compareAtPrice": 65000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Mid-Century Swivel Italian Leather Armchair",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Italian Leather & Cast Aluminum"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-40",
+    "name": "Bespoke 3-Door Solid Wood Wardrobe",
+    "slug": "bespoke-3-door-solid-wood-wardrobe",
+    "sku": "NFI-BED-040",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Bespoke 3-Door Solid Wood Wardrobe crafted in Teak Wood & Natural Rattan.",
+    "description": "Bespoke 3-Door Solid Wood Wardrobe — handcrafted by National Furniture & Interiors in Teak Wood & Natural Rattan. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 165000,
+    "compareAtPrice": 210000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617325247661-675ab4b64ae2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Bespoke 3-Door Solid Wood Wardrobe",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Teak Wood & Natural Rattan"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-41",
+    "name": "Handcrafted Teak Sideboard with Fluted Glass",
+    "slug": "handcrafted-teak-sideboard-with-fluted-glass",
+    "sku": "NFI-DIN-041",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Handcrafted Teak Sideboard with Fluted Glass crafted in Solid Teak & Fluted Glass.",
+    "description": "Handcrafted Teak Sideboard with Fluted Glass — handcrafted by National Furniture & Interiors in Solid Teak & Fluted Glass. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 58000,
+    "compareAtPrice": 70000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Handcrafted Teak Sideboard with Fluted Glass",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Teak & Fluted Glass"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-42",
+    "name": "Artisanal Solid Rosewood Bedstead",
+    "slug": "artisanal-solid-rosewood-bedstead",
+    "sku": "NFI-BED-042",
+    "category": {
+      "name": "Beds & Bedroom",
+      "slug": "beds-bedroom"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Artisanal Solid Rosewood Bedstead crafted in Solid Rosewood & Cane Weave.",
+    "description": "Artisanal Solid Rosewood Bedstead — handcrafted by National Furniture & Interiors in Solid Rosewood & Cane Weave. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 145000,
+    "compareAtPrice": 180000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Artisanal Solid Rosewood Bedstead",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Rosewood & Cane Weave"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": true
+  },
+  {
+    "_id": "prod-43",
+    "name": "Emerald Green Velvet Accent Armchair",
+    "slug": "emerald-green-velvet-accent-armchair",
+    "sku": "NFI-LIV-043",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Emerald Green Velvet Accent Armchair crafted in Velvet & Brushed Brass.",
+    "description": "Emerald Green Velvet Accent Armchair — handcrafted by National Furniture & Interiors in Velvet & Brushed Brass. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 38000,
+    "compareAtPrice": 48000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Emerald Green Velvet Accent Armchair",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Velvet & Brushed Brass"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-44",
+    "name": "Scandinavian White Oak Credenza",
+    "slug": "scandinavian-white-oak-credenza",
+    "sku": "NFI-LIV-044",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Scandinavian White Oak Credenza crafted in White Oak Wood.",
+    "description": "Scandinavian White Oak Credenza — handcrafted by National Furniture & Interiors in White Oak Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 62000,
+    "compareAtPrice": 75000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Scandinavian White Oak Credenza",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "White Oak Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": true
+  },
+  {
+    "_id": "prod-45",
+    "name": "Maharaja Hand-Carved Velvet Sofa",
+    "slug": "maharaja-hand-carved-velvet-sofa",
+    "sku": "NFI-SOF-045",
+    "category": {
+      "name": "Sofas & Seating",
+      "slug": "sofas-seating"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Maharaja Hand-Carved Velvet Sofa crafted in Royal Velvet & Rosewood Frame.",
+    "description": "Maharaja Hand-Carved Velvet Sofa — handcrafted by National Furniture & Interiors in Royal Velvet & Rosewood Frame. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 120000,
+    "compareAtPrice": 145000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Maharaja Hand-Carved Velvet Sofa",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Royal Velvet & Rosewood Frame"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  },
+  {
+    "_id": "prod-46",
+    "name": "Royal Teak 8-Seater Dining Table",
+    "slug": "royal-teak-8-seater-dining-table",
+    "sku": "NFI-DIN-046",
+    "category": {
+      "name": "Dining & Tables",
+      "slug": "dining-tables"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Royal Teak 8-Seater Dining Table crafted in Solid Teak Wood.",
+    "description": "Royal Teak 8-Seater Dining Table — handcrafted by National Furniture & Interiors in Solid Teak Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 85000,
+    "compareAtPrice": 105000,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Royal Teak 8-Seater Dining Table",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Solid Teak Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "in-stock",
+    "featured": false
+  },
+  {
+    "_id": "prod-47",
+    "name": "Bennis 25 Pair Shoe Rack in Dark Walnut Finish",
+    "slug": "bennis-25-pair-shoe-rack-in-dark-walnut-finish-7519250",
+    "sku": "NFI-LIV-047",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Bennis 25 Pair Shoe Rack in Dark Walnut Finish crafted in Engineered Wood.",
+    "description": "Bennis 25 Pair Shoe Rack in Dark Walnut Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 11999,
+    "compareAtPrice": 17799,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Bennis 25 Pair Shoe Rack in Dark Walnut Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Engineered Wood"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  },
+  {
+    "_id": "prod-48",
+    "name": "Paloma Square Marble Coffee Table in Jupiter Spanish Ceramic Finish",
+    "slug": "paloma-square-jupiter-spanish-ceramic-coffee-table-9332715",
+    "sku": "NFI-LIV-048",
+    "category": {
+      "name": "Living & Storage",
+      "slug": "living-storage"
+    },
+    "collection": "Bespoke Atelier Collection",
+    "shortDescription": "Paloma Square Marble Coffee Table in Jupiter Spanish Ceramic Finish crafted in Glass.",
+    "description": "Paloma Square Marble Coffee Table in Jupiter Spanish Ceramic Finish — handcrafted by National Furniture & Interiors in Glass. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "price": 44999,
+    "compareAtPrice": 99999,
+    "currency": "INR",
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Paloma Square Marble Coffee Table in Jupiter Spanish Ceramic Finish",
+        "isPrimary": true
+      }
+    ],
+    "materials": [
+      "Glass"
+    ],
+    "dimensions": "Custom & Standard Sizes Available",
+    "finishOptions": [
+      "Natural Teak",
+      "Danish Walnut",
+      "Golden Oak"
+    ],
+    "stockStatus": "made-to-order",
+    "featured": false
+  }
 ];
 
 export const FALLBACK_COLLECTIONS = [

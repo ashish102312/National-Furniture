@@ -98,7 +98,14 @@ export const api = {
         const q = String(params.search).toLowerCase();
         items = items.filter((p) => p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q));
       }
-      return { success: true, data: { items, total: items.length, page: 1, limit: 12, totalPages: 1 } };
+      if (params.sort === 'price_asc') items.sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
+      if (params.sort === 'price_desc') items.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
+      if (params.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+      const page = Math.max(1, Number(params.page) || 1);
+      const limit = Math.max(1, Number(params.limit) || 12);
+      const total = items.length;
+      const paged = items.slice((page - 1) * limit, page * limit);
+      return { success: true, data: { items: paged, total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) } };
     }
   },
   getFeaturedProducts: async (limit = 6) => {
