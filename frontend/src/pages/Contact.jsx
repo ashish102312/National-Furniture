@@ -19,12 +19,12 @@ const STUDIOS = [
     mapUrl: 'https://maps.google.com/?q=Whitefield+Bengaluru',
   },
   {
-    name: 'HSR Layout Atelier',
+    name: 'HSR Layout Experience Studio',
     city: 'Bengaluru',
-    address: '27th Main Road, Sector 1, HSR Layout, Bengaluru 560102',
-    phone: '+91 80 4123 8892',
-    hours: 'Tue – Sun · 10:30 AM – 8:00 PM',
-    mapUrl: 'https://maps.google.com/?q=HSR+Layout+Bengaluru',
+    address: 'Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, BDA Layout, HSR Layout, Bengaluru, Karnataka 560102',
+    phone: '+91 96636 28302',
+    hours: 'Mon–Sun 10:00 AM – 8:30 PM',
+    mapUrl: 'https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102',
   },
   {
     name: 'Jubilee Hills Studio',

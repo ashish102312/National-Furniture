@@ -73,12 +73,12 @@ export default function MobileMenu({ open, onClose, items }) {
         <div className="pt-8 mt-8 border-t border-hairline space-y-3 text-xs text-stone">
           <div className="flex items-start gap-2.5">
             <MapPin className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
-            <span>Indiranagar · Whitefield · HSR Layout Flagship Studios</span>
+            <span>Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, HSR Layout, Bengaluru 560102</span>
           </div>
           <div className="flex items-center gap-2.5">
             <Phone className="w-4 h-4 text-teak shrink-0" aria-hidden="true" />
-            <a href="tel:+918041238890" className="hover:text-charcoal">
-              +91 80 4123 8890 (Studio Desk)
+            <a href="tel:+919663628302" className="hover:text-charcoal">
+              +91 96636 28302 (Mon–Sun 10:00 AM – 8:30 PM)
             </a>
           </div>
           <div className="pt-2">
