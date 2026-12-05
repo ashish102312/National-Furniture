@@ -96,7 +96,7 @@ export default function Hero3D() {
           </p>
         </div>
 
-        <div ref={box} className="relative h-[420px] sm:h-[520px] lg:h-[min(680px,78svh)] w-full lg:ml-auto lg:translate-x-6">
+        <div ref={box} className="relative h-[260px] sm:h-[300px] lg:h-[340px] w-full max-w-[440px] lg:absolute lg:right-4 lg:bottom-2">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-[8%] bottom-[4%] h-[18%] rounded-[50%] bg-[#5A3720]/25 blur-2xl"

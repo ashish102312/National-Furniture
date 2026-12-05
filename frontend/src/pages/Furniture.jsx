@@ -169,13 +169,17 @@ export default function Furniture() {
   return (
     <div className="bg-ivory min-h-[70vh]">
       {/* Page Header */}
-      <section className="border-b border-hairline bg-linen/60">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
-          <p className="eyebrow text-teak mb-2">Atelier Catalogue (Illustrative Demo Collection)</p>
-          <h1 className="font-editorial heading-section font-normal text-charcoal">
+      <section className="relative overflow-hidden border-b border-hairline bg-gradient-to-br from-ink via-espresso to-ink text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,161,92,0.18),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+          <p className="eyebrow text-brass mb-2">Atelier Catalogue (Illustrative Demo Collection)</p>
+          <h1 className="font-editorial heading-section font-normal text-paper">
             Bespoke Furniture &amp; Architectural Suites
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone max-w-2xl leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-paper/80 max-w-2xl leading-relaxed">
             Explore handcrafted solid-teak seating, dining monoliths, cane credenzas, and study
             editions. Every silhouette can be commissioned in custom dimensions and finishes.
           </p>

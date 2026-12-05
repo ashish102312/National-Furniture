@@ -121,14 +121,18 @@ export default function DesignServices() {
 
   return (
     <div className="bg-ivory">
-      <section className="border-b border-line bg-linen/60">
-        <div className="wrap py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-ink via-espresso to-ink text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,161,92,0.18),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="relative wrap py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="eyebrow text-teak">Interior Architecture Studio</p>
-            <h1 className="font-display heading-hero font-normal text-ink">
+            <p className="eyebrow text-brass">Interior Architecture Studio</p>
+            <h1 className="font-display heading-hero font-normal text-paper">
               Complete Interior Architecture
             </h1>
-            <p className="text-base text-mute leading-relaxed">
+            <p className="text-base text-paper/80 leading-relaxed">
               We partner with homeowners, architects, and commercial patrons across Bengaluru to
               design and execute calm, enduring interiors anchored in solid timber and natural stone.
             </p>
