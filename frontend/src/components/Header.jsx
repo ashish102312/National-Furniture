@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Menu,
   Calendar,
+  ShoppingBag,
+  Heart,
   ChevronDown,
   Armchair,
   LampFloor,
@@ -20,6 +22,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import MobileMenu from './MobileMenu';
+import { useCart } from '../context/CartContext';
 
 const NAV_ITEMS = [
   { label: 'Furniture', to: '/furniture', dropdownKey: 'furniture' },
@@ -53,22 +56,22 @@ const DROPDOWNS = {
       {
         heading: 'RESIDENTIAL ARCHITECTURE',
         items: [
-          { label: 'Turnkey Home Interiors', to: '/design-services#consultation', icon: HomeIcon },
-          { label: 'Space Planning & 3D VR', to: '/design-services', icon: Compass },
-          { label: 'Bespoke Teak Furniture', to: '/furniture?search=Teak', icon: Ruler },
+          { label: 'Turnkey Home Interiors', to: '/design-services#turnkey-homes', icon: HomeIcon },
+          { label: 'Space Planning & 3D VR', to: '/design-services#space-planning', icon: Compass },
+          { label: 'Bespoke Teak Furniture', to: '/design-services#bespoke-teak', icon: Ruler },
         ],
       },
       {
         heading: 'COMMERCIAL & HOSPITALITY',
         items: [
-          { label: 'Restaurants & Cafés', to: '/design-services#consultation', icon: UtensilsCrossed },
-          { label: 'Hotels & Hospitality', to: '/design-services#consultation', icon: Building2 },
-          { label: 'Offices & Workspaces', to: '/furniture?category=study-office', icon: Briefcase },
-          { label: 'Retail Shops & Showrooms', to: '/design-services#consultation', icon: Store },
+          { label: 'Restaurants & Cafés', to: '/design-services#restaurants-cafes', icon: UtensilsCrossed },
+          { label: 'Hotels & Hospitality', to: '/design-services#hotels-hospitality', icon: Building2 },
+          { label: 'Offices & Workspaces', to: '/design-services#offices-workspaces', icon: Briefcase },
+          { label: 'Retail Shops & Showrooms', to: '/design-services#retail-showrooms', icon: Store },
         ],
       },
     ],
-    footerLeft: { label: 'Cost Estimator', to: '/design-services#consultation', icon: Calculator },
+    footerLeft: { label: 'Cost Estimator', to: '/design-services#cost-estimator', icon: Calculator },
     footerRight: { label: 'Explore All →', to: '/design-services' },
   },
   collections: {
@@ -90,6 +93,7 @@ const DROPDOWNS = {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const { totalCount, wishlist } = useCart();
   const navRef = useRef(null);
   const { pathname, search } = useLocation();
 
@@ -244,6 +248,32 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link
+              to="/wishlist"
+              aria-label={`Saved wishlist (${wishlist.length} items)`}
+              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+            >
+              <Heart className="w-4 h-4" aria-hidden="true" />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+
+            <Link
+              to="/cart"
+              aria-label={`Shopping bag (${totalCount} items)`}
+              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+            >
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              {totalCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                  {totalCount}
+                </span>
+              )}
+            </Link>
+
             <Link
               to="/design-services#consultation"
               className="hidden sm:inline-flex items-center gap-2 rounded-none px-5 py-2.5 bg-ink text-paper text-sm font-medium hover:bg-teak transition-colors shadow-sm"

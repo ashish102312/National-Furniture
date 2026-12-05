@@ -1,10 +1,14 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Furniture from './pages/Furniture';
 import ProductDetails from './pages/ProductDetails';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Wishlist from './pages/Wishlist';
 import DesignServices from './pages/DesignServices';
 import Collections from './pages/Collections';
 import Journal from './pages/Journal';
@@ -41,7 +45,8 @@ function ScrollToTop() {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <CartProvider>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <Routes>
           {/* Admin routes */}
@@ -65,6 +70,9 @@ export default function App() {
                   <Route path="/furniture/:slug" element={<ProductDetails />} />
                   <Route path="/products" element={<Furniture />} />
                   <Route path="/products/:slug" element={<ProductDetails />} />
+                  <Route path="/cart" element={<Cart />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/wishlist" element={<Wishlist />} />
                   <Route path="/design-services" element={<DesignServices />} />
                   <Route path="/collections" element={<Collections />} />
                   <Route path="/journal" element={<Journal />} />
@@ -79,6 +87,7 @@ export default function App() {
           />
         </Routes>
       </BrowserRouter>
+      </CartProvider>
     </AuthProvider>
   );
 }
