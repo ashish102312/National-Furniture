@@ -1,3 +1,10 @@
+import {
+  FALLBACK_ARTICLES,
+  FALLBACK_CATEGORIES,
+  FALLBACK_COLLECTIONS,
+  FALLBACK_PRODUCTS,
+} from '../data/fallbackData';
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
 
 const TOKEN_STORAGE_KEY = 'nfi_admin_token';
@@ -64,26 +71,77 @@ export const api = {
   health: () => request('/health'),
 
   // Categories
-  getCategories: () => request('/categories'),
+  getCategories: async () => {
+    try {
+      return await request('/categories');
+    } catch {
+      return { success: true, data: FALLBACK_CATEGORIES };
+    }
+  },
 
   // Products
-  getProducts: (params = {}) => {
-    const searchParams = new URLSearchParams();
-    Object.entries(params).forEach(([key, val]) => {
-      if (val !== undefined && val !== null && val !== '') {
-        searchParams.set(key, String(val));
+  getProducts: async (params = {}) => {
+    try {
+      const searchParams = new URLSearchParams();
+      Object.entries(params).forEach(([key, val]) => {
+        if (val !== undefined && val !== null && val !== '') {
+          searchParams.set(key, String(val));
+        }
+      });
+      const qs = searchParams.toString();
+      return await request(`/products${qs ? `?${qs}` : ''}`);
+    } catch {
+      let items = [...FALLBACK_PRODUCTS];
+      if (params.category) items = items.filter((p) => p.category?.slug === params.category);
+      if (params.collection) items = items.filter((p) => p.collection === params.collection);
+      if (params.search) {
+        const q = String(params.search).toLowerCase();
+        items = items.filter((p) => p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q));
       }
-    });
-    const qs = searchParams.toString();
-    return request(`/products${qs ? `?${qs}` : ''}`);
+      return { success: true, data: { items, total: items.length, page: 1, limit: 12, totalPages: 1 } };
+    }
   },
-  getFeaturedProducts: (limit = 6) => request(`/products/featured?limit=${limit}`),
-  getProductBySlug: (slug) => request(`/products/${encodeURIComponent(slug)}`),
+  getFeaturedProducts: async (limit = 6) => {
+    try {
+      return await request(`/products/featured?limit=${limit}`);
+    } catch {
+      return { success: true, data: FALLBACK_PRODUCTS.slice(0, limit) };
+    }
+  },
+  getProductBySlug: async (slug) => {
+    try {
+      return await request(`/products/${encodeURIComponent(slug)}`);
+    } catch {
+      const found = FALLBACK_PRODUCTS.find((p) => p.slug === slug);
+      if (!found) throw new Error('Product not found.');
+      return { success: true, data: found };
+    }
+  },
 
   // Collections & Journal
-  getCollections: () => request('/collections'),
-  getArticles: () => request('/articles'),
-  getArticleBySlug: (slug) => request(`/articles/${encodeURIComponent(slug)}`),
+  getCollections: async () => {
+    try {
+      return await request('/collections');
+    } catch {
+      return { success: true, data: FALLBACK_COLLECTIONS };
+    }
+  },
+  getArticles: async () => {
+    try {
+      return await request('/articles');
+    } catch {
+      return { success: true, data: FALLBACK_ARTICLES };
+    }
+  },
+  getArticleBySlug: async (slug) => {
+    try {
+      return await request(`/articles/${encodeURIComponent(slug)}`);
+    } catch {
+      const found = FALLBACK_ARTICLES.find((a) => a.slug === slug);
+      if (!found) throw new Error('Article not found.');
+      return { success: true, data: found };
+    }
+  },
 
   // Enquiries & Newsletter
   submitEnquiry: (data) => request('/enquiries', { method: 'POST', body: data }),
