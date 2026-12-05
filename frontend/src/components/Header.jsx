@@ -116,8 +116,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-line">
-        <div className="wrap h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-ivory/40 backdrop-blur-md border-b border-line/60">
+        <div className="w-full pl-3 pr-4 sm:pl-5 sm:pr-6 h-16 flex items-center justify-between gap-4">
           <Link
             to="/"
             className="flex items-center gap-3 group shrink-0"
@@ -154,8 +154,8 @@ export default function Header() {
                     key={item.to}
                     to={item.to}
                     className={({ isActive }) =>
-                      `py-1 text-sm transition-colors hover:text-teak ${
-                        isActive ? 'border-b border-teak text-teak font-medium' : 'text-ink'
+                      `inline-block py-1 text-base font-medium transition-all duration-200 origin-center hover:text-teak hover:scale-110 ${
+                        isActive ? 'border-b border-teak text-teak' : 'text-ink'
                       }`
                     }
                   >
@@ -165,13 +165,18 @@ export default function Header() {
               }
 
               return (
-                <div key={item.to} className="relative">
+                <div
+                  key={item.to}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(item.dropdownKey)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenMenu(isOpen ? null : item.dropdownKey)}
-                    className={`inline-flex items-center gap-1 py-1 text-sm transition-colors hover:text-teak ${
-                      isOpen ? 'border-b border-teak text-teak font-medium' : 'text-ink'
+                    className={`inline-flex items-center gap-1 py-1 text-base font-medium transition-all duration-200 origin-center hover:text-teak hover:scale-110 ${
+                      isOpen ? 'border-b border-teak text-teak' : 'text-ink'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -184,7 +189,8 @@ export default function Header() {
                   </button>
 
                   {isOpen && menuData && (
-                    <div className="absolute left-0 top-full mt-3 w-72 rounded-2xl bg-paper border border-line shadow-[0_18px_40px_-12px_rgba(38,35,31,0.18)] overflow-hidden z-50">
+                    <div className="absolute left-0 top-full pt-3 w-72 z-50">
+                      <div className="rounded-2xl bg-paper border border-line shadow-[0_18px_40px_-12px_rgba(38,35,31,0.18)] overflow-hidden">
                       <div className="p-5 space-y-5 divide-y divide-line">
                         {menuData.sections.map((section, idx) => (
                           <div key={section.heading} className={idx > 0 ? 'pt-4' : ''}>
@@ -228,6 +234,7 @@ export default function Header() {
                         >
                           {menuData.footerRight.label}
                         </Link>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -239,7 +246,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/design-services#consultation"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-ink text-paper text-sm font-medium hover:bg-teak transition-colors shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 rounded-none px-5 py-2.5 bg-ink text-paper text-sm font-medium hover:bg-teak transition-colors shadow-sm"
             >
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Book Consultation</span>
