@@ -147,10 +147,10 @@ export default function Header() {
               className="w-11 h-11 rounded-xl object-cover border border-brass/40 shadow-sm group-hover:scale-105 transition-transform"
             />
             <div className="leading-tight">
-              <span className="block font-display text-xl sm:text-2xl text-white group-hover:text-brass transition-colors">
+              <span className="block font-display text-xl sm:text-2xl text-black group-hover:text-teak transition-colors">
                 National Furniture
               </span>
-              <span className="block text-[11px] text-white/85 tracking-wide">
+              <span className="block text-[11px] text-black/80 tracking-wide">
                 &amp; Interiors · You dream it, we shape it
               </span>
             </div>
