@@ -9,31 +9,8 @@ const STUDIOS = [
     phone: '+91 96636 28302',
     hours: 'Mon–Sun 10:00 AM – 8:30 PM',
     mapUrl: 'https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102',
-  },
-  {
-    name: 'Indiranagar Flagship Studio',
-    city: 'Bengaluru',
-    address: '742, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038',
-    phone: '+91 80 4123 8890',
-    hours: 'Tue – Sun · 10:30 AM – 8:00 PM',
-    mapUrl: 'https://maps.google.com/?q=100+Feet+Road+Indiranagar+Bengaluru',
-  },
-  {
-    name: 'Whitefield Design Studio',
-    city: 'Bengaluru',
-    address: 'ITPL Main Road, Brookefield, Whitefield, Bengaluru 560066',
-    phone: '+91 80 4123 8891',
-    hours: 'Tue – Sun · 10:30 AM – 8:00 PM',
-    mapUrl: 'https://maps.google.com/?q=Whitefield+Bengaluru',
-  },
-  {
-    name: 'Jubilee Hills Studio',
-    city: 'Hyderabad',
-    address: 'Road No. 36, Jubilee Hills, Hyderabad 500033',
-    phone: '+91 40 2355 8890',
-    hours: 'Tue – Sun · 11:00 AM – 8:00 PM',
-    mapUrl: 'https://maps.google.com/?q=Jubilee+Hills+Road+36+Hyderabad',
-  },
+  }
+  
 ];
 
 export default function Contact() {
