@@ -6,16 +6,16 @@ export default function CategoryCard({ category }) {
   return (
     <Link
       to={`/furniture?category=${encodeURIComponent(category.slug)}`}
-      className="group block rounded-2xl bg-alabaster border border-hairline shadow-[0_4px_20px_-8px_rgba(20,19,17,0.08)] hover:shadow-[0_14px_32px_-12px_rgba(20,19,17,0.14)] hover:border-hairline-strong hover:-translate-y-0.5 transition-all duration-500 overflow-hidden"
+      className="group block rounded-none bg-alabaster border border-hairline shadow-[0_4px_20px_-8px_rgba(20,19,17,0.08)] hover:shadow-[0_20px_44px_-12px_rgba(20,19,17,0.22)] hover:border-teak/50 hover:-translate-y-2 transition-all duration-300 ease-out overflow-hidden"
     >
       <div className="aspect-[4/3] overflow-hidden bg-linen relative">
         <EditorialImage
           src={category.image}
           alt={category.name}
-          className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
         {category.itemCountLabel && (
-          <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ivory/95 backdrop-blur-sm border border-hairline text-[10px] font-medium uppercase tracking-[0.2em] text-charcoal">
+          <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-none bg-ivory/95 backdrop-blur-sm border border-hairline text-[10px] font-medium uppercase tracking-[0.2em] text-charcoal">
             {category.itemCountLabel}
           </span>
         )}
