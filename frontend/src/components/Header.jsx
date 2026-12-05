@@ -24,12 +24,17 @@ export default function Header() {
             className="flex items-center gap-3 group shrink-0"
             aria-label="National Furniture & Interiors Home"
           >
+            <img
+              src={`${import.meta.env.BASE_URL}logo.jpg`}
+              alt="National Furniture & Interiors logo"
+              className="w-11 h-11 rounded-xl object-cover border border-brass/40 shadow-sm group-hover:scale-105 transition-transform"
+            />
             <div className="leading-tight">
               <span className="block font-display text-xl sm:text-2xl text-ink group-hover:text-teak transition-colors">
-                NFI Store
+                National Furniture
               </span>
               <span className="block text-[11px] text-mute tracking-wide">
-                National Furniture &amp; Interiors
+                &amp; Interiors · You dream it, we shape it
               </span>
             </div>
           </Link>

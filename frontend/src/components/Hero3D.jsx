@@ -5,14 +5,14 @@ import { Pause, Play } from 'lucide-react';
 const Scene = lazy(() => import('./WorkshopScene.jsx'));
 
 const STAGES = [
-  'Timber arrives',
-  'Measured & cut',
-  'Frame assembled',
-  'Upholstered',
-  'Finishing touches',
-  'Ready for your home',
+  'Solid Teak Plinth',
+  'Mortise & Tenon Frame',
+  'Belgian Linen Cushioning',
+  'Accent Pillows & Brass',
+  'Architectural Lighting',
+  'Ready for Your Residence',
 ];
-const STARTS = [0, 3, 8.5, 15, 21, 25];
+const STARTS = [0, 4, 8, 12, 16, 20];
 
 function hasWebGL() {
   try {

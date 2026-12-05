@@ -26,11 +26,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <div>
-              <p className="eyebrow text-brass mb-2">Est. 1998 · Bengaluru &amp; Hyderabad</p>
-              <h3 className="font-editorial text-2xl sm:text-3xl text-ivory font-normal">
-                National Furniture &amp; Interiors
-              </h3>
+            <div className="flex items-center gap-3.5">
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpg`}
+                alt="National Furniture & Interiors logo"
+                className="w-12 h-12 rounded-xl object-cover border border-brass/40 shrink-0"
+              />
+              <div>
+                <p className="eyebrow text-brass mb-1">Est. 1998 · Bengaluru &amp; Hyderabad</p>
+                <h3 className="font-editorial text-2xl sm:text-3xl text-ivory font-normal">
+                  National Furniture &amp; Interiors
+                </h3>
+              </div>
             </div>
             <p className="text-sm text-ivory/75 leading-relaxed max-w-sm">
               Where architectural heritage meets modern living. Bespoke kiln-dried teak furniture,
