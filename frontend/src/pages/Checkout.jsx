@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   Lock,
   ArrowLeft,
+  Download,
+  X,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatINR } from '../utils/formatters';
@@ -19,6 +21,89 @@ const PAYMENT_METHODS = [
   { id: 'netbanking', label: 'NetBanking (All Major Indian Banks)', icon: Building2 },
   { id: 'cod', label: 'Pay on White-Glove Delivery / Studio', icon: Banknote },
 ];
+
+function downloadPdfReceipt(order) {
+  const rows = order.items
+    .map(
+      (i) => `
+      <tr>
+        <td style="padding:10px 8px;border-bottom:1px solid #e5dfd3;">${i.name}<br><small style="color:#6b645a;">Finish: ${i.finish}</small></td>
+        <td style="padding:10px 8px;border-bottom:1px solid #e5dfd3;text-align:center;">${i.quantity}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #e5dfd3;text-align:right;">₹${Number(i.price * i.quantity).toLocaleString('en-IN')}</td>
+      </tr>`
+    )
+    .join('');
+
+  const html = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Receipt ${order.orderId} - National Furniture & Interiors</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #26231F; padding: 40px; max-width: 760px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #8B5E3C; padding-bottom: 18px; margin-bottom: 24px; }
+    .brand { font-size: 22px; font-weight: 700; color: #26231F; }
+    .sub { font-size: 12px; color: #6B645A; margin-top: 4px; }
+    .meta { background: #F7F3EA; padding: 16px; border: 1px solid #DDD4C3; margin-bottom: 24px; font-size: 13px; line-height: 1.7; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 10px 8px; border-bottom: 2px solid #26231F; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .totals { margin-top: 20px; text-align: right; font-size: 14px; line-height: 1.8; }
+    .grand { font-size: 18px; font-weight: 700; border-top: 1px solid #26231F; padding-top: 8px; margin-top: 8px; }
+    .footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid #DDD4C3; font-size: 11px; color: #6B645A; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">National Furniture &amp; Interiors</div>
+      <div class="sub">HSR Layout Experience Studio · Sec-02, 24th Main Rd, Bengaluru 560102 · +91 96636 28302</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:#8B5E3C;font-weight:700;">Payment Receipt</div>
+      <div style="font-size:13px;margin-top:4px;">${new Date(order.createdAt).toLocaleString('en-IN')}</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div><strong>Order Reference:</strong> ${order.orderId}</div>
+    <div><strong>Razorpay Payment ID:</strong> ${order.paymentId}</div>
+    <div><strong>Payment Mode:</strong> ${order.paymentMethod.toUpperCase()} (Demo Gateway)</div>
+    <div><strong>Patron:</strong> ${order.customer.fullName} · ${order.customer.phone}${order.customer.email ? ` · ${order.customer.email}` : ''}</div>
+    <div><strong>Delivery Address:</strong> ${order.customer.address}, ${order.customer.city} – ${order.customer.pincode}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th style="text-align:center;">Qty</th>
+        <th style="text-align:right;">Amount</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>
+  </table>
+
+  <div class="totals">
+    <div>Subtotal: ₹${Number(order.subtotal).toLocaleString('en-IN')}</div>
+    ${order.discount > 0 ? `<div>Privilege Discount: -₹${Number(order.discount).toLocaleString('en-IN')}</div>` : ''}
+    <div>White-Glove Delivery: Complimentary</div>
+    <div class="grand">Total Paid: ₹${Number(order.total).toLocaleString('en-IN')}</div>
+  </div>
+
+  <div class="footer">
+    10-Year Structural Teak Warranty · This is a computer-generated demo payment receipt from National Furniture &amp; Interiors.
+  </div>
+  <script>window.onload = function() { window.print(); };</script>
+</body>
+</html>`;
+
+  const win = window.open('', '_blank', 'width=840,height=900');
+  if (win) {
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+}
 
 export default function Checkout() {
   const { items, subtotal, clearCart } = useCart();
@@ -36,24 +121,23 @@ export default function Checkout() {
     pincode: '',
     upiId: '',
   });
+  const [razorpayOpen, setRazorpayOpen] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
 
-  const handlePlaceOrder = async (e) => {
-    e.preventDefault();
-    if (!form.fullName.trim() || !form.phone.trim() || !form.address.trim() || !form.pincode.trim()) {
-      setError('Please fill in all required delivery fields.');
-      return;
-    }
-    setError('');
+  const finalizeOrder = async () => {
     setProcessing(true);
-
-    // Simulate payment gateway authorization & create order reference
-    await new Promise((r) => setTimeout(r, 900));
+    await new Promise((r) => setTimeout(r, 800));
     const orderId = `NFI-${Date.now().toString().slice(-6)}`;
+    const paymentId =
+      paymentMethod === 'cod'
+        ? `COD-${Date.now().toString().slice(-6)}`
+        : `rzp_demo_${Math.random().toString(36).slice(2, 10)}`;
+
     const snapshot = {
       orderId,
+      paymentId,
       customer: { ...form },
       paymentMethod,
       items: [...items],
@@ -64,7 +148,22 @@ export default function Checkout() {
     };
     setOrder(snapshot);
     clearCart();
+    setRazorpayOpen(false);
     setProcessing(false);
+  };
+
+  const handlePlaceOrder = async (e) => {
+    e.preventDefault();
+    if (!form.fullName.trim() || !form.phone.trim() || !form.address.trim() || !form.pincode.trim()) {
+      setError('Please fill in all required delivery fields.');
+      return;
+    }
+    setError('');
+    if (paymentMethod === 'cod') {
+      await finalizeOrder();
+    } else {
+      setRazorpayOpen(true);
+    }
   };
 
   if (order) {
@@ -85,8 +184,12 @@ export default function Checkout() {
               <strong className="text-ink">{order.orderId}</strong>
             </p>
             <p>
+              <span className="text-mute">Razorpay Payment ID:</span>{' '}
+              <strong className="text-ink">{order.paymentId}</strong>
+            </p>
+            <p>
               <span className="text-mute">Payment Mode:</span>{' '}
-              <strong className="text-ink uppercase">{order.paymentMethod}</strong> (Demo Gateway)
+              <strong className="text-ink uppercase">{order.paymentMethod}</strong> (Demo Razorpay Gateway)
             </p>
             <p>
               <span className="text-mute">Delivery Address:</span> {order.customer.address},{' '}
@@ -110,7 +213,15 @@ export default function Checkout() {
           </div>
 
           <div className="pt-2 flex flex-wrap gap-3">
-            <Link to="/furniture" className="btn-dark">
+            <button
+              type="button"
+              onClick={() => downloadPdfReceipt(order)}
+              className="btn-dark"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download PDF Receipt</span>
+            </button>
+            <Link to="/furniture" className="btn-line">
               Continue Exploring
             </Link>
             <Link to="/" className="btn-line">
@@ -148,12 +259,11 @@ export default function Checkout() {
         </Link>
 
         <h1 className="font-display heading-section text-ink mb-8">
-          Secure Checkout &amp; Payment Gateway
+          Secure Checkout &amp; Razorpay Demo Gateway
         </h1>
 
         <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-8">
-            {/* Delivery Details */}
             <section className="bg-paper border border-line p-6 sm:p-8 space-y-4">
               <h2 className="font-display text-2xl text-ink pb-3 border-b border-line">
                 1. Delivery &amp; Contact Details
@@ -240,13 +350,12 @@ export default function Checkout() {
               </div>
             </section>
 
-            {/* Payment Gateway */}
             <section className="bg-paper border border-line p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-line">
                 <h2 className="font-display text-2xl text-ink">2. Payment Method</h2>
                 <span className="inline-flex items-center gap-1 text-xs text-sage">
                   <Lock className="w-3.5 h-3.5" />
-                  <span>256-Bit Encrypted (Demo)</span>
+                  <span>Razorpay Demo Mode</span>
                 </span>
               </div>
 
@@ -291,7 +400,6 @@ export default function Checkout() {
             </section>
           </div>
 
-          {/* Order Summary */}
           <aside className="lg:col-span-5 bg-paper border border-line p-6 sm:p-8 space-y-5">
             <h2 className="font-display text-2xl text-ink pb-3 border-b border-line">
               Order Summary ({items.length})
@@ -339,19 +447,82 @@ export default function Checkout() {
               disabled={processing}
               className="w-full btn-dark py-4 text-sm"
             >
-              {processing ? 'Authorizing Payment...' : `Pay ${formatINR(total)} & Place Order`}
+              {processing ? 'Processing...' : `Pay ${formatINR(total)} with Razorpay`}
             </button>
 
             <p className="text-[11px] text-mute flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-teak shrink-0 mt-0.5" />
               <span>
-                Demo payment gateway UI. Connect Razorpay or Stripe keys in production to process
-                live transactions.
+                Demo Razorpay gateway UI. Connect live Razorpay keys in production to process real
+                payments.
               </span>
             </p>
           </aside>
         </form>
       </div>
+
+      {/* Demo Razorpay Modal */}
+      {razorpayOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Razorpay Demo Payment Gateway"
+        >
+          <div className="bg-paper border border-line max-w-md w-full overflow-hidden shadow-2xl">
+            <div className="bg-[#0B1F3A] text-white p-5 flex items-center justify-between">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-blue-200">
+                  Razorpay Trusted Business · Demo
+                </p>
+                <p className="font-semibold text-base mt-0.5">National Furniture &amp; Interiors</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRazorpayOpen(false)}
+                aria-label="Close Razorpay modal"
+                className="p-1.5 text-white/80 hover:text-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <div className="flex items-baseline justify-between pb-4 border-b border-line">
+                <span className="text-xs uppercase tracking-wider text-mute">Amount Payable</span>
+                <span className="text-2xl font-bold text-ink tabular-price">{formatINR(total)}</span>
+              </div>
+
+              <div className="p-3.5 bg-ivory border border-line text-xs space-y-1">
+                <p>
+                  <span className="text-mute">Selected Method:</span>{' '}
+                  <strong className="uppercase text-ink">{paymentMethod}</strong>
+                </p>
+                <p>
+                  <span className="text-mute">Customer:</span> {form.fullName} ({form.phone})
+                </p>
+              </div>
+
+              <button
+                type="button"
+                disabled={processing}
+                onClick={finalizeOrder}
+                className="w-full py-3.5 bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#14335D] disabled:opacity-60 transition-colors"
+              >
+                {processing ? 'Authorizing Demo Payment...' : `Authorize & Pay ${formatINR(total)}`}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRazorpayOpen(false)}
+                className="w-full py-2 text-xs text-mute hover:text-ink"
+              >
+                Cancel Payment
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
