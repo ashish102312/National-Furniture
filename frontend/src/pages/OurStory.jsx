@@ -21,21 +21,24 @@ const PILLARS = [
 export default function OurStory() {
   return (
     <div className="bg-ivory">
-      <section className="border-b border-hairline bg-linen/60">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden border-b border-hairline bg-gradient-to-br from-ink via-espresso to-ink text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,161,92,0.18),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="eyebrow text-teak">Est. 1998 · Bengaluru &amp; Hyderabad</p>
-            <h1 className="font-editorial heading-hero font-normal text-charcoal">
+            <h1 className="font-editorial heading-hero font-normal text-paper">
               Where Architectural Heritage Meets Modern Living.
             </h1>
-            <p className="text-base text-stone leading-relaxed">
+            <p className="text-base text-paper/80 leading-relaxed">
               Founded in 1998, National Furniture &amp; Interiors began as a specialist timber
               atelier dedicated to preserving traditional Indian joinery while embracing clean
               contemporary proportions.
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] rounded-2xl bg-linen border border-hairline shadow-[0_10px_28px_-12px_rgba(20,19,17,0.12)] overflow-hidden">
+            <div className="aspect-[4/3] rounded-none bg-linen border border-hairline/30 shadow-[0_10px_28px_-12px_rgba(20,19,17,0.3)] overflow-hidden">
               <EditorialImage
                 src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1400&q=80"
                 alt="Handcrafted solid wood furniture joinery in atelier"
