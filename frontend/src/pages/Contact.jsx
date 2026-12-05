@@ -15,13 +15,22 @@ const STUDIOS = [
 export default function Contact() {
   return (
     <div className="bg-ivory">
-      <section className="border-b border-hairline bg-linen/60">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
-          <p className="eyebrow text-teak mb-2">Experience Studios &amp; Atelier Desk</p>
-          <h1 className="font-editorial heading-hero font-normal text-charcoal max-w-3xl">
+      <section className="relative overflow-hidden border-b border-hairline bg-ink text-paper">
+        <img
+          src={`${import.meta.env.BASE_URL}studio-bg.jpg`}
+          alt="Experience Studio courtyard surroundings"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+          <p className="eyebrow text-brass mb-2">Experience Studios &amp; Atelier Desk</p>
+          <h1 className="font-editorial heading-hero font-normal text-paper max-w-3xl drop-shadow-sm">
             Visit Our Studios or Request Custom Dimensions
           </h1>
-          <p className="mt-4 text-base text-stone max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base text-paper/85 max-w-2xl leading-relaxed drop-shadow-sm">
             Walk through room vignettes, inspect seasoned teak &amp; linen swatches in person, or
             share your architectural floorplan with our Bengaluru and Hyderabad teams.
           </p>
