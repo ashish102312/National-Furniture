@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Ruler,
@@ -13,8 +13,14 @@ import {
   X,
   Check,
   Sparkles,
+  ShoppingBag,
+  Heart,
+  Plus,
+  Minus,
+  MapPin,
 } from 'lucide-react';
 import { api } from '../services/api';
+import { useCart } from '../context/CartContext';
 import EditorialImage from '../components/EditorialImage';
 import ProductCard from '../components/ProductCard';
 import ConsultationForm from '../components/ConsultationForm';
@@ -22,12 +28,18 @@ import { formatINR, formatStockStatus } from '../utils/formatters';
 
 export default function ProductDetails() {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { addToCart, wishlist, toggleWishlist } = useCart();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
   const [completeTheLook, setCompleteTheLook] = useState([]);
   const [recentlyViewed, setRecentlyViewed] = useState([]);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedFinish, setSelectedFinish] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const [addedToBag, setAddedToBag] = useState(false);
+  const [pincode, setPincode] = useState('');
+  const [pincodeMsg, setPincodeMsg] = useState('');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -262,16 +274,109 @@ export default function ProductDetails() {
                 </div>
               )}
 
-              {/* Action Buttons */}
-              <div className="pt-2 space-y-2.5">
+              {/* Action Buttons: Quantity + Add to Bag + Wishlist + Instant Buy Now */}
+              <div className="pt-2 space-y-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex items-center border border-line bg-ivory h-11">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="px-3 h-full text-ink hover:bg-linen"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <span className="px-3 text-sm font-medium tabular-price">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => q + 1)}
+                      aria-label="Increase quantity"
+                      className="px-3 h-full text-ink hover:bg-linen"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(product, selectedFinish, quantity);
+                      setAddedToBag(true);
+                      setTimeout(() => setAddedToBag(false), 1800);
+                    }}
+                    className="flex-1 h-11 bg-ink text-paper text-xs font-semibold uppercase tracking-[0.16em] hover:bg-teak transition-colors flex items-center justify-center gap-2"
+                  >
+                    {addedToBag ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+                    <span>{addedToBag ? 'Added to Bag' : 'Add to Bag'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.slug)}
+                    aria-label="Toggle wishlist"
+                    className="h-11 w-11 border border-line bg-ivory flex items-center justify-center text-ink hover:border-ink transition-colors"
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${
+                        wishlist.includes(product.slug) ? 'fill-teak text-teak' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToCart(product, selectedFinish, quantity);
+                    navigate('/checkout');
+                  }}
+                  className="w-full h-11 bg-teak text-paper text-xs font-semibold uppercase tracking-[0.16em] hover:bg-teak-dark transition-colors"
+                >
+                  Instant Checkout · Buy Now
+                </button>
+
+                {/* PIN Code Delivery Checker */}
+                <div className="p-3.5 bg-ivory border border-line space-y-2">
+                  <p className="text-[10.5px] uppercase tracking-[0.14em] text-mute font-semibold flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-teak" />
+                    <span>Check Delivery &amp; Installation Date</span>
+                  </p>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={pincode}
+                      onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
+                      placeholder="Enter 6-digit PIN Code"
+                      className="flex-1 bg-paper border border-line px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-teak"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (pincode.length !== 6) {
+                          setPincodeMsg('Please enter a valid 6-digit PIN code.');
+                        } else if (pincode.startsWith('560')) {
+                          setPincodeMsg(`Free White-Glove Delivery & Setup in Bengaluru (${pincode}) within 5–7 days.`);
+                        } else {
+                          setPincodeMsg(`Insured Pan-India Delivery to ${pincode} in 10–14 business days.`);
+                        }
+                      }}
+                      className="px-4 py-1.5 bg-ink text-paper text-[11px] font-semibold uppercase tracking-wider hover:bg-teak"
+                    >
+                      Check
+                    </button>
+                  </div>
+                  {pincodeMsg && <p className="text-xs text-sage font-medium">{pincodeMsg}</p>}
+                </div>
+
                 <button
                   type="button"
                   onClick={() =>
                     commissionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
-                  className="w-full btn-dark py-3.5"
+                  className="w-full btn-line py-2.5 text-xs"
                 >
-                  <Sparkles className="w-4 h-4 text-brass" aria-hidden="true" />
+                  <Sparkles className="w-3.5 h-3.5 text-teak" aria-hidden="true" />
                   <span>Request Custom Quote &amp; Studio Viewing</span>
                 </button>
 
