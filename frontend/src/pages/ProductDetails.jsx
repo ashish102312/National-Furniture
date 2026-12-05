@@ -1,18 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Ruler, Clock, ShieldCheck, Layers } from 'lucide-react';
+import {
+  ArrowLeft,
+  Ruler,
+  Clock,
+  ShieldCheck,
+  Layers,
+  Truck,
+  Phone,
+  MessageCircle,
+  Maximize2,
+  X,
+  Check,
+  Sparkles,
+} from 'lucide-react';
 import { api } from '../services/api';
 import EditorialImage from '../components/EditorialImage';
+import ProductCard from '../components/ProductCard';
 import ConsultationForm from '../components/ConsultationForm';
 import { formatINR, formatStockStatus } from '../utils/formatters';
 
 export default function ProductDetails() {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
+  const [related, setRelated] = useState([]);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedFinish, setSelectedFinish] = useState('');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const commissionRef = useRef(null);
 
   useEffect(() => {
     let mounted = true;
@@ -26,6 +43,11 @@ export default function ProductDetails() {
         setProduct(prod);
         setActiveImgIdx(0);
         setSelectedFinish(prod?.finishOptions?.[0] || '');
+
+        const relRes = await api.getProducts({ limit: 4 });
+        if (mounted) {
+          setRelated((relRes.data?.items || []).filter((p) => p.slug !== slug).slice(0, 3));
+        }
       } catch (err) {
         if (!mounted) return;
         setError(err.message || 'Could not load this piece.');
@@ -41,13 +63,13 @@ export default function ProductDetails() {
 
   if (loading) {
     return (
-      <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-16">
+      <div className="wrap py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7 aspect-[4/3] bg-linen animate-pulse" />
+          <div className="lg:col-span-7 aspect-[4/3] rounded-2xl bg-linen animate-pulse" />
           <div className="lg:col-span-5 space-y-4">
-            <div className="h-8 bg-linen animate-pulse w-3/4" />
-            <div className="h-24 bg-linen animate-pulse" />
-            <div className="h-48 bg-linen animate-pulse" />
+            <div className="h-8 rounded-lg bg-linen animate-pulse w-3/4" />
+            <div className="h-24 rounded-xl bg-linen animate-pulse" />
+            <div className="h-48 rounded-2xl bg-linen animate-pulse" />
           </div>
         </div>
       </div>
@@ -56,13 +78,10 @@ export default function ProductDetails() {
 
   if (error || !product) {
     return (
-      <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-20 text-center space-y-5">
-        <h1 className="font-editorial text-4xl text-charcoal">Piece Not Found</h1>
-        <p className="text-sm text-stone">{error || 'This catalogue edition is currently unavailable.'}</p>
-        <Link
-          to="/furniture"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-charcoal text-ivory text-xs uppercase tracking-[0.16em]"
-        >
+      <div className="wrap py-20 text-center space-y-5">
+        <h1 className="font-display text-4xl text-ink">Piece Not Found</h1>
+        <p className="text-sm text-mute">{error || 'This catalogue edition is currently unavailable.'}</p>
+        <Link to="/furniture" className="btn-dark">
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Return to Catalogue</span>
         </Link>
@@ -72,13 +91,25 @@ export default function ProductDetails() {
 
   const images = product.images?.length ? product.images : [{ url: '', alt: product.name }];
   const activeImage = images[activeImgIdx] || images[0];
+  const savings =
+    product.price && product.compareAtPrice && product.compareAtPrice > product.price
+      ? product.compareAtPrice - product.price
+      : 0;
+  const whatsappText = encodeURIComponent(
+    `Hello National Furniture & Interiors, I would like to enquire about "${product.name}" (SKU: ${product.sku})${
+      selectedFinish ? ` in ${selectedFinish}` : ''
+    }.`
+  );
 
   return (
     <div className="bg-ivory">
-      <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-16">
+      <div className="wrap py-10 lg:py-14">
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-muted" aria-label="Breadcrumb">
-          <Link to="/furniture" className="hover:text-charcoal inline-flex items-center gap-1.5">
+        <nav
+          className="mb-8 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-mute"
+          aria-label="Breadcrumb"
+        >
+          <Link to="/furniture" className="hover:text-ink inline-flex items-center gap-1.5">
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Catalogue</span>
           </Link>
@@ -87,25 +118,30 @@ export default function ProductDetails() {
               <span>/</span>
               <Link
                 to={`/furniture?category=${encodeURIComponent(product.category.slug)}`}
-                className="hover:text-charcoal"
+                className="hover:text-ink"
               >
                 {product.category.name}
               </Link>
             </>
           )}
           <span>/</span>
-          <span className="text-charcoal truncate">{product.name}</span>
+          <span className="text-ink truncate">{product.name}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Gallery */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="aspect-[4/3] rounded-2xl bg-linen border border-hairline shadow-[0_8px_28px_-10px_rgba(20,19,17,0.1)] overflow-hidden">
-              <EditorialImage
-                src={activeImage.url}
-                alt={activeImage.alt || product.name}
-                eager
-              />
+          <div className="lg:col-span-7 space-y-4 lg:sticky lg:top-24">
+            <div className="group relative aspect-[4/3] rounded-2xl bg-linen border border-line shadow-[0_12px_36px_-12px_rgba(38,35,31,0.14)] overflow-hidden">
+              <EditorialImage src={activeImage.url} alt={activeImage.alt || product.name} eager />
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Enlarge product image"
+                className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-paper/90 backdrop-blur-sm border border-line text-xs text-ink hover:bg-ink hover:text-paper transition-colors shadow-sm"
+              >
+                <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Zoom</span>
+              </button>
             </div>
 
             {images.length > 1 && (
@@ -115,8 +151,10 @@ export default function ProductDetails() {
                     key={idx}
                     type="button"
                     onClick={() => setActiveImgIdx(idx)}
-                    className={`aspect-[4/3] rounded-xl overflow-hidden border ${
-                      idx === activeImgIdx ? 'border-charcoal' : 'border-hairline opacity-75 hover:opacity-100'
+                    className={`aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all ${
+                      idx === activeImgIdx
+                        ? 'border-teak shadow-sm'
+                        : 'border-line opacity-75 hover:opacity-100'
                     }`}
                   >
                     <EditorialImage src={img.url} alt={img.alt || `${product.name} view ${idx + 1}`} />
@@ -126,81 +164,126 @@ export default function ProductDetails() {
             )}
           </div>
 
-          {/* Specifications */}
+          {/* Specifications & Commission Panel */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-2 pb-6 border-b border-hairline">
+            <div className="rounded-2xl bg-paper border border-line shadow-[0_8px_28px_-12px_rgba(38,35,31,0.08)] p-6 sm:p-8 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.16em]">
                 <span className="text-teak font-semibold">
                   {product.category?.name || 'Bespoke Furniture'}
                 </span>
-                <span className="text-muted">SKU: {product.sku}</span>
-              </div>
-
-              <h1 className="font-editorial text-4xl sm:text-5xl font-normal text-charcoal leading-tight">
-                {product.name}
-              </h1>
-
-              {product.collection && (
-                <p className="text-xs uppercase tracking-[0.14em] text-stone">
-                  Collection: {product.collection}
-                </p>
-              )}
-
-              <div className="pt-3 flex items-baseline gap-3">
-                <span className="text-2xl font-semibold text-charcoal">
-                  {formatINR(product.price, product.currency)}
-                </span>
-                {product.compareAtPrice && product.compareAtPrice > product.price && (
-                  <span className="text-sm text-muted line-through">
-                    {formatINR(product.compareAtPrice, product.currency)}
-                  </span>
-                )}
-                <span className="ml-auto px-3 py-1 rounded-full bg-linen border border-hairline text-[11px] uppercase tracking-[0.14em] text-charcoal">
+                <span className="px-3 py-1 rounded-full bg-ivory border border-line text-[10.5px] text-ink">
                   {formatStockStatus(product.stockStatus)}
                 </span>
               </div>
-              <p className="text-[11px] text-muted">
-                Illustrative studio pricing. Final estimate confirmed upon dimension &amp; finish selection.
-              </p>
-            </div>
 
-            <p className="text-sm sm:text-base text-stone leading-relaxed">
-              {product.description || product.shortDescription}
-            </p>
-
-            {/* Finish Options */}
-            {product.finishOptions?.length > 0 && (
-              <div className="space-y-2.5">
-                <p className="text-xs uppercase tracking-[0.14em] text-charcoal font-semibold">
-                  Timber &amp; Upholstery Finish
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {product.finishOptions.map((finish) => (
-                    <button
-                      key={finish}
-                      type="button"
-                      onClick={() => setSelectedFinish(finish)}
-                      className={`px-4 py-2 rounded-full text-xs border transition-colors ${
-                        selectedFinish === finish
-                          ? 'bg-charcoal text-ivory border-charcoal'
-                          : 'bg-alabaster text-charcoal border-hairline hover:border-charcoal'
-                      }`}
-                    >
-                      {finish}
-                    </button>
-                  ))}
+              <div>
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-light text-ink leading-[1.1]">
+                  {product.name}
+                </h1>
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-mute">
+                  <span>SKU: {product.sku}</span>
+                  {product.collection && (
+                    <>
+                      <span>·</span>
+                      <span>{product.collection}</span>
+                    </>
+                  )}
                 </div>
               </div>
-            )}
+
+              <div className="pt-4 border-t border-line">
+                <div className="flex flex-wrap items-baseline gap-3 tabular-price">
+                  <span className="text-3xl font-semibold text-ink">
+                    {formatINR(product.price, product.currency)}
+                  </span>
+                  {savings > 0 && (
+                    <>
+                      <span className="text-sm text-mute line-through">
+                        {formatINR(product.compareAtPrice, product.currency)}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-sage/15 text-sage text-xs font-semibold">
+                        Save {formatINR(savings, product.currency)}
+                      </span>
+                    </>
+                  )}
+                </div>
+                <p className="mt-1.5 text-xs text-mute">
+                  Inclusive of white-glove in-home setup · 0% No-Cost EMI options available
+                </p>
+              </div>
+
+              <p className="text-sm sm:text-[15px] text-stone leading-relaxed">
+                {product.description || product.shortDescription}
+              </p>
+
+              {/* Finish Selector */}
+              {product.finishOptions?.length > 0 && (
+                <div className="space-y-2.5 pt-1">
+                  <p className="text-xs uppercase tracking-[0.14em] text-ink font-semibold">
+                    Select Finish: <span className="text-teak">{selectedFinish}</span>
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.finishOptions.map((finish) => {
+                      const active = selectedFinish === finish;
+                      return (
+                        <button
+                          key={finish}
+                          type="button"
+                          onClick={() => setSelectedFinish(finish)}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs border transition-all ${
+                            active
+                              ? 'bg-ink text-paper border-ink shadow-sm'
+                              : 'bg-ivory text-ink border-line hover:border-ink'
+                          }`}
+                        >
+                          {active && <Check className="w-3 h-3 text-brass" aria-hidden="true" />}
+                          <span>{finish}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Action Buttons */}
+              <div className="pt-2 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    commissionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                  className="w-full btn-dark py-3.5"
+                >
+                  <Sparkles className="w-4 h-4 text-brass" aria-hidden="true" />
+                  <span>Request Custom Quote &amp; Studio Viewing</span>
+                </button>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={`https://wa.me/919663628302?text=${whatsappText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-line py-2.5 text-xs"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 text-sage" aria-hidden="true" />
+                    <span>WhatsApp Desk</span>
+                  </a>
+                  <a href="tel:+919663628302" className="btn-line py-2.5 text-xs">
+                    <Phone className="w-3.5 h-3.5 text-teak" aria-hidden="true" />
+                    <span>Call Studio</span>
+                  </a>
+                </div>
+              </div>
+            </div>
 
             {/* Key Specs */}
-            <div className="rounded-2xl bg-alabaster border border-hairline divide-y divide-hairline text-sm overflow-hidden">
+            <div className="rounded-2xl bg-paper border border-line divide-y divide-line text-sm overflow-hidden">
               {product.dimensions && (
                 <div className="p-4 flex items-start gap-3">
                   <Ruler className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="text-xs uppercase tracking-[0.12em] text-muted">Standard Dimensions</p>
-                    <p className="text-charcoal font-medium mt-0.5">{product.dimensions}</p>
+                    <p className="text-xs uppercase tracking-[0.12em] text-mute">Standard Dimensions</p>
+                    <p className="text-ink font-medium mt-0.5">{product.dimensions}</p>
                   </div>
                 </div>
               )}
@@ -209,8 +292,8 @@ export default function ProductDetails() {
                 <div className="p-4 flex items-start gap-3">
                   <Layers className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="text-xs uppercase tracking-[0.12em] text-muted">Materials &amp; Joinery</p>
-                    <p className="text-charcoal font-medium mt-0.5">{product.materials.join(' · ')}</p>
+                    <p className="text-xs uppercase tracking-[0.12em] text-mute">Materials &amp; Joinery</p>
+                    <p className="text-ink font-medium mt-0.5">{product.materials.join(' · ')}</p>
                   </div>
                 </div>
               )}
@@ -218,35 +301,43 @@ export default function ProductDetails() {
               <div className="p-4 flex items-start gap-3">
                 <Clock className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.12em] text-muted">Indicative Crafting Timeline</p>
-                  <p className="text-charcoal font-medium mt-0.5">
+                  <p className="text-xs uppercase tracking-[0.12em] text-mute">Crafting Timeline</p>
+                  <p className="text-ink font-medium mt-0.5">
                     {product.leadTime || '4–6 weeks bespoke crafting'}
                   </p>
                 </div>
               </div>
 
               <div className="p-4 flex items-start gap-3">
-                <ShieldCheck className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
+                <Truck className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.12em] text-muted">Atelier Assurance</p>
-                  <p className="text-stone text-xs mt-0.5">
-                    Custom sizing, white-glove delivery, and 10-year structural teak warranty terms available.
+                  <p className="text-xs uppercase tracking-[0.12em] text-mute">Delivery &amp; Warranty</p>
+                  <p className="text-mute text-xs mt-0.5">
+                    Free white-glove in-home installation &amp; 10-Year Structural Teak Warranty.
                   </p>
                 </div>
+              </div>
+
+              <div className="p-4 flex items-start gap-3 bg-ivory/60">
+                <ShieldCheck className="w-4 h-4 text-teak shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="text-xs text-stone">
+                  Visit our HSR Layout Experience Studio (Bengaluru) to inspect timber &amp; fabric
+                  swatches in person.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Bespoke Commission / Dimension Enquiry */}
-        <section className="mt-16 pt-14 border-t border-hairline">
-          <div className="max-w-3xl mx-auto rounded-2xl bg-alabaster border border-hairline shadow-[0_8px_28px_-12px_rgba(20,19,17,0.08)] p-6 sm:p-10">
-            <div className="space-y-2 mb-6 pb-6 border-b border-hairline">
+        <section ref={commissionRef} className="mt-16 pt-14 border-t border-line scroll-mt-24">
+          <div className="max-w-3xl mx-auto rounded-2xl bg-paper border border-line shadow-[0_8px_28px_-12px_rgba(38,35,31,0.08)] p-6 sm:p-10">
+            <div className="space-y-2 mb-6 pb-6 border-b border-line">
               <p className="eyebrow text-teak">Commission This Piece</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-charcoal">
+              <h2 className="font-display text-3xl sm:text-4xl text-ink">
                 Request Custom Dimensions or Studio Viewing
               </h2>
-              <p className="text-sm text-stone">
+              <p className="text-sm text-mute">
                 Enquire about <strong>{product.name}</strong>
                 {selectedFinish ? ` in ${selectedFinish}` : ''}. Our studio architects will share
                 swatches, scale drawings, and an itemized quote.
@@ -260,7 +351,53 @@ export default function ProductDetails() {
             />
           </div>
         </section>
+
+        {/* Related Pieces */}
+        {related.length > 0 && (
+          <section className="mt-16 pt-14 border-t border-line">
+            <div className="flex items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="eyebrow text-teak mb-1">Curated Pairings</p>
+                <h2 className="h-lg text-ink">Complementary Signature Pieces</h2>
+              </div>
+              <Link to="/furniture" className="text-xs uppercase tracking-[0.14em] underline hover:text-teak">
+                View All →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {related.map((item) => (
+                <ProductCard key={item._id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
+
+      {/* Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged product view"
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(false)}
+            aria-label="Close zoom view"
+            className="absolute top-5 right-5 p-2.5 rounded-full bg-paper text-ink hover:bg-teak hover:text-paper transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div
+            className="max-w-4xl w-full aspect-[4/3] rounded-2xl overflow-hidden bg-linen border border-paper/20"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <EditorialImage src={activeImage.url} alt={activeImage.alt || product.name} eager />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
