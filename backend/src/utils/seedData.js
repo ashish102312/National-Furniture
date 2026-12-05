@@ -83,7 +83,7 @@ export const DEFAULT_PRODUCTS = [
     currency: 'INR',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80',
+        url: '/sofas/sofa-1.jpg',
         alt: 'Indiranagar Modular Linen Sofa in warm ivory living room',
         isPrimary: true,
       },
@@ -117,7 +117,7 @@ export const DEFAULT_PRODUCTS = [
     currency: 'INR',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80',
+        url: '/sofas/sofa-2.jpg',
         alt: 'Nizamabad Saddle Leather Armchair angled profile',
         isPrimary: true,
       },
@@ -291,7 +291,7 @@ export const DEFAULT_PRODUCTS = [
     currency: 'INR',
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=80',
+        url: '/sofas/sofa-5.jpg',
         alt: 'Lavelle Curved Bouclé Lounge Sofa',
         isPrimary: true,
       },

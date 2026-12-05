@@ -52,7 +52,7 @@ export const FALLBACK_CATEGORIES = [
 export const FALLBACK_PRODUCTS = [
   {
     "_id": "prod-1",
-    "name": "Webster 48 Pair Shoe Rack in Sheesham Finish",
+    "name": "Milano Houndstooth & Slate Atelier Sofa",
     "slug": "webster-48-pair-shoe-rack-in-sheesham-finish-8701322",
     "sku": "NFI-LIV-001",
     "category": {
@@ -60,20 +60,27 @@ export const FALLBACK_PRODUCTS = [
       "slug": "living-storage"
     },
     "collection": "Bespoke Atelier Collection",
-    "shortDescription": "Webster 48 Pair Shoe Rack in Sheesham Finish crafted in Engineered Wood.",
-    "description": "Webster 48 Pair Shoe Rack in Sheesham Finish — handcrafted by National Furniture & Interiors in Engineered Wood. Engineered for enduring comfort, architectural proportion, and everyday elegance.",
+    "shortDescription": "Curved-arm Italian-style sofa with houndstooth bench seat and slate-grey frame.",
+    "description": "An editorial centerpiece featuring a tailored houndstooth-weave bench cushion, curved upholstered arms, and layered jacquard throw pillows.",
     "price": 22999,
     "compareAtPrice": 33399,
     "currency": "INR",
     "images": [
       {
-        "url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80",
-        "alt": "Webster 48 Pair Shoe Rack in Sheesham Finish",
+        "url": "/sofas/sofa-9.jpg",
+        "alt": "Milano Houndstooth & Slate Atelier Sofa",
         "isPrimary": true
+      },
+      {
+        "url": "/sofas/sofa-1.jpg",
+        "alt": "Milano Houndstooth & Slate Atelier Sofa alternate view",
+        "isPrimary": false
       }
     ],
     "materials": [
-      "Engineered Wood"
+          "Houndstooth Jacquard",
+          "Slate Linen",
+          "Kiln-Dried Beech"
     ],
     "dimensions": "Custom & Standard Sizes Available",
     "finishOptions": [
