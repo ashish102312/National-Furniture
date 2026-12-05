@@ -56,18 +56,18 @@ const DROPDOWNS = {
       {
         heading: 'RESIDENTIAL ARCHITECTURE',
         items: [
-          { label: 'Turnkey Home Interiors', to: '/design-services#consultation', icon: HomeIcon },
-          { label: 'Space Planning & 3D VR', to: '/design-services', icon: Compass },
-          { label: 'Bespoke Teak Furniture', to: '/furniture?search=Teak', icon: Ruler },
+          { label: 'Turnkey Home Interiors', to: '/design-services#turnkey-homes', icon: HomeIcon },
+          { label: 'Space Planning & 3D VR', to: '/design-services#space-planning', icon: Compass },
+          { label: 'Bespoke Teak Furniture', to: '/design-services#bespoke-teak', icon: Ruler },
         ],
       },
       {
         heading: 'COMMERCIAL & HOSPITALITY',
         items: [
-          { label: 'Restaurants & Cafés', to: '/design-services#consultation', icon: UtensilsCrossed },
-          { label: 'Hotels & Hospitality', to: '/design-services#consultation', icon: Building2 },
-          { label: 'Offices & Workspaces', to: '/furniture?category=study-office', icon: Briefcase },
-          { label: 'Retail Shops & Showrooms', to: '/design-services#consultation', icon: Store },
+          { label: 'Restaurants & Cafés', to: '/design-services#restaurants-cafes', icon: UtensilsCrossed },
+          { label: 'Hotels & Hospitality', to: '/design-services#hotels-hospitality', icon: Building2 },
+          { label: 'Offices & Workspaces', to: '/design-services#offices-workspaces', icon: Briefcase },
+          { label: 'Retail Shops & Showrooms', to: '/design-services#retail-showrooms', icon: Store },
         ],
       },
     ],
