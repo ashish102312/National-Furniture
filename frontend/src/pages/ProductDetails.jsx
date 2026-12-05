@@ -24,6 +24,8 @@ export default function ProductDetails() {
   const { slug } = useParams();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
+  const [completeTheLook, setCompleteTheLook] = useState([]);
+  const [recentlyViewed, setRecentlyViewed] = useState([]);
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const [selectedFinish, setSelectedFinish] = useState('');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -44,9 +46,24 @@ export default function ProductDetails() {
         setActiveImgIdx(0);
         setSelectedFinish(prod?.finishOptions?.[0] || '');
 
-        const relRes = await api.getProducts({ limit: 4 });
+        const relRes = await api.getProducts({ limit: 12 });
         if (mounted) {
-          setRelated((relRes.data?.items || []).filter((p) => p.slug !== slug).slice(0, 3));
+          const all = (relRes.data?.items || []).filter((p) => p.slug !== slug);
+          const sameCat = all.filter((p) => p.category?.slug === prod?.category?.slug);
+          const otherCat = all.filter((p) => p.category?.slug !== prod?.category?.slug);
+          setRelated((sameCat.length ? sameCat : all).slice(0, 3));
+          setCompleteTheLook(otherCat.slice(0, 3));
+
+          try {
+            const key = 'nfi_recently_viewed';
+            const prev = JSON.parse(localStorage.getItem(key) || '[]');
+            const filtered = prev.filter((p) => p.slug !== prod.slug);
+            setRecentlyViewed(filtered.slice(0, 3));
+            const next = [prod, ...filtered].slice(0, 6);
+            localStorage.setItem(key, JSON.stringify(next));
+          } catch {
+            // ignore storage errors
+          }
         }
       } catch (err) {
         if (!mounted) return;
@@ -352,13 +369,13 @@ export default function ProductDetails() {
           </div>
         </section>
 
-        {/* Related Pieces */}
+        {/* Related Pieces: You May Also Like */}
         {related.length > 0 && (
           <section className="mt-16 pt-14 border-t border-line">
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
-                <p className="eyebrow text-teak mb-1">Curated Pairings</p>
-                <h2 className="h-lg text-ink">Complementary Signature Pieces</h2>
+                <p className="eyebrow text-teak mb-1">You May Also Like</p>
+                <h2 className="h-lg text-ink">Similar Signature Pieces</h2>
               </div>
               <Link to="/furniture" className="text-xs uppercase tracking-[0.14em] underline hover:text-teak">
                 View All →
@@ -366,6 +383,41 @@ export default function ProductDetails() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {related.map((item) => (
+                <ProductCard key={item._id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Complete the Look */}
+        {completeTheLook.length > 0 && (
+          <section className="mt-16 pt-14 border-t border-line">
+            <div className="flex items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="eyebrow text-teak mb-1">Complete the Look</p>
+                <h2 className="h-lg text-ink">Complementary Room Pairings</h2>
+              </div>
+              <Link to="/collections" className="text-xs uppercase tracking-[0.14em] underline hover:text-teak">
+                Explore Collections →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {completeTheLook.map((item) => (
+                <ProductCard key={item._id} product={item} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Recently Viewed */}
+        {recentlyViewed.length > 0 && (
+          <section className="mt-16 pt-14 border-t border-line">
+            <div className="mb-8">
+              <p className="eyebrow text-teak mb-1">Continue Browsing</p>
+              <h2 className="h-lg text-ink">Recently Viewed Pieces</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {recentlyViewed.map((item) => (
                 <ProductCard key={item._id} product={item} />
               ))}
             </div>
