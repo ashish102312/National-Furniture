@@ -140,8 +140,9 @@ function ArchitecturalScene({ reduced, paused, jump, onStage }) {
 
     // 5 & 6. Architectural Lighting & Smooth Turntable
     const hov = hovered.current ? 1 : 0;
-    const baseRot = reduced ? 0.25 : Math.sin(now * 0.35) * 0.22 + reveal * 0.25;
-    sofaGroup.current.rotation.y = lerp(sofaGroup.current.rotation.y, baseRot + hov * 0.14, 0.04);
+    const idleRot = reduced ? 0.25 : Math.sin(now * 0.35) * 0.22 + reveal * 0.25;
+    const targetRot = hovered.current && !reduced ? state.pointer.x * Math.PI + reveal * 0.25 : idleRot;
+    sofaGroup.current.rotation.y = lerp(sofaGroup.current.rotation.y, targetRot, 0.05);
     sofaGroup.current.scale.setScalar(lerp(sofaGroup.current.scale.x, 1 + hov * 0.025, 0.06));
 
     if (brassRing.current) {
@@ -199,20 +200,6 @@ function ArchitecturalScene({ reduced, paused, jump, onStage }) {
       />
       <directionalLight ref={rimLight} position={[5, 5, -4]} intensity={1.4} color="#FFD7A3" />
       <fog attach="fog" args={['#F4EADA', 14, 28]} />
-
-      {/* Architectural Gallery Plinth */}
-      <mesh receiveShadow position={[0, -0.18, 0]}>
-        <cylinderGeometry args={[4.4, 4.6, 0.36, 64]} />
-        <meshStandardMaterial color="#2C241E" roughness={0.55} />
-      </mesh>
-      <mesh receiveShadow position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[4.35, 64]} />
-        <meshStandardMaterial color="#E6DCCB" roughness={0.9} />
-      </mesh>
-      <mesh ref={brassRing} position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[3.15, 3.22, 72]} />
-        <meshBasicMaterial color="#C9A15C" transparent opacity={0.35} />
-      </mesh>
 
       {/* Bespoke Sofa Centerpiece */}
       <group
