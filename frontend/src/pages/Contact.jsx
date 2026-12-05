@@ -10,7 +10,6 @@ const STUDIOS = [
     hours: 'Mon–Sun 10:00 AM – 8:30 PM',
     mapUrl: 'https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102',
   }
-  
 ];
 
 export default function Contact() {
