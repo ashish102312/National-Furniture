@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Loader2, ArrowRight, MessageCircle } from 'lucide-react';
 import { api } from '../services/api';
 
 const consultationSchema = z.object({
@@ -33,7 +33,13 @@ export default function ConsultationForm({
   defaultStudio = '',
   compact = false,
 }) {
-  const [submitState, setSubmitState] = useState({ status: 'idle', message: '' });
+  const [submitState, setSubmitState] = useState({
+    status: 'idle',
+    message: '',
+    phone: '',
+    whatsappUrl: '',
+    smsUrl: '',
+  });
 
   const {
     register,
@@ -71,17 +77,23 @@ export default function ConsultationForm({
   }, [defaultInterest, setValue]);
 
   const onSubmit = async (values) => {
-    setSubmitState({ status: 'idle', message: '' });
+    setSubmitState({ status: 'idle', message: '', phone: '', whatsappUrl: '', smsUrl: '' });
     try {
       const res = await api.submitEnquiry({
         ...values,
         sourcePage,
       });
+      const digits = values.phone.replace(/\D/g, '');
+      const waPhone = digits.length === 10 ? `91${digits}` : digits;
+      const confirmText = `Hello ${values.fullName}, thank you for booking your complimentary 3D Design Consultation with National Furniture & Interiors (${values.preferredStudio || 'HSR Layout Studio'}). Focus: ${values.interest}${values.preferredDate ? ` · Date: ${values.preferredDate}` : ''}. Our studio team will connect with you shortly.`;
       setSubmitState({
         status: 'success',
         message:
           res.message ||
           'Thank you. Your consultation enquiry has been recorded for our studio team.',
+        phone: values.phone,
+        whatsappUrl: `https://wa.me/${waPhone}?text=${encodeURIComponent(confirmText)}`,
+        smsUrl: `sms:${values.phone}?body=${encodeURIComponent(confirmText)}`,
       });
       reset({
         fullName: '',
@@ -113,13 +125,36 @@ export default function ConsultationForm({
       {submitState.status === 'success' && (
         <div
           role="status"
-          className="p-4 rounded-xl border border-sage/40 bg-sage/10 text-charcoal flex items-start gap-3 text-sm"
+          className="p-4 rounded-xl border border-sage/40 bg-sage/10 text-charcoal space-y-3 text-sm"
         >
-          <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <p className="font-semibold">Enquiry Received</p>
-            <p className="text-stone mt-0.5">{submitState.message}</p>
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">
+                Enquiry Received {submitState.phone ? `· Confirmation for ${submitState.phone}` : ''}
+              </p>
+              <p className="text-stone mt-0.5">{submitState.message}</p>
+            </div>
           </div>
+          {submitState.whatsappUrl && (
+            <div className="flex flex-wrap gap-2 pl-8">
+              <a
+                href={submitState.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-charcoal text-ivory text-xs uppercase tracking-wider hover:bg-teak transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-brass" />
+                <span>Send Confirmation to {submitState.phone} (WhatsApp)</span>
+              </a>
+              <a
+                href={submitState.smsUrl}
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-charcoal/40 text-charcoal text-xs uppercase tracking-wider hover:bg-ivory transition-colors"
+              >
+                <span>Send SMS</span>
+              </a>
+            </div>
+          )}
         </div>
       )}
 
