@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu,
   Calendar,
   ShoppingBag,
   Heart,
+  Search,
+  User,
+  Bell,
   ChevronDown,
   Armchair,
   LampFloor,
@@ -93,12 +96,17 @@ const DROPDOWNS = {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const [openUtility, setOpenUtility] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
   const { totalCount, wishlist } = useCart();
   const navRef = useRef(null);
+  const utilityRef = useRef(null);
+  const navigate = useNavigate();
   const { pathname, search } = useLocation();
 
   useEffect(() => {
     setOpenMenu(null);
+    setOpenUtility(null);
   }, [pathname, search]);
 
   useEffect(() => {
@@ -106,9 +114,15 @@ export default function Header() {
       if (navRef.current && !navRef.current.contains(e.target)) {
         setOpenMenu(null);
       }
+      if (utilityRef.current && !utilityRef.current.contains(e.target)) {
+        setOpenUtility(null);
+      }
     };
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setOpenMenu(null);
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setOpenUtility(null);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('keydown', handleEsc);
@@ -247,28 +261,145 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div ref={utilityRef} className="flex items-center gap-4">
+            {/* Search */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenUtility(openUtility === 'search' ? null : 'search')}
+                aria-label="Search furniture"
+                className="p-1.5 text-ink hover:text-teak transition-colors"
+              >
+                <Search className="w-[18px] h-[18px]" aria-hidden="true" />
+              </button>
+              {openUtility === 'search' && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setOpenUtility(null);
+                    navigate(`/furniture${searchQuery.trim() ? `?search=${encodeURIComponent(searchQuery.trim())}` : ''}`);
+                  }}
+                  className="absolute right-0 top-full mt-3 w-72 bg-paper border border-line shadow-xl p-3 flex gap-2 z-50"
+                >
+                  <input
+                    type="search"
+                    autoFocus
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search teak, sofa, dining..."
+                    className="flex-1 bg-ivory border border-line px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-teak"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3 py-1.5 bg-ink text-paper text-xs uppercase tracking-wider hover:bg-teak"
+                  >
+                    Go
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Account: Sign In / Create Account */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenUtility(openUtility === 'account' ? null : 'account')}
+                aria-label="Account menu"
+                aria-expanded={openUtility === 'account'}
+                className="p-1.5 text-ink hover:text-teak transition-colors"
+              >
+                <User className="w-[18px] h-[18px]" aria-hidden="true" />
+              </button>
+              {openUtility === 'account' && (
+                <div className="absolute right-0 top-full mt-3 w-48 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50 divide-y divide-line">
+                  <Link
+                    to="/admin/login"
+                    onClick={() => setOpenUtility(null)}
+                    className="block px-4 py-3 text-sm font-medium text-ink hover:bg-ivory hover:text-teak transition-colors"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/contact#enquiry"
+                    onClick={() => setOpenUtility(null)}
+                    className="block px-4 py-3 text-sm text-mute hover:bg-ivory hover:text-ink transition-colors"
+                  >
+                    Create Account
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Wishlist */}
             <Link
               to="/wishlist"
               aria-label={`Saved wishlist (${wishlist.length} items)`}
-              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+              className="relative p-1.5 text-ink hover:text-teak transition-colors"
             >
-              <Heart className="w-4 h-4" aria-hidden="true" />
+              <Heart className="w-[18px] h-[18px]" aria-hidden="true" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
                   {wishlist.length}
                 </span>
               )}
             </Link>
 
+            {/* Notifications */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenUtility(openUtility === 'notifications' ? null : 'notifications')}
+                aria-label="Notifications"
+                aria-expanded={openUtility === 'notifications'}
+                className="relative p-1.5 text-ink hover:text-teak transition-colors"
+              >
+                <Bell className="w-[18px] h-[18px]" aria-hidden="true" />
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-teak" />
+              </button>
+              {openUtility === 'notifications' && (
+                <div className="absolute right-0 top-full mt-3 w-72 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50">
+                  <div className="px-4 py-2.5 bg-ivory border-b border-line text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">
+                    Studio Updates
+                  </div>
+                  <div className="divide-y divide-line text-xs">
+                    <Link
+                      to="/furniture"
+                      onClick={() => setOpenUtility(null)}
+                      className="block px-4 py-3 hover:bg-ivory transition-colors"
+                    >
+                      <p className="font-semibold text-ink">EXTRA10K Privilege Active</p>
+                      <p className="text-mute mt-0.5">Save up to ₹10,000 on bespoke teak orders.</p>
+                    </Link>
+                    <Link
+                      to="/collections"
+                      onClick={() => setOpenUtility(null)}
+                      className="block px-4 py-3 hover:bg-ivory transition-colors"
+                    >
+                      <p className="font-semibold text-ink">Deccan Atelier Editions</p>
+                      <p className="text-mute mt-0.5">Explore our latest solid-wood &amp; leather suite.</p>
+                    </Link>
+                    <Link
+                      to="/design-services#cost-estimator"
+                      onClick={() => setOpenUtility(null)}
+                      className="block px-4 py-3 hover:bg-ivory transition-colors"
+                    >
+                      <p className="font-semibold text-ink">Turnkey Cost Estimator Live</p>
+                      <p className="text-mute mt-0.5">Calculate Bengaluru residential &amp; commercial budgets.</p>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Bag */}
             <Link
               to="/cart"
               aria-label={`Shopping bag (${totalCount} items)`}
-              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+              className="relative p-1.5 text-ink hover:text-teak transition-colors"
             >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              <ShoppingBag className="w-[18px] h-[18px]" aria-hidden="true" />
               {totalCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
                   {totalCount}
                 </span>
               )}
