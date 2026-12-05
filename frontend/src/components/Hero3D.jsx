@@ -64,19 +64,19 @@ export default function Hero3D() {
         muted
         playsInline
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover blur-[3px] scale-105"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-ivory/65"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/40 to-black/20"
         aria-hidden="true"
       />
       <div className="wrap grid min-h-[calc(100svh-6.5rem)] items-center gap-6 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-6">
         <div className="relative z-10 max-w-xl">
-          <h1 className="h-xl text-ink">
+          <h1 className="h-xl text-white drop-shadow-sm">
             Crafted for Comfort. Designed for Life.
           </h1>
 
-          <p className="mt-5 max-w-md text-lg text-mute leading-relaxed">
+          <p className="mt-5 max-w-md text-lg text-white/90 leading-relaxed drop-shadow-sm">
             Handcrafted luxury furniture in seasoned teak, white oak and Italian leather, built by
             master craftsmen and made to be lived in for generations.
           </p>
@@ -90,9 +90,9 @@ export default function Hero3D() {
             </Link>
           </div>
 
-          <p className="mt-8 text-sm text-mute" aria-live="polite">
-            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-teak align-middle" />
-            Now: <span className="font-medium text-ink">{STAGES[stage]}</span>
+          <p className="mt-8 text-sm text-white/85" aria-live="polite">
+            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-brass align-middle" />
+            Now: <span className="font-medium text-white">{STAGES[stage]}</span>
           </p>
         </div>
 
