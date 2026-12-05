@@ -4,6 +4,7 @@ import {
   Menu,
   Calendar,
   ShoppingBag,
+  Heart,
   ChevronDown,
   Armchair,
   LampFloor,
@@ -92,7 +93,7 @@ const DROPDOWNS = {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
-  const { totalCount } = useCart();
+  const { totalCount, wishlist } = useCart();
   const navRef = useRef(null);
   const { pathname, search } = useLocation();
 
@@ -247,6 +248,19 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link
+              to="/wishlist"
+              aria-label={`Saved wishlist (${wishlist.length} items)`}
+              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+            >
+              <Heart className="w-4 h-4" aria-hidden="true" />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                  {wishlist.length}
+                </span>
+              )}
+            </Link>
+
             <Link
               to="/cart"
               aria-label={`Shopping bag (${totalCount} items)`}

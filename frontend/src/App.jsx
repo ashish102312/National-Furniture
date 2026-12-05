@@ -8,6 +8,7 @@ import Furniture from './pages/Furniture';
 import ProductDetails from './pages/ProductDetails';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import Wishlist from './pages/Wishlist';
 import DesignServices from './pages/DesignServices';
 import Collections from './pages/Collections';
 import Journal from './pages/Journal';
@@ -71,6 +72,7 @@ export default function App() {
                   <Route path="/products/:slug" element={<ProductDetails />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/wishlist" element={<Wishlist />} />
                   <Route path="/design-services" element={<DesignServices />} />
                   <Route path="/collections" element={<Collections />} />
                   <Route path="/journal" element={<Journal />} />
