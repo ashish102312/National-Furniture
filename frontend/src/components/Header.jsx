@@ -1,19 +1,118 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, Calendar } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import {
+  Menu,
+  Calendar,
+  ChevronDown,
+  Armchair,
+  LampFloor,
+  Utensils,
+  BedDouble,
+  Briefcase,
+  Trees,
+  Home as HomeIcon,
+  Compass,
+  Ruler,
+  UtensilsCrossed,
+  Building2,
+  Store,
+  Calculator,
+  Sparkles,
+} from 'lucide-react';
 import MobileMenu from './MobileMenu';
 
 const NAV_ITEMS = [
-  { label: 'Furniture', to: '/furniture' },
-  { label: 'Design Services', to: '/design-services' },
-  { label: 'Collections', to: '/collections' },
+  { label: 'Furniture', to: '/furniture', dropdownKey: 'furniture' },
+  { label: 'Design Services', to: '/design-services', dropdownKey: 'services' },
+  { label: 'Collections', to: '/collections', dropdownKey: 'collections' },
   { label: 'Journal', to: '/journal' },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
+const DROPDOWNS = {
+  furniture: {
+    sections: [
+      {
+        heading: 'EXPLORE BY ROOM',
+        items: [
+          { label: 'Sofas & Seating', to: '/furniture?category=sofas-seating', icon: Armchair },
+          { label: 'Living & Storage', to: '/furniture?category=living-storage', icon: LampFloor },
+          { label: 'Dining & Tables', to: '/furniture?category=dining-tables', icon: Utensils },
+          { label: 'Beds & Bedroom', to: '/furniture?category=beds-bedroom', icon: BedDouble },
+          { label: 'Study & Office', to: '/furniture?category=study-office', icon: Briefcase },
+          { label: 'Outdoor Living', to: '/furniture?category=outdoor-living', icon: Trees },
+        ],
+      },
+    ],
+    footerLeft: { label: 'Custom Sizing', to: '/contact#enquiry', icon: Ruler },
+    footerRight: { label: 'Explore All →', to: '/furniture' },
+  },
+  services: {
+    sections: [
+      {
+        heading: 'RESIDENTIAL ARCHITECTURE',
+        items: [
+          { label: 'Turnkey Home Interiors', to: '/design-services#consultation', icon: HomeIcon },
+          { label: 'Space Planning & 3D VR', to: '/design-services', icon: Compass },
+          { label: 'Bespoke Teak Furniture', to: '/furniture?search=Teak', icon: Ruler },
+        ],
+      },
+      {
+        heading: 'COMMERCIAL & HOSPITALITY',
+        items: [
+          { label: 'Restaurants & Cafés', to: '/design-services#consultation', icon: UtensilsCrossed },
+          { label: 'Hotels & Hospitality', to: '/design-services#consultation', icon: Building2 },
+          { label: 'Offices & Workspaces', to: '/furniture?category=study-office', icon: Briefcase },
+          { label: 'Retail Shops & Showrooms', to: '/design-services#consultation', icon: Store },
+        ],
+      },
+    ],
+    footerLeft: { label: 'Cost Estimator', to: '/design-services#consultation', icon: Calculator },
+    footerRight: { label: 'Explore All →', to: '/design-services' },
+  },
+  collections: {
+    sections: [
+      {
+        heading: 'CURATED LOOKBOOKS',
+        items: [
+          { label: 'The Malabar Heritage Edit', to: '/collections', icon: Sparkles },
+          { label: 'Bengaluru Courtyard Living', to: '/collections', icon: Trees },
+          { label: 'Deccan Atelier Editions', to: '/collections', icon: Armchair },
+        ],
+      },
+    ],
+    footerLeft: { label: 'Book Studio Visit', to: '/contact', icon: Calendar },
+    footerRight: { label: 'Explore All →', to: '/collections' },
+  },
+};
+
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const navRef = useRef(null);
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    setOpenMenu(null);
+  }, [pathname, search]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenMenu(null);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setOpenMenu(null);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   return (
     <>
@@ -39,20 +138,102 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `py-1 text-sm transition-colors hover:text-teak ${
-                    isActive ? 'border-b border-teak text-teak font-medium' : 'text-ink'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+          <nav
+            ref={navRef}
+            className="hidden lg:flex items-center gap-7"
+            aria-label="Primary Navigation"
+          >
+            {NAV_ITEMS.map((item) => {
+              const hasDropdown = Boolean(item.dropdownKey);
+              const isOpen = openMenu === item.dropdownKey;
+              const menuData = hasDropdown ? DROPDOWNS[item.dropdownKey] : null;
+
+              if (!hasDropdown) {
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `py-1 text-sm transition-colors hover:text-teak ${
+                        isActive ? 'border-b border-teak text-teak font-medium' : 'text-ink'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                );
+              }
+
+              return (
+                <div key={item.to} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenMenu(isOpen ? null : item.dropdownKey)}
+                    className={`inline-flex items-center gap-1 py-1 text-sm transition-colors hover:text-teak ${
+                      isOpen ? 'border-b border-teak text-teak font-medium' : 'text-ink'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-teak' : 'text-mute'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isOpen && menuData && (
+                    <div className="absolute left-0 top-full mt-3 w-72 rounded-2xl bg-paper border border-line shadow-[0_18px_40px_-12px_rgba(38,35,31,0.18)] overflow-hidden z-50">
+                      <div className="p-5 space-y-5 divide-y divide-line">
+                        {menuData.sections.map((section, idx) => (
+                          <div key={section.heading} className={idx > 0 ? 'pt-4' : ''}>
+                            <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-mute mb-3">
+                              {section.heading}
+                            </p>
+                            <ul className="space-y-1">
+                              {section.items.map((sub) => {
+                                const Icon = sub.icon;
+                                return (
+                                  <li key={sub.label}>
+                                    <Link
+                                      to={sub.to}
+                                      onClick={() => setOpenMenu(null)}
+                                      className="flex items-center gap-3 px-2.5 py-2 rounded-lg text-sm text-ink hover:bg-ivory hover:text-teak transition-colors"
+                                    >
+                                      <Icon className="w-4 h-4 text-mute shrink-0" aria-hidden="true" />
+                                      <span>{sub.label}</span>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="px-5 py-3.5 bg-ivory/80 border-t border-line flex items-center justify-between text-xs">
+                        <Link
+                          to={menuData.footerLeft.to}
+                          onClick={() => setOpenMenu(null)}
+                          className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-teak transition-colors"
+                        >
+                          <menuData.footerLeft.icon className="w-3.5 h-3.5 text-mute" aria-hidden="true" />
+                          <span>{menuData.footerLeft.label}</span>
+                        </Link>
+                        <Link
+                          to={menuData.footerRight.to}
+                          onClick={() => setOpenMenu(null)}
+                          className="font-medium text-teak hover:text-ink transition-colors"
+                        >
+                          {menuData.footerRight.label}
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-3">
