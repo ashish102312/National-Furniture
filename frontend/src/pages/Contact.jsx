@@ -3,6 +3,14 @@ import ConsultationForm from '../components/ConsultationForm';
 
 const STUDIOS = [
   {
+    name: 'HSR Layout Experience Studio',
+    city: 'Bengaluru',
+    address: 'Sec-02, 24th Main Rd, opp. Purva Fairmont Apartments, BDA Layout, HSR Layout, Bengaluru, Karnataka 560102',
+    phone: '+91 96636 28302',
+    hours: 'Mon–Sun 10:00 AM – 8:30 PM',
+    mapUrl: 'https://maps.google.com/?q=Sec-02+24th+Main+Rd+opp+Purva+Fairmont+Apartments+BDA+Layout+HSR+Layout+Bengaluru+560102',
+  },
+  {
     name: 'Indiranagar Flagship Studio',
     city: 'Bengaluru',
     address: '742, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038',
