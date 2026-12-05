@@ -24,6 +24,7 @@ import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminEnquiries from './pages/admin/AdminEnquiries';
 import AdminNewsletter from './pages/admin/AdminNewsletter';
+import AdminOrders from './pages/admin/AdminOrders';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -57,6 +58,7 @@ export default function App() {
             <Route path="categories" element={<AdminCategories />} />
             <Route path="enquiries" element={<AdminEnquiries />} />
             <Route path="newsletter" element={<AdminNewsletter />} />
+            <Route path="orders" element={<AdminOrders />} />
           </Route>
 
           {/* Public storefront routes */}

@@ -140,12 +140,17 @@ export default function Checkout() {
       paymentId,
       customer: { ...form },
       paymentMethod,
+      paymentStatus: paymentMethod === 'cod' ? 'pending' : 'paid',
       items: [...items],
       subtotal,
       discount,
       total,
       createdAt: new Date().toISOString(),
     };
+    try {
+      const prevOrders = JSON.parse(localStorage.getItem('nfi_orders_history') || '[]');
+      localStorage.setItem('nfi_orders_history', JSON.stringify([snapshot, ...prevOrders]));
+    } catch {}
     setOrder(snapshot);
     clearCart();
     setRazorpayOpen(false);

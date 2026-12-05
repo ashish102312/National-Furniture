@@ -5,6 +5,7 @@ import {
   FolderTree,
   MessageSquare,
   Mail,
+  IndianRupee,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -12,6 +13,7 @@ import { useAuth } from '../../context/AuthContext';
 
 const ADMIN_NAV = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
+  { label: 'Revenue & Orders', to: '/admin/orders', icon: IndianRupee },
   { label: 'Products', to: '/admin/products', icon: Armchair },
   { label: 'Categories', to: '/admin/categories', icon: FolderTree },
   { label: 'Enquiries', to: '/admin/enquiries', icon: MessageSquare },

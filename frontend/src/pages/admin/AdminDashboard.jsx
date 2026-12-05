@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Armchair, FolderTree, MessageSquare, Mail, ArrowRight } from 'lucide-react';
+import { Armchair, FolderTree, MessageSquare, Mail, IndianRupee, ArrowRight } from 'lucide-react';
 import { api } from '../../services/api';
-import { formatDate } from '../../utils/formatters';
+import { formatDate, formatINR } from '../../utils/formatters';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
   const [recentEnquiries, setRecentEnquiries] = useState([]);
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    try {
+      setOrders(JSON.parse(localStorage.getItem('nfi_orders_history') || '[]'));
+    } catch {}
     Promise.all([api.adminOverview(), api.adminGetEnquiries()])
       .then(([overviewRes, enqRes]) => {
         setStats(overviewRes.data);
@@ -19,7 +23,17 @@ export default function AdminDashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const totalRevenue = orders
+    .filter((o) => o.paymentStatus !== 'refunded')
+    .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
   const cards = [
+    {
+      label: 'Total Revenue',
+      value: formatINR(totalRevenue),
+      icon: IndianRupee,
+      to: '/admin/orders',
+    },
     {
       label: 'Active Products',
       value: stats ? `${stats.activeProducts} / ${stats.totalProducts}` : '—',
