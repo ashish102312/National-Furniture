@@ -18,13 +18,17 @@ export default function Journal() {
 
   return (
     <div className="bg-ivory min-h-[70vh]">
-      <section className="border-b border-hairline bg-linen/60">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
-          <p className="eyebrow text-teak mb-2">The Atelier Journal</p>
-          <h1 className="font-editorial heading-hero font-normal text-charcoal max-w-3xl">
+      <section className="relative overflow-hidden border-b border-hairline bg-gradient-to-br from-ink via-espresso to-ink text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,161,92,0.18),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+          <p className="eyebrow text-brass mb-2">The Atelier Journal</p>
+          <h1 className="font-editorial heading-hero font-normal text-paper max-w-3xl">
             Notes on Timber, Proportion &amp; Interior Craft
           </h1>
-          <p className="mt-4 text-base text-stone max-w-2xl leading-relaxed">
+          <p className="mt-4 text-base text-paper/80 max-w-2xl leading-relaxed">
             Essays from our joiners and interior architects on kiln seasoning, traditional joinery,
             natural stone care, and daylight-led residence planning.
           </p>
