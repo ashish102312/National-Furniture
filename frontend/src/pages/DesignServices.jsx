@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import EditorialImage from '../components/EditorialImage';
 import SectionHeading from '../components/SectionHeading';
+import CostEstimator from '../components/CostEstimator';
 import ConsultationForm from '../components/ConsultationForm';
 
 const DELIVERABLES = [
@@ -232,6 +233,14 @@ export default function DesignServices() {
           </div>
         </div>
       </section>
+
+      {/* Cost Estimator */}
+      <CostEstimator
+        onBookWithQuote={(summary) => {
+          setSelectedService(summary);
+          document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+      />
 
       {/* Consultation Form */}
       <section id="consultation" className="py-16 lg:py-24 scroll-mt-24">

@@ -71,7 +71,7 @@ const DROPDOWNS = {
         ],
       },
     ],
-    footerLeft: { label: 'Cost Estimator', to: '/design-services#consultation', icon: Calculator },
+    footerLeft: { label: 'Cost Estimator', to: '/design-services#cost-estimator', icon: Calculator },
     footerRight: { label: 'Explore All →', to: '/design-services' },
   },
   collections: {
