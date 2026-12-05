@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Menu,
   Calendar,
+  ShoppingBag,
   ChevronDown,
   Armchair,
   LampFloor,
@@ -20,6 +21,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import MobileMenu from './MobileMenu';
+import { useCart } from '../context/CartContext';
 
 const NAV_ITEMS = [
   { label: 'Furniture', to: '/furniture', dropdownKey: 'furniture' },
@@ -90,6 +92,7 @@ const DROPDOWNS = {
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const { totalCount } = useCart();
   const navRef = useRef(null);
   const { pathname, search } = useLocation();
 
@@ -244,6 +247,19 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link
+              to="/cart"
+              aria-label={`Shopping bag (${totalCount} items)`}
+              className="relative p-2.5 border border-line bg-paper text-ink hover:border-ink transition-colors"
+            >
+              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+              {totalCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-teak text-paper text-[10px] font-semibold flex items-center justify-center">
+                  {totalCount}
+                </span>
+              )}
+            </Link>
+
             <Link
               to="/design-services#consultation"
               className="hidden sm:inline-flex items-center gap-2 rounded-none px-5 py-2.5 bg-ink text-paper text-sm font-medium hover:bg-teak transition-colors shadow-sm"
