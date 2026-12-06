@@ -1,6 +1,13 @@
 # National Furniture and Interiors
 
-Full-stack furniture storefront, editorial journal, and admin CMS built with React, Vite, Three.js, Express, and MongoDB (with a local JSON fallback for development when MongoDB is not running).
+Full-stack furniture storefront, editorial journal, notification system, and admin CMS built with React, Vite, Three.js, Express, and MongoDB (with a local JSON fallback for development when MongoDB is not running).
+
+## Live Deployments
+
+- **Frontend (Vercel):** https://national-furniture-silk.vercel.app
+- **Frontend (GitHub Pages):** https://vmit123.github.io/National-Furniture/
+- **Backend API (Render):** https://national-furniture-3.onrender.com
+- **API Health Check:** https://national-furniture-3.onrender.com/api/health
 
 ## Tech Stack
 
@@ -32,7 +39,7 @@ Full-stack furniture storefront, editorial journal, and admin CMS built with Rea
         ├── config/           # DB connection (MongoDB / local-json-dev)
         ├── controllers/
         ├── middleware/       # Rate limiter, error handlers, auth
-        ├── models/           # Admin, Article, Category, Collection, Enquiry, NewsletterSubscriber, Product
+        ├── models/           # Admin, Article, Category, Collection, Enquiry, NewsletterSubscriber, Notification, NotificationCampaign, NotificationPreference, Product
         ├── routes/
         └── utils/            # seed.js
 ```
@@ -58,7 +65,7 @@ cp frontend/.env.example frontend/.env
 **`backend/.env`:**
 - `PORT` (default: `5000`)
 - `NODE_ENV` (`development`)
-- `CLIENT_ORIGIN` (default: `http://localhost:5173`)
+- `CLIENT_ORIGIN` (comma-separated allowed origins, e.g. `http://localhost:5173,http://127.0.0.1:5173,https://vmit123.github.io,https://national-furniture-silk.vercel.app`)
 - `MONGODB_URI` (default: `mongodb://127.0.0.1:27017/nfi_store`)
 - `JWT_SECRET` (set a long random secret, min 32 chars)
 - `JWT_EXPIRES_IN` (default: `1d`)
