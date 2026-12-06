@@ -7,7 +7,7 @@ export default function AdminNotifications() {
   const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     name: '',
-    category: 'announcements',
+    category: 'announcement',
     title: '',
     body: '',
     link: '/furniture',
@@ -42,7 +42,7 @@ export default function AdminNotifications() {
         name: form.name.trim() || form.title.trim(),
       });
       setStatus({ type: 'success', message: res.message || 'Announcement published to all studio bells.' });
-      setForm({ name: '', category: 'announcements', title: '', body: '', link: '/furniture' });
+      setForm({ name: '', category: 'announcement', title: '', body: '', link: '/furniture' });
       loadCampaigns();
     } catch (err) {
       setStatus({ type: 'error', message: err.message || 'Failed to publish announcement.' });
@@ -85,9 +85,9 @@ export default function AdminNotifications() {
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
               className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
             >
-              <option value="announcements">Atelier Announcements</option>
+              <option value="announcement">Atelier Announcements</option>
               <option value="marketing">Seasonal Privileges</option>
-              <option value="order_updates">Order &amp; Studio Updates</option>
+              <option value="transactional">Order &amp; Studio Updates</option>
             </select>
           </div>
         </div>

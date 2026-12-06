@@ -105,7 +105,7 @@ export default function Header() {
     try {
       const res = await api.getNotifications({ limit: 10 });
       if (res?.data) {
-        setNotifications(res.data.notifications || []);
+        setNotifications(res.data.items || res.data.notifications || []);
         setUnreadCount(res.data.unreadCount || 0);
       }
     } catch {
@@ -124,12 +124,13 @@ export default function Header() {
   }, [openUtility]);
 
   const handleMarkRead = async (item) => {
+    const itemId = item._id || item.id;
     setOpenUtility(null);
     if (!item.read) {
-      setNotifications((prev) => prev.map((n) => (n.id === item.id ? { ...n, read: true } : n)));
+      setNotifications((prev) => prev.map((n) => ((n._id || n.id) === itemId ? { ...n, read: true } : n)));
       setUnreadCount((c) => Math.max(0, c - 1));
       try {
-        await api.markNotificationRead(item.id);
+        await api.markNotificationRead(itemId);
       } catch {
         // ignore
       }
@@ -441,7 +442,7 @@ export default function Header() {
                     ) : (
                       notifications.map((item) => (
                         <Link
-                          key={item.id}
+                          key={item._id || item.id}
                           to={item.link || '/'}
                           onClick={() => handleMarkRead(item)}
                           className={`block px-4 py-3 hover:bg-ivory transition-colors ${
