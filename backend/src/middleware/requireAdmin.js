@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { sendError } from '../utils/apiResponse.js';
-import { findAdminById } from '../utils/repository.js';
+import { FIXED_ADMIN } from '../controllers/authController.js';
 
 export async function requireAdmin(req, res, next) {
   try {
@@ -14,16 +14,15 @@ export async function requireAdmin(req, res, next) {
     const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
     const decoded = jwt.verify(token, secret);
 
-    const admin = await findAdminById(decoded.sub);
-    if (!admin || !admin.active) {
+    if (decoded.sub !== FIXED_ADMIN.id) {
       return sendError(res, 'Admin account is inactive or no longer exists.', 401);
     }
 
     req.admin = {
-      id: admin._id || admin.id,
-      name: admin.name,
-      email: admin.email,
-      role: admin.role,
+      id: FIXED_ADMIN.id,
+      name: FIXED_ADMIN.name,
+      email: FIXED_ADMIN.email,
+      role: FIXED_ADMIN.role,
     };
 
     return next();

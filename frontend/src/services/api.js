@@ -87,16 +87,7 @@ export const api = {
 
   // Products
   getProducts: async (params = {}) => {
-    try {
-      const searchParams = new URLSearchParams();
-      Object.entries(params).forEach(([key, val]) => {
-        if (val !== undefined && val !== null && val !== '') {
-          searchParams.set(key, String(val));
-        }
-      });
-      const qs = searchParams.toString();
-      return await request(`/products${qs ? `?${qs}` : ''}`);
-    } catch {
+    const filterFallback = () => {
       let items = [...FALLBACK_PRODUCTS];
       if (params.category) items = items.filter((p) => p.category?.slug === params.category);
       if (params.collection) items = items.filter((p) => p.collection === params.collection);
@@ -112,6 +103,24 @@ export const api = {
       const total = items.length;
       const paged = items.slice((page - 1) * limit, page * limit);
       return { success: true, data: { items: paged, total, page, limit, totalPages: Math.max(1, Math.ceil(total / limit)) } };
+    };
+
+    try {
+      const searchParams = new URLSearchParams();
+      Object.entries(params).forEach(([key, val]) => {
+        if (val !== undefined && val !== null && val !== '') {
+          searchParams.set(key, String(val));
+        }
+      });
+      const qs = searchParams.toString();
+      const res = await request(`/products${qs ? `?${qs}` : ''}`);
+      if (res?.data?.items?.length > 0) {
+        return res;
+      }
+      const fb = filterFallback();
+      return fb.data.items.length > 0 ? fb : res;
+    } catch {
+      return filterFallback();
     }
   },
   getFeaturedProducts: async (limit = 6) => {
