@@ -10,7 +10,7 @@ const DEFAULT_API_BASE =
     ? 'https://national-furniture-3.onrender.com/api'
     : '/api';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || DEFAULT_API_BASE).replace(/\/$/, '');
 
 const TOKEN_STORAGE_KEY = 'nfi_admin_token';
 
