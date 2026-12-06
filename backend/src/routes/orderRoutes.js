@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireAdmin } from '../middleware/authMiddleware.js';
+import { requireAdmin } from '../middleware/auth.js';
 import {
   adminGetOrders,
   adminUpdateOrderStatus,
