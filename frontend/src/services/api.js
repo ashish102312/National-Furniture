@@ -5,7 +5,12 @@ import {
   FALLBACK_PRODUCTS,
 } from '../data/fallbackData';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+const DEFAULT_API_BASE =
+  typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
+    ? 'https://national-furniture-3.onrender.com/api'
+    : '/api';
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/$/, '');
 
 const TOKEN_STORAGE_KEY = 'nfi_admin_token';
 
