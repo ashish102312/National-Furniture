@@ -1,19 +1,20 @@
-import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { findAdminByEmail, touchAdminLogin } from '../utils/repository.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
+
+export const FIXED_ADMIN = Object.freeze({
+  id: 'fixed-admin',
+  name: process.env.ADMIN_NAME || 'NFI Atelier Admin',
+  email: (process.env.ADMIN_EMAIL || 'admin@nfiatelier.example').trim().toLowerCase(),
+  password: process.env.ADMIN_PASSWORD || 'ChangeMeStrong!2026',
+  role: 'admin',
+});
 
 export async function login(req, res, next) {
   try {
     const { email, password } = req.validatedBody;
-    const admin = await findAdminByEmail(email);
+    const normalizedEmail = String(email || '').trim().toLowerCase();
 
-    if (!admin || !admin.active) {
-      return sendError(res, 'Invalid email or password.', 401);
-    }
-
-    const isMatch = await bcrypt.compare(password, admin.passwordHash);
-    if (!isMatch) {
+    if (normalizedEmail !== FIXED_ADMIN.email || password !== FIXED_ADMIN.password) {
       return sendError(res, 'Invalid email or password.', 401);
     }
 
@@ -22,25 +23,23 @@ export async function login(req, res, next) {
 
     const token = jwt.sign(
       {
-        sub: String(admin._id),
-        email: admin.email,
-        role: admin.role,
+        sub: FIXED_ADMIN.id,
+        email: FIXED_ADMIN.email,
+        role: FIXED_ADMIN.role,
       },
       secret,
       { expiresIn }
     );
-
-    await touchAdminLogin(admin._id);
 
     return sendSuccess(
       res,
       {
         token,
         admin: {
-          id: admin._id,
-          name: admin.name,
-          email: admin.email,
-          role: admin.role,
+          id: FIXED_ADMIN.id,
+          name: FIXED_ADMIN.name,
+          email: FIXED_ADMIN.email,
+          role: FIXED_ADMIN.role,
         },
       },
       'Signed in successfully.'
