@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { api } from '../services/api';
 import EditorialImage from '../components/EditorialImage';
+import ArticleDetailsSkeleton from '../components/skeletons/ArticleDetailsSkeleton';
 import { formatDate } from '../utils/formatters';
 
 export default function ArticleDetails() {
@@ -32,13 +33,7 @@ export default function ArticleDetails() {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-6">
-        <div className="h-10 bg-linen animate-pulse w-3/4" />
-        <div className="aspect-[16/9] bg-linen animate-pulse" />
-        <div className="h-40 bg-linen animate-pulse" />
-      </div>
-    );
+    return <ArticleDetailsSkeleton />;
   }
 
   if (error || !article) {

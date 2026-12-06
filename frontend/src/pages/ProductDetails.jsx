@@ -24,6 +24,9 @@ import { useCart } from '../context/CartContext';
 import EditorialImage from '../components/EditorialImage';
 import ProductCard from '../components/ProductCard';
 import ConsultationForm from '../components/ConsultationForm';
+import ProductDetailsSkeleton from '../components/skeletons/ProductDetailsSkeleton';
+import ProductCardSkeleton from '../components/skeletons/ProductCardSkeleton';
+import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 import { formatINR, formatStockStatus } from '../utils/formatters';
 
 export default function ProductDetails() {
@@ -42,6 +45,7 @@ export default function ProductDetails() {
   const [pincodeMsg, setPincodeMsg] = useState('');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [loadingRelated, setLoadingRelated] = useState(true);
   const [error, setError] = useState('');
   const commissionRef = useRef(null);
 
@@ -49,6 +53,7 @@ export default function ProductDetails() {
     let mounted = true;
     async function loadProduct() {
       setLoading(true);
+      setLoadingRelated(true);
       setError('');
       try {
         const res = await api.getProductBySlug(slug);
@@ -57,31 +62,36 @@ export default function ProductDetails() {
         setProduct(prod);
         setActiveImgIdx(0);
         setSelectedFinish(prod?.finishOptions?.[0] || '');
+        setLoading(false);
 
-        const relRes = await api.getProducts({ limit: 12 });
-        if (mounted) {
-          const all = (relRes.data?.items || []).filter((p) => p.slug !== slug);
-          const sameCat = all.filter((p) => p.category?.slug === prod?.category?.slug);
-          const otherCat = all.filter((p) => p.category?.slug !== prod?.category?.slug);
-          setRelated((sameCat.length ? sameCat : all).slice(0, 3));
-          setCompleteTheLook(otherCat.slice(0, 3));
+        try {
+          const relRes = await api.getProducts({ limit: 12 });
+          if (mounted) {
+            const all = (relRes.data?.items || []).filter((p) => p.slug !== slug);
+            const sameCat = all.filter((p) => p.category?.slug === prod?.category?.slug);
+            const otherCat = all.filter((p) => p.category?.slug !== prod?.category?.slug);
+            setRelated((sameCat.length ? sameCat : all).slice(0, 3));
+            setCompleteTheLook(otherCat.slice(0, 3));
 
-          try {
-            const key = 'nfi_recently_viewed';
-            const prev = JSON.parse(localStorage.getItem(key) || '[]');
-            const filtered = prev.filter((p) => p.slug !== prod.slug);
-            setRecentlyViewed(filtered.slice(0, 3));
-            const next = [prod, ...filtered].slice(0, 6);
-            localStorage.setItem(key, JSON.stringify(next));
-          } catch {
-            // ignore storage errors
+            try {
+              const key = 'nfi_recently_viewed';
+              const prev = JSON.parse(localStorage.getItem(key) || '[]');
+              const filtered = prev.filter((p) => p.slug !== prod.slug);
+              setRecentlyViewed(filtered.slice(0, 3));
+              const next = [prod, ...filtered].slice(0, 6);
+              localStorage.setItem(key, JSON.stringify(next));
+            } catch {
+              // ignore storage errors
+            }
           }
+        } finally {
+          if (mounted) setLoadingRelated(false);
         }
       } catch (err) {
         if (!mounted) return;
         setError(err.message || 'Could not load this piece.');
-      } finally {
-        if (mounted) setLoading(false);
+        setLoading(false);
+        setLoadingRelated(false);
       }
     }
     loadProduct();
@@ -91,18 +101,7 @@ export default function ProductDetails() {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className="wrap py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7 aspect-[4/3] rounded-2xl bg-linen animate-pulse" />
-          <div className="lg:col-span-5 space-y-4">
-            <div className="h-8 rounded-lg bg-linen animate-pulse w-3/4" />
-            <div className="h-24 rounded-xl bg-linen animate-pulse" />
-            <div className="h-48 rounded-2xl bg-linen animate-pulse" />
-          </div>
-        </div>
-      </div>
-    );
+    return <ProductDetailsSkeleton />;
   }
 
   if (error || !product) {
@@ -161,7 +160,13 @@ export default function ProductDetails() {
           {/* Gallery */}
           <div className="lg:col-span-7 space-y-4 lg:sticky lg:top-24">
             <div className="group relative aspect-[4/3] rounded-2xl bg-linen border border-line shadow-[0_12px_36px_-12px_rgba(38,35,31,0.14)] overflow-hidden">
-              <EditorialImage src={activeImage.url} alt={activeImage.alt || product.name} eager />
+              <EditorialImage
+                src={activeImage.url}
+                alt={activeImage.alt || product.name}
+                eager
+                fetchPriority="high"
+                sizes="(max-width: 1024px) 100vw, 58vw"
+              />
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
@@ -475,7 +480,7 @@ export default function ProductDetails() {
         </section>
 
         {/* Related Pieces: You May Also Like */}
-        {related.length > 0 && (
+        {(loadingRelated || related.length > 0) && (
           <section className="mt-16 pt-14 border-t border-line">
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
@@ -486,11 +491,22 @@ export default function ProductDetails() {
                 View All →
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {related.map((item) => (
-                <ProductCard key={item._id} product={item} />
-              ))}
-            </div>
+            {loadingRelated ? (
+              <SkeletonRegion
+                label="Loading similar pieces"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                {Array.from({ length: 3 }).map((_, idx) => (
+                  <ProductCardSkeleton key={idx} />
+                ))}
+              </SkeletonRegion>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {related.map((item) => (
+                  <ProductCard key={item._id} product={item} />
+                ))}
+              </div>
+            )}
           </section>
         )}
 

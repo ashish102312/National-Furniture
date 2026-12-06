@@ -4,6 +4,8 @@ import { Heart, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { api } from '../services/api';
 import ProductCard from '../components/ProductCard';
+import ProductCardSkeleton from '../components/skeletons/ProductCardSkeleton';
+import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 
 export default function Wishlist() {
   const { wishlist } = useCart();
@@ -23,11 +25,15 @@ export default function Wishlist() {
 
   return (
     <div className="bg-ivory min-h-[75vh]">
-      <section className="border-b border-line bg-linen/60">
-        <div className="wrap py-12 lg:py-16">
-          <p className="eyebrow text-teak mb-2">Your Curated Selection</p>
-          <h1 className="font-display heading-section text-ink">Saved Furniture &amp; Suites</h1>
-          <p className="mt-2 text-sm sm:text-base text-mute">
+      <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-ink via-espresso to-ink text-paper">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,161,92,0.18),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <div className="relative wrap py-12 lg:py-16">
+          <p className="eyebrow text-brass mb-2">Your Curated Selection</p>
+          <h1 className="font-display heading-section text-paper">Saved Furniture &amp; Suites</h1>
+          <p className="mt-2 text-sm sm:text-base text-paper/80">
             {savedProducts.length > 0
               ? `${savedProducts.length} saved piece${savedProducts.length === 1 ? '' : 's'} in your wishlist.`
               : 'No pieces saved yet. Explore our Bengaluru showroom pieces to build your wishlist.'}
@@ -37,11 +43,14 @@ export default function Wishlist() {
 
       <section className="wrap py-12 lg:py-16">
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <SkeletonRegion
+            label="Loading saved wishlist"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
             {Array.from({ length: 3 }).map((_, idx) => (
-              <div key={idx} className="h-96 bg-linen animate-pulse border border-line" />
+              <ProductCardSkeleton key={idx} />
             ))}
-          </div>
+          </SkeletonRegion>
         ) : savedProducts.length === 0 ? (
           <div className="max-w-xl mx-auto bg-paper border border-line p-8 sm:p-12 text-center space-y-5">
             <div className="w-14 h-14 mx-auto rounded-full border border-line bg-ivory flex items-center justify-center">

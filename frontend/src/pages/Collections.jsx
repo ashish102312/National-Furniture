@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { api } from '../services/api';
 import EditorialImage from '../components/EditorialImage';
+import CollectionCardSkeleton from '../components/skeletons/CollectionCardSkeleton';
+import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 
 export default function Collections() {
   const [collections, setCollections] = useState([]);
@@ -37,11 +39,11 @@ export default function Collections() {
 
       <section className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14 space-y-12">
         {loading ? (
-          <div className="space-y-8">
+          <SkeletonRegion label="Loading curated collections" className="space-y-8">
             {Array.from({ length: 3 }).map((_, idx) => (
-              <div key={idx} className="h-80 bg-linen animate-pulse border border-hairline" />
+              <CollectionCardSkeleton key={idx} reversed={idx % 2 === 1} />
             ))}
-          </div>
+          </SkeletonRegion>
         ) : (
           collections.map((col, idx) => (
             <article

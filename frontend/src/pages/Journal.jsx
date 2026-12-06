@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { api } from '../services/api';
 import EditorialImage from '../components/EditorialImage';
+import ArticleCardSkeleton from '../components/skeletons/ArticleCardSkeleton';
+import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 
 export default function Journal() {
   const [articles, setArticles] = useState([]);
@@ -37,11 +39,14 @@ export default function Journal() {
 
       <section className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-14">
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <SkeletonRegion
+            label="Loading journal essays"
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+          >
             {Array.from({ length: 4 }).map((_, idx) => (
-              <div key={idx} className="h-96 bg-linen animate-pulse border border-hairline" />
+              <ArticleCardSkeleton key={idx} />
             ))}
-          </div>
+          </SkeletonRegion>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {articles.map((article) => (
