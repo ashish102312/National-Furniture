@@ -19,6 +19,9 @@ import EditorialImage from '../components/EditorialImage';
 import SectionHeading from '../components/SectionHeading';
 import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
+import CategoryCardSkeleton from '../components/skeletons/CategoryCardSkeleton';
+import ProductCardSkeleton from '../components/skeletons/ProductCardSkeleton';
+import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 import TestimonialCard from '../components/TestimonialCard';
 import ConsultationForm from '../components/ConsultationForm';
 import NewsletterForm from '../components/NewsletterForm';
@@ -110,32 +113,46 @@ const DEMO_PATRON_STORIES = [
 export default function Home() {
   const [categories, setCategories] = useState([]);
   const [featuredProducts, setFeaturedProducts] = useState([]);
-  const [loadingCatalog, setLoadingCatalog] = useState(true);
-  const [catalogError, setCatalogError] = useState('');
+  const [loadingCategories, setLoadingCategories] = useState(true);
+  const [loadingFeatured, setLoadingFeatured] = useState(true);
+  const [categoriesError, setCategoriesError] = useState('');
+  const [featuredError, setFeaturedError] = useState('');
   const [selectedStudio, setSelectedStudio] = useState('Indiranagar');
   const consultationRef = useRef(null);
 
   useEffect(() => {
     let active = true;
-    async function loadHomeData() {
-      setLoadingCatalog(true);
-      setCatalogError('');
-      try {
-        const [catRes, prodRes] = await Promise.all([
-          api.getCategories(),
-          api.getFeaturedProducts(6),
-        ]);
+
+    api
+      .getCategories()
+      .then((catRes) => {
         if (!active) return;
         setCategories(catRes.data || []);
-        setFeaturedProducts(prodRes.data || []);
-      } catch (err) {
+        setCategoriesError('');
+      })
+      .catch((err) => {
         if (!active) return;
-        setCatalogError(err.message || 'Could not load showcase catalogue.');
-      } finally {
-        if (active) setLoadingCatalog(false);
-      }
-    }
-    loadHomeData();
+        setCategoriesError(err.message || 'Could not load room categories.');
+      })
+      .finally(() => {
+        if (active) setLoadingCategories(false);
+      });
+
+    api
+      .getFeaturedProducts(6)
+      .then((prodRes) => {
+        if (!active) return;
+        setFeaturedProducts(prodRes.data || []);
+        setFeaturedError('');
+      })
+      .catch((err) => {
+        if (!active) return;
+        setFeaturedError(err.message || 'Could not load featured pieces.');
+      })
+      .finally(() => {
+        if (active) setLoadingFeatured(false);
+      });
+
     return () => {
       active = false;
     };
@@ -191,19 +208,28 @@ export default function Home() {
             }
           />
 
-          {catalogError && (
+          {categoriesError && (
             <div className="mt-8 p-5 border border-red-700/30 bg-red-50 text-sm text-red-900">
-              {catalogError}
+              {categoriesError}
             </div>
           )}
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {loadingCatalog
-              ? Array.from({ length: 6 }).map((_, idx) => (
-                  <div key={idx} className="h-80 rounded-2xl bg-linen animate-pulse border border-hairline" />
-                ))
-              : categories.slice(0, 6).map((cat) => <CategoryCard key={cat._id} category={cat} />)}
-          </div>
+          {loadingCategories ? (
+            <SkeletonRegion
+              label="Loading room categories"
+              className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <CategoryCardSkeleton key={idx} />
+              ))}
+            </SkeletonRegion>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {categories.slice(0, 6).map((cat) => (
+                <CategoryCard key={cat._id} category={cat} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -225,15 +251,28 @@ export default function Home() {
             }
           />
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {loadingCatalog
-              ? Array.from({ length: 6 }).map((_, idx) => (
-                  <div key={idx} className="h-96 rounded-2xl bg-linen animate-pulse border border-hairline" />
-                ))
-              : featuredProducts.map((product) => (
-                  <ProductCard key={product._id} product={product} />
-                ))}
-          </div>
+          {featuredError && (
+            <div className="mt-8 p-5 border border-red-700/30 bg-red-50 text-sm text-red-900">
+              {featuredError}
+            </div>
+          )}
+
+          {loadingFeatured ? (
+            <SkeletonRegion
+              label="Loading featured signature pieces"
+              className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <ProductCardSkeleton key={idx} />
+              ))}
+            </SkeletonRegion>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product._id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
