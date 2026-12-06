@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { sendError } from '../utils/apiResponse.js';
-import { FIXED_ADMIN } from '../controllers/authController.js';
+import { FIXED_ADMIN, getActiveSessionId } from '../controllers/authController.js';
 
 export async function requireAdmin(req, res, next) {
   try {
@@ -14,8 +14,8 @@ export async function requireAdmin(req, res, next) {
     const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
     const decoded = jwt.verify(token, secret);
 
-    if (decoded.sub !== FIXED_ADMIN.id) {
-      return sendError(res, 'Admin account is inactive or no longer exists.', 401);
+    if (decoded.sub !== FIXED_ADMIN.id || !decoded.sid || decoded.sid !== getActiveSessionId()) {
+      return sendError(res, 'Session expired or signed in on another device.', 401);
     }
 
     req.admin = {
