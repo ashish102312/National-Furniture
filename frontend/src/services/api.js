@@ -10,7 +10,8 @@ const DEFAULT_API_BASE =
     ? 'https://national-furniture-3.onrender.com/api'
     : '/api';
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE).replace(/\/$/, '');
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || DEFAULT_API_BASE).replace(/\/$/, '');
+const API_BASE_URL = rawApiBase.endsWith('/api') ? rawApiBase : `${rawApiBase}/api`;
 
 const TOKEN_STORAGE_KEY = 'nfi_admin_token';
 
@@ -218,4 +219,9 @@ export const api = {
   updateNotificationPreferences: (data) => request('/v1/notification-preferences', { method: 'PATCH', body: data }),
   adminGetCampaigns: () => request('/v1/admin/notifications/campaigns', { auth: true }),
   adminCreateCampaign: (data) => request('/v1/admin/notifications/campaigns', { method: 'POST', body: data, auth: true }),
+
+  // Orders & Revenue
+  createOrder: (data) => request('/orders', { method: 'POST', body: data }),
+  adminGetOrders: () => request('/admin/orders', { auth: true }),
+  adminUpdateOrderStatus: (orderId, data) => request(`/admin/orders/${orderId}`, { method: 'PATCH', body: data, auth: true }),
 };
