@@ -1,5 +1,12 @@
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
+
+let activeSessionId = null;
+
+export function getActiveSessionId() {
+  return activeSessionId;
+}
 
 export const FIXED_ADMIN = Object.freeze({
   id: 'fixed-admin',
@@ -21,11 +28,14 @@ export async function login(req, res, next) {
     const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
     const expiresIn = process.env.JWT_EXPIRES_IN || '1d';
 
+    activeSessionId = crypto.randomUUID();
+
     const token = jwt.sign(
       {
         sub: FIXED_ADMIN.id,
         email: FIXED_ADMIN.email,
         role: FIXED_ADMIN.role,
+        sid: activeSessionId,
       },
       secret,
       { expiresIn }
@@ -54,5 +64,6 @@ export async function me(req, res) {
 }
 
 export async function logout(_req, res) {
+  activeSessionId = null;
   return sendSuccess(res, null, 'Signed out successfully.');
 }
