@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const FALLBACK_SVG =
   'data:image/svg+xml;utf8,' +
@@ -11,26 +11,101 @@ const FALLBACK_SVG =
     </svg>`
   );
 
+const WIDTHS = [480, 800, 1200];
+
+function buildLocalSources(src, baseUrl) {
+  if (!src || typeof src !== 'string') return null;
+  const clean = src.startsWith(baseUrl) ? src.slice(baseUrl.length - 1) : src;
+
+  if (clean === '/logo.jpg') {
+    return {
+      avif: `${baseUrl}optimized/logo-96.avif 96w`,
+      webp: `${baseUrl}optimized/logo-96.webp 96w`,
+    };
+  }
+
+  if (clean === '/studio-bg.jpg') {
+    return {
+      avif: WIDTHS.map((w) => `${baseUrl}optimized/studio-bg-${w}.avif ${w}w`).join(', '),
+      webp: WIDTHS.map((w) => `${baseUrl}optimized/studio-bg-${w}.webp ${w}w`).join(', '),
+    };
+  }
+
+  const sofaMatch = clean.match(/^\/sofas\/(sofa-\d+)\.jpg$/);
+  if (sofaMatch) {
+    const name = sofaMatch[1];
+    return {
+      avif: WIDTHS.map((w) => `${baseUrl}optimized/sofas/${name}-${w}.avif ${w}w`).join(', '),
+      webp: WIDTHS.map((w) => `${baseUrl}optimized/sofas/${name}-${w}.webp ${w}w`).join(', '),
+    };
+  }
+
+  return null;
+}
+
+function buildUnsplashSrcSet(src) {
+  if (!src || !src.includes('images.unsplash.com/')) return undefined;
+  try {
+    const url = new URL(src);
+    return WIDTHS.map((w) => {
+      url.searchParams.set('w', String(w));
+      url.searchParams.set('auto', 'format');
+      return `${url.toString()} ${w}w`;
+    }).join(', ');
+  } catch {
+    return undefined;
+  }
+}
+
 export default function EditorialImage({
   src,
   alt,
   className = '',
   eager = false,
+  fetchPriority,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+  width,
+  height,
+  objectFit = 'cover',
   objectPosition = 'center',
 }) {
   const [failed, setFailed] = useState(false);
 
-  const resolvedSrc = !src || failed ? FALLBACK_SVG : src;
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
-  return (
+  const resolvedSrc = !src || failed ? FALLBACK_SVG : src;
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const localSources = !failed ? buildLocalSources(src, baseUrl) : null;
+  const unsplashSrcSet = !failed && !localSources ? buildUnsplashSrcSet(src) : undefined;
+
+  const imgElement = (
     <img
       src={resolvedSrc}
-      alt={alt || 'National Furniture & Interiors showcase'}
+      srcSet={unsplashSrcSet}
+      sizes={unsplashSrcSet ? sizes : undefined}
+      alt={alt !== undefined ? alt : 'National Furniture & Interiors showcase'}
+      width={width}
+      height={height}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={fetchPriority}
       decoding="async"
       onError={() => setFailed(true)}
-      style={{ objectPosition }}
-      className={`object-cover w-full h-full ${className}`}
+      style={{ objectFit, objectPosition }}
+      className={`w-full h-full ${className}`}
     />
   );
+
+  if (localSources) {
+    return (
+      <picture className="block w-full h-full">
+        <source type="image/avif" srcSet={localSources.avif} sizes={sizes} />
+        <source type="image/webp" srcSet={localSources.webp} sizes={sizes} />
+        {imgElement}
+      </picture>
+    );
+  }
+
+  return imgElement;
 }
