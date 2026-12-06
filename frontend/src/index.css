@@ -94,4 +94,32 @@
   .tabular-price {
     font-variant-numeric: tabular-nums;
   }
+
+  .skeleton-shimmer {
+    background-color: #ece3d2;
+    background-image: linear-gradient(
+      90deg,
+      rgba(236, 227, 210, 1) 0%,
+      rgba(247, 243, 234, 0.9) 50%,
+      rgba(236, 227, 210, 1) 100%
+    );
+    background-size: 200% 100%;
+    animation: nfi-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes nfi-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background-image: none;
+  }
 }
