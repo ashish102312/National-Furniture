@@ -15,6 +15,8 @@ import {
 import { api } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import EditorialImage from '../components/EditorialImage';
+import ProductCardSkeleton from '../components/skeletons/ProductCardSkeleton';
+import { SkeletonBlock, SkeletonRegion } from '../components/skeletons/SkeletonBlock';
 import { formatINR, formatStockStatus } from '../utils/formatters';
 
 const PRICE_RANGES = [
@@ -49,6 +51,7 @@ export default function Furniture() {
     totalPages: 1,
   });
   const [loading, setLoading] = useState(true);
+  const [loadingCategories, setLoadingCategories] = useState(true);
   const [error, setError] = useState('');
 
   const activeCategory = searchParams.get('category') || '';
@@ -80,10 +83,12 @@ export default function Furniture() {
   }, [activeSearch]);
 
   useEffect(() => {
+    setLoadingCategories(true);
     api
       .getCategories()
       .then((res) => setCategories(res.data || []))
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoadingCategories(false));
   }, []);
 
   useEffect(() => {
@@ -283,7 +288,11 @@ export default function Furniture() {
               All Rooms
             </button>
 
-            {categories.map((cat) => {
+            {loadingCategories
+              ? Array.from({ length: 6 }).map((_, idx) => (
+                  <SkeletonBlock key={idx} className="h-8 w-28 border border-hairline" />
+                ))
+              : categories.map((cat) => {
               const isSelected = activeCategory === cat.slug;
               return (
                 <button
@@ -455,11 +464,26 @@ export default function Furniture() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <div key={idx} className="h-96 rounded-2xl bg-linen animate-pulse border border-hairline" />
-            ))}
-          </div>
+          viewMode === 'list' ? (
+            <SkeletonRegion label="Loading furniture catalogue" className="space-y-4">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <ProductCardSkeleton key={idx} variant="list" />
+              ))}
+            </SkeletonRegion>
+          ) : (
+            <SkeletonRegion
+              label="Loading furniture catalogue"
+              className={
+                viewMode === 'grid-5'
+                  ? 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'
+                  : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+              }
+            >
+              {Array.from({ length: viewMode === 'grid-5' ? 10 : 6 }).map((_, idx) => (
+                <ProductCardSkeleton key={idx} />
+              ))}
+            </SkeletonRegion>
+          )
         ) : filteredItems.length === 0 ? (
           <div className="py-16 text-center rounded-2xl bg-alabaster border border-hairline p-8 space-y-4">
             <h2 className="font-editorial text-3xl text-charcoal">

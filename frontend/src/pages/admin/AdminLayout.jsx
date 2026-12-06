@@ -11,6 +11,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { AdminSessionSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 const ADMIN_NAV = [
   { label: 'Overview', to: '/admin', icon: LayoutDashboard, end: true },
@@ -27,11 +28,7 @@ export default function AdminLayout() {
   const navigate = useNavigate();
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-ivory flex items-center justify-center text-sm text-stone">
-        Verifying admin session...
-      </div>
-    );
+    return <AdminSessionSkeleton />;
   }
 
   if (!admin) {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Armchair, FolderTree, MessageSquare, Mail, IndianRupee, ArrowRight } from 'lucide-react';
 import { api } from '../../services/api';
 import { formatDate, formatINR } from '../../utils/formatters';
+import { AdminKpiGridSkeleton, AdminTableRowsSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState(null);
@@ -75,11 +76,7 @@ export default function AdminDashboard() {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-28 bg-linen animate-pulse border border-hairline" />
-          ))}
-        </div>
+        <AdminKpiGridSkeleton count={5} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {cards.map((card) => {
@@ -113,7 +110,23 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
-        {recentEnquiries.length === 0 ? (
+        {loading ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-hairline text-xs uppercase tracking-[0.12em] text-muted">
+                <tr>
+                  <th className="py-2.5 pr-4">Patron</th>
+                  <th className="py-2.5 pr-4">Interest</th>
+                  <th className="py-2.5 pr-4">Status</th>
+                  <th className="py-2.5">Submitted</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-hairline">
+                <AdminTableRowsSkeleton rows={4} cols={4} label="Loading recent enquiries" />
+              </tbody>
+            </table>
+          </div>
+        ) : recentEnquiries.length === 0 ? (
           <p className="text-sm text-stone py-4">No consultation enquiries submitted yet.</p>
         ) : (
           <div className="overflow-x-auto">

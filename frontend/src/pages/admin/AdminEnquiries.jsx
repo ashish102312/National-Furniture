@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../services/api';
 import { formatDate } from '../../utils/formatters';
+import { AdminTableRowsSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 const STATUS_OPTIONS = ['new', 'contacted', 'qualified', 'closed'];
 
@@ -84,11 +85,7 @@ export default function AdminEnquiries() {
           </thead>
           <tbody className="divide-y divide-hairline">
             {loading ? (
-              <tr>
-                <td colSpan={5} className="p-6 text-center text-stone">
-                  Loading enquiries...
-                </td>
-              </tr>
+              <AdminTableRowsSkeleton rows={5} cols={5} label="Loading enquiries" />
             ) : enquiries.length === 0 ? (
               <tr>
                 <td colSpan={5} className="p-6 text-center text-stone">

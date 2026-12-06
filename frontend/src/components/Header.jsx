@@ -189,11 +189,20 @@ export default function Header() {
             className="flex items-center gap-3 group shrink-0"
             aria-label="National Furniture & Interiors Home"
           >
-            <img
-              src={`${import.meta.env.BASE_URL}logo.jpg`}
-              alt="National Furniture & Interiors logo"
-              className="w-11 h-11 rounded-xl object-cover border border-brass/40 shadow-sm group-hover:scale-105 transition-transform"
-            />
+            <picture className="w-11 h-11 shrink-0">
+              <source type="image/avif" srcSet={`${import.meta.env.BASE_URL}optimized/logo-96.avif`} />
+              <source type="image/webp" srcSet={`${import.meta.env.BASE_URL}optimized/logo-96.webp`} />
+              <img
+                src={`${import.meta.env.BASE_URL}logo.jpg`}
+                alt="National Furniture & Interiors logo"
+                width={44}
+                height={44}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-11 h-11 rounded-xl object-cover border border-brass/40 shadow-sm group-hover:scale-105 transition-transform"
+              />
+            </picture>
             <div className="leading-tight">
               <span className="block font-display text-xl sm:text-2xl text-black group-hover:text-teak transition-colors">
                 National Furniture

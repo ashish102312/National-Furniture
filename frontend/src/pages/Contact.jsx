@@ -1,5 +1,6 @@
 import { MapPin, Phone, Clock, ExternalLink, Mail } from 'lucide-react';
 import ConsultationForm from '../components/ConsultationForm';
+import EditorialImage from '../components/EditorialImage';
 
 const STUDIOS = [
   {
@@ -16,11 +17,15 @@ export default function Contact() {
   return (
     <div className="bg-ivory">
       <section className="relative overflow-hidden border-b border-hairline bg-ink text-paper">
-        <img
-          src={`${import.meta.env.BASE_URL}studio-bg.jpg`}
-          alt="Experience Studio courtyard surroundings"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        />
+        <div className="pointer-events-none absolute inset-0">
+          <EditorialImage
+            src="/studio-bg.jpg"
+            alt="Experience Studio courtyard surroundings"
+            eager
+            fetchPriority="high"
+            sizes="100vw"
+          />
+        </div>
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35"
           aria-hidden="true"
