@@ -1,9 +1,22 @@
 import { createEnquiry, listEnquiries, updateEnquiry } from '../utils/repository.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
+import { createEventNotification } from './notificationController.js';
 
 export async function submitEnquiry(req, res, next) {
   try {
     const created = await createEnquiry(req.validatedBody);
+    try {
+      await createEventNotification({
+        type: 'enquiry.received',
+        category: 'transactional',
+        title: 'Consultation Request Received',
+        body: `Thank you, ${created.fullName}. Your ${created.interest} consultation request has been received.`,
+        link: '/design-services#consultation',
+        idempotencyKey: `enquiry:${created._id}`,
+      });
+    } catch {
+      // Never block enquiry submission if notification creation fails
+    }
     return sendSuccess(
       res,
       {

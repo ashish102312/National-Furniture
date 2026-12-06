@@ -197,4 +197,16 @@ export const api = {
   adminGetSubscribers: (status = '') =>
     request(`/admin/newsletter${status ? `?status=${encodeURIComponent(status)}` : ''}`, { auth: true }),
   adminUpdateSubscriber: (id, data) => request(`/admin/newsletter/${id}`, { method: 'PATCH', body: data, auth: true }),
+
+  // Notification System (/api/v1)
+  getNotifications: (params = {}) => {
+    const qs = new URLSearchParams(params).toString();
+    return request(`/v1/notifications${qs ? `?${qs}` : ''}`);
+  },
+  markNotificationRead: (id) => request(`/v1/notifications/${id}/read`, { method: 'PATCH' }),
+  markAllNotificationsRead: () => request('/v1/notifications/read-all', { method: 'PATCH' }),
+  getNotificationPreferences: () => request('/v1/notification-preferences'),
+  updateNotificationPreferences: (data) => request('/v1/notification-preferences', { method: 'PATCH', body: data }),
+  adminGetCampaigns: () => request('/v1/admin/notifications/campaigns', { auth: true }),
+  adminCreateCampaign: (data) => request('/v1/admin/notifications/campaigns', { method: 'POST', body: data, auth: true }),
 };

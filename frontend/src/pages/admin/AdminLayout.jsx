@@ -5,6 +5,7 @@ import {
   FolderTree,
   MessageSquare,
   Mail,
+  Bell,
   IndianRupee,
   LogOut,
   ExternalLink,
@@ -18,6 +19,7 @@ const ADMIN_NAV = [
   { label: 'Categories', to: '/admin/categories', icon: FolderTree },
   { label: 'Enquiries', to: '/admin/enquiries', icon: MessageSquare },
   { label: 'Newsletter', to: '/admin/newsletter', icon: Mail },
+  { label: 'Notifications', to: '/admin/notifications', icon: Bell },
 ];
 
 export default function AdminLayout() {

@@ -13,6 +13,7 @@ import articleRoutes from './routes/articleRoutes.js';
 import enquiryRoutes from './routes/enquiryRoutes.js';
 import newsletterRoutes from './routes/newsletterRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
 
 const app = express();
 
@@ -68,6 +69,7 @@ app.use('/api/articles', articleRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/v1', notificationRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

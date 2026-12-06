@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import MobileMenu from './MobileMenu';
 import { useCart } from '../context/CartContext';
+import { api } from '../services/api';
 
 const NAV_ITEMS = [
   { label: 'Furniture', to: '/furniture', dropdownKey: 'furniture' },
@@ -97,6 +98,53 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [openUtility, setOpenUtility] = useState(null);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  const loadNotifications = async () => {
+    try {
+      const res = await api.getNotifications({ limit: 10 });
+      if (res?.data) {
+        setNotifications(res.data.notifications || []);
+        setUnreadCount(res.data.unreadCount || 0);
+      }
+    } catch {
+      // Fallback silently if offline
+    }
+  };
+
+  useEffect(() => {
+    loadNotifications();
+  }, []);
+
+  useEffect(() => {
+    if (openUtility === 'notifications') {
+      loadNotifications();
+    }
+  }, [openUtility]);
+
+  const handleMarkRead = async (item) => {
+    setOpenUtility(null);
+    if (!item.read) {
+      setNotifications((prev) => prev.map((n) => (n.id === item.id ? { ...n, read: true } : n)));
+      setUnreadCount((c) => Math.max(0, c - 1));
+      try {
+        await api.markNotificationRead(item.id);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    setUnreadCount(0);
+    try {
+      await api.markAllNotificationsRead();
+    } catch {
+      // ignore
+    }
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const { totalCount, wishlist } = useCart();
   const navRef = useRef(null);
@@ -354,37 +402,63 @@ export default function Header() {
                 className="relative p-1.5 text-ink hover:text-teak transition-colors"
               >
                 <Bell className="w-[18px] h-[18px]" aria-hidden="true" />
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-teak" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-teak text-white text-[10px] font-semibold flex items-center justify-center leading-none">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
               </button>
               {openUtility === 'notifications' && (
-                <div className="absolute right-0 top-full mt-3 w-72 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50">
-                  <div className="px-4 py-2.5 bg-ivory border-b border-line text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">
-                    Studio Updates
+                <div className="absolute right-0 top-full mt-3 w-80 rounded-lg bg-paper border border-line shadow-xl overflow-hidden z-50">
+                  <div className="px-4 py-2.5 bg-ivory border-b border-line flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mute">
+                      Studio Updates
+                    </span>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleMarkAllRead}
+                        className="text-[11px] font-medium text-teak hover:underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
                   </div>
-                  <div className="divide-y divide-line text-xs">
+                  <div className="divide-y divide-line text-xs max-h-80 overflow-y-auto">
+                    {notifications.length === 0 ? (
+                      <div className="px-4 py-6 text-center text-mute">
+                        You are all caught up.
+                      </div>
+                    ) : (
+                      notifications.map((item) => (
+                        <Link
+                          key={item.id}
+                          to={item.link || '/'}
+                          onClick={() => handleMarkRead(item)}
+                          className={`block px-4 py-3 hover:bg-ivory transition-colors ${
+                            !item.read ? 'bg-ivory/60' : ''
+                          }`}
+                        >
+                          <div className="flex items-start gap-2">
+                            {!item.read && (
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-teak shrink-0" />
+                            )}
+                            <div className="min-w-0">
+                              <p className="font-semibold text-ink">{item.title}</p>
+                              <p className="text-mute mt-0.5 line-clamp-2">{item.body}</p>
+                            </div>
+                          </div>
+                        </Link>
+                      ))
+                    )}
+                  </div>
+                  <div className="px-4 py-2 bg-ivory/70 border-t border-line flex items-center justify-between text-[11px]">
                     <Link
-                      to="/furniture"
+                      to="/privacy"
                       onClick={() => setOpenUtility(null)}
-                      className="block px-4 py-3 hover:bg-ivory transition-colors"
+                      className="text-mute hover:text-teak transition-colors"
                     >
-                      <p className="font-semibold text-ink">EXTRA10K Privilege Active</p>
-                      <p className="text-mute mt-0.5">Save up to ₹10,000 on bespoke teak orders.</p>
-                    </Link>
-                    <Link
-                      to="/collections"
-                      onClick={() => setOpenUtility(null)}
-                      className="block px-4 py-3 hover:bg-ivory transition-colors"
-                    >
-                      <p className="font-semibold text-ink">Deccan Atelier Editions</p>
-                      <p className="text-mute mt-0.5">Explore our latest solid-wood &amp; leather suite.</p>
-                    </Link>
-                    <Link
-                      to="/design-services#cost-estimator"
-                      onClick={() => setOpenUtility(null)}
-                      className="block px-4 py-3 hover:bg-ivory transition-colors"
-                    >
-                      <p className="font-semibold text-ink">Turnkey Cost Estimator Live</p>
-                      <p className="text-mute mt-0.5">Calculate Bengaluru residential &amp; commercial budgets.</p>
+                      Notification Preferences
                     </Link>
                   </div>
                 </div>
