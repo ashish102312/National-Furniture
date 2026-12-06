@@ -44,9 +44,64 @@ export default function ProductCard({ product }) {
           alt={primaryImage.alt || product.name}
           className="transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
-        <span className="absolute top-3.5 right-3.5 px-3 py-1 rounded-none bg-ivory/95 backdrop-blur-sm border border-hairline text-[9.5px] font-medium uppercase tracking-[0.2em] text-stone">
-          {formatStockStatus(product.stockStatus)}
-        </span>
+
+        {/* Top-left badges */}
+        <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5 z-10">
+          {discountPct > 0 && (
+            <span className="px-2.5 py-0.5 bg-charcoal text-ivory text-[10px] font-semibold uppercase tracking-[0.14em]">
+              -{discountPct}%
+            </span>
+          )}
+          <span className="px-2.5 py-0.5 bg-ivory/95 backdrop-blur-sm border border-hairline text-[9.5px] font-medium uppercase tracking-[0.18em] text-stone">
+            {formatStockStatus(product.stockStatus)}
+          </span>
+        </div>
+
+        {/* Top-right Wishlist button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleWishlist(product.slug);
+          }}
+          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-ivory/95 backdrop-blur-sm border border-hairline flex items-center justify-center text-ink hover:text-teak hover:scale-105 transition-all shadow-sm"
+        >
+          <Heart
+            className={`w-4 h-4 ${isWishlisted ? 'fill-teak text-teak' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+
+        {/* Bottom hover bar: Quick View & Add to Bag */}
+        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-charcoal/55 via-charcoal/20 to-transparent opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 flex items-center gap-2 z-10">
+          <button
+            type="button"
+            onClick={handleQuickView}
+            className="flex-1 py-2 px-3 bg-ivory text-ink text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-alabaster transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Quick View</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleAddToBag}
+            className="flex-1 py-2 px-3 bg-charcoal text-ivory text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-teak-dark transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            {justAdded ? (
+              <>
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Added</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add to Bag</span>
+              </>
+            )}
+          </button>
+        </div>
       </Link>
 
       <div className="p-6 flex-1 flex flex-col justify-between gap-5">
