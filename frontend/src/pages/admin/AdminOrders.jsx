@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { IndianRupee, Receipt, CheckCircle2, Clock } from 'lucide-react';
 import { formatDate, formatINR } from '../../utils/formatters';
+import { api } from '../../services/api';
 
 const STATUS_OPTIONS = ['paid', 'pending', 'delivered', 'refunded'];
 
@@ -8,11 +9,25 @@ export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {
-    try {
-      setOrders(JSON.parse(localStorage.getItem('nfi_orders_history') || '[]'));
-    } catch {
-      setOrders([]);
-    }
+    let active = true;
+    api.adminGetOrders()
+      .then((res) => {
+        if (active && res?.data?.orders) {
+          setOrders(res.data.orders);
+        }
+      })
+      .catch(() => {
+        try {
+          if (active) {
+            setOrders(JSON.parse(localStorage.getItem('nfi_orders_history') || '[]'));
+          }
+        } catch {
+          if (active) setOrders([]);
+        }
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const stats = useMemo(() => {
@@ -25,11 +40,14 @@ export default function AdminOrders() {
     return { totalRevenue, paidCount, pendingCount, avgOrder };
   }, [orders]);
 
-  const handleStatusChange = (orderId, nextStatus) => {
+  const handleStatusChange = async (orderId, nextStatus) => {
     const updated = orders.map((o) =>
       o.orderId === orderId ? { ...o, paymentStatus: nextStatus } : o
     );
     setOrders(updated);
+    try {
+      await api.adminUpdateOrderStatus(orderId, { paymentStatus: nextStatus });
+    } catch {}
     try {
       localStorage.setItem('nfi_orders_history', JSON.stringify(updated));
     } catch {}

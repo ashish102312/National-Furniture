@@ -210,4 +210,9 @@ export const api = {
   updateNotificationPreferences: (data) => request('/v1/notification-preferences', { method: 'PATCH', body: data }),
   adminGetCampaigns: () => request('/v1/admin/notifications/campaigns', { auth: true }),
   adminCreateCampaign: (data) => request('/v1/admin/notifications/campaigns', { method: 'POST', body: data, auth: true }),
+
+  // Orders & Revenue
+  createOrder: (data) => request('/orders', { method: 'POST', body: data }),
+  adminGetOrders: () => request('/admin/orders', { auth: true }),
+  adminUpdateOrderStatus: (orderId, data) => request(`/admin/orders/${orderId}`, { method: 'PATCH', body: data, auth: true }),
 };

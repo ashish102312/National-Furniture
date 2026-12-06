@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { api } from '../services/api';
 import {
   CreditCard,
   Smartphone,
@@ -147,6 +148,11 @@ export default function Checkout() {
       total,
       createdAt: new Date().toISOString(),
     };
+    try {
+      await api.createOrder(snapshot);
+    } catch {
+      // Fallback to localStorage below if offline
+    }
     try {
       const prevOrders = JSON.parse(localStorage.getItem('nfi_orders_history') || '[]');
       localStorage.setItem('nfi_orders_history', JSON.stringify([snapshot, ...prevOrders]));
