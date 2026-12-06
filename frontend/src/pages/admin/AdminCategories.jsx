@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, X, CheckCircle2, AlertCircle } from 'lucide-react';
 import { api } from '../../services/api';
+import { AdminTableRowsSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 const EMPTY_CATEGORY = {
   name: '',
@@ -205,11 +206,7 @@ export default function AdminCategories() {
           </thead>
           <tbody className="divide-y divide-hairline">
             {loading ? (
-              <tr>
-                <td colSpan={5} className="p-6 text-center text-stone">
-                  Loading categories...
-                </td>
-              </tr>
+              <AdminTableRowsSkeleton rows={5} cols={5} label="Loading categories" />
             ) : (
               categories.map((cat) => (
                 <tr key={cat._id}>

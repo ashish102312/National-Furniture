@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../services/api';
 import { formatDate } from '../../utils/formatters';
+import { AdminTableRowsSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 export default function AdminNewsletter() {
   const [subscribers, setSubscribers] = useState([]);
@@ -56,11 +57,7 @@ export default function AdminNewsletter() {
           </thead>
           <tbody className="divide-y divide-hairline">
             {loading ? (
-              <tr>
-                <td colSpan={5} className="p-6 text-center text-stone">
-                  Loading subscribers...
-                </td>
-              </tr>
+              <AdminTableRowsSkeleton rows={5} cols={5} label="Loading newsletter subscribers" />
             ) : subscribers.length === 0 ? (
               <tr>
                 <td colSpan={5} className="p-6 text-center text-stone">

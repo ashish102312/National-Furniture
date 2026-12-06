@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, X, CheckCircle2, AlertCircle } from 'lucide-react';
 import { api } from '../../services/api';
 import { formatINR } from '../../utils/formatters';
+import { AdminTableRowsSkeleton } from '../../components/skeletons/AdminSkeletons';
 
 const EMPTY_FORM = {
   name: '',
@@ -390,11 +391,7 @@ export default function AdminProducts() {
           </thead>
           <tbody className="divide-y divide-hairline">
             {loading ? (
-              <tr>
-                <td colSpan={5} className="p-6 text-center text-stone">
-                  Loading products...
-                </td>
-              </tr>
+              <AdminTableRowsSkeleton rows={6} cols={5} label="Loading products" />
             ) : (
               products.map((prod) => (
                 <tr key={prod._id} className="hover:bg-ivory/60">
