@@ -19,7 +19,8 @@ const app = express();
 app.use(helmet());
 
 const allowedOrigins = (
-  process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173'
+  process.env.CLIENT_ORIGIN ||
+  'http://localhost:5173,http://127.0.0.1:5173,https://vmit123.github.io'
 )
   .split(',')
   .map((o) => o.trim())
