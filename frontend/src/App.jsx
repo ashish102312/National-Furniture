@@ -24,6 +24,7 @@ import AdminProducts from './pages/admin/AdminProducts';
 import AdminCategories from './pages/admin/AdminCategories';
 import AdminEnquiries from './pages/admin/AdminEnquiries';
 import AdminNotifications from './pages/admin/AdminNotifications';
+import AdminSettings from './pages/admin/AdminSettings';
 import AdminNewsletter from './pages/admin/AdminNewsletter';
 import AdminOrders from './pages/admin/AdminOrders';
 
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="categories" element={<AdminCategories />} />
             <Route path="enquiries" element={<AdminEnquiries />} />
             <Route path="notifications" element={<AdminNotifications />} />
+            <Route path="settings" element={<AdminSettings />} />
             <Route path="newsletter" element={<AdminNewsletter />} />
             <Route path="orders" element={<AdminOrders />} />
           </Route>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Lock, AlertCircle, Loader2, ArrowLeft } from 'lucide-react';
+import { Lock, AlertCircle, Loader2, ArrowLeft, KeyRound, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { api } from '../../services/api';
 
 export default function AdminLogin() {
   const { admin, login } = useAuth();
@@ -10,6 +11,38 @@ export default function AdminLogin() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [recoveryKey, setRecoveryKey] = useState('');
+  const [newEmail, setNewEmail] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [recoverySuccess, setRecoverySuccess] = useState('');
+
+  const handleRecover = async (e) => {
+    e.preventDefault();
+    setError('');
+    setRecoverySuccess('');
+    setSubmitting(true);
+    try {
+      const res = await api.recoverAdminCredentials({
+        recoveryKey: recoveryKey.trim(),
+        newEmail: newEmail.trim() || undefined,
+        newPassword: newPassword || undefined,
+      });
+      setRecoverySuccess(res.message || 'Credentials updated. You can now sign in.');
+      if (res?.data?.email) setEmail(res.data.email);
+      setRecoveryKey('');
+      setNewPassword('');
+      setTimeout(() => {
+        setRecoveryMode(false);
+        setRecoverySuccess('');
+      }, 1500);
+    } catch (err) {
+      setError(err.message || 'Recovery failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (admin) {
     return <Navigate to="/admin" replace />;
@@ -77,7 +110,7 @@ export default function AdminLogin() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@nfiatelier.example"
+                placeholder="owner@nationalfurniture.in"
                 className="w-full bg-ivory border border-hairline px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-teak"
               />
             </div>
@@ -116,11 +149,79 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-hairline text-[11px] text-muted leading-relaxed">
-            Development demo credentials are configured via backend <code>.env</code> (default
-            seed: <code>admin@nfiatelier.example</code> / <code>ChangeMeStrong!2026</code>). Rotate
-            immediately before production deployment.
+          <div className="pt-4 border-t border-hairline flex items-center justify-between text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setRecoveryMode((v) => !v);
+                setError('');
+                setRecoverySuccess('');
+              }}
+              className="inline-flex items-center gap-1.5 text-teak hover:underline"
+            >
+              <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{recoveryMode ? 'Back to Sign In' : 'Forgot Email or Password?'}</span>
+            </button>
           </div>
+
+          {recoveryMode && (
+            <form onSubmit={handleRecover} className="pt-3 border-t border-hairline space-y-3">
+              <p className="text-xs text-stone">
+                Enter your Admin Recovery Key to reset your admin email or password.
+              </p>
+              {recoverySuccess && (
+                <div className="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>{recoverySuccess}</span>
+                </div>
+              )}
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-stone font-medium mb-1">
+                  Recovery Key *
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={recoveryKey}
+                  onChange={(e) => setRecoveryKey(e.target.value)}
+                  placeholder="Enter recovery key"
+                  className="w-full bg-ivory border border-hairline px-3 py-2 text-sm text-charcoal focus:outline-none focus:border-teak"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-stone font-medium mb-1">
+                  New Admin Email (optional)
+                </label>
+                <input
+                  type="email"
+                  value={newEmail}
+                  onChange={(e) => setNewEmail(e.target.value)}
+                  placeholder="new-admin@nationalfurniture.in"
+                  className="w-full bg-ivory border border-hairline px-3 py-2 text-sm text-charcoal focus:outline-none focus:border-teak"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] uppercase tracking-[0.14em] text-stone font-medium mb-1">
+                  New Password (min 8 chars)
+                </label>
+                <input
+                  type="password"
+                  minLength={8}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full bg-ivory border border-hairline px-3 py-2 text-sm text-charcoal focus:outline-none focus:border-teak"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full py-2.5 bg-teak-dark text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-charcoal disabled:opacity-60 transition-colors"
+              >
+                {submitting ? 'Recovering...' : 'Reset Admin Credentials'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </div>

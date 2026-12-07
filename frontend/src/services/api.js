@@ -224,4 +224,8 @@ export const api = {
   createOrder: (data) => request('/orders', { method: 'POST', body: data }),
   adminGetOrders: () => request('/admin/orders', { auth: true }),
   adminUpdateOrderStatus: (orderId, data) => request(`/admin/orders/${orderId}`, { method: 'PATCH', body: data, auth: true }),
+
+  // Admin Credentials & Recovery
+  updateAdminCredentials: (data) => request('/auth/credentials', { method: 'PATCH', body: data, auth: true }),
+  recoverAdminCredentials: (data) => request('/auth/recover', { method: 'POST', body: data }),
 };
