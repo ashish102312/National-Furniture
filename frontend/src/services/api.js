@@ -232,4 +232,7 @@ export const api = {
   // Razorpay Live Gateway
   createRazorpayOrder: (data) => request('/create-order', { method: 'POST', body: data }),
   verifyRazorpayPayment: (data) => request('/verify-payment', { method: 'POST', body: data }),
+
+  // Cloudinary Image Upload
+  adminUploadImage: (imageData) => request('/admin/upload', { method: 'POST', body: { imageData }, auth: true }),
 };

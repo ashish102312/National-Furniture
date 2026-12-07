@@ -9,6 +9,7 @@ import {
   productPayloadSchema,
 } from '../utils/validators.js';
 import { getOverview } from '../controllers/adminController.js';
+import { uploadProductImage } from '../controllers/uploadController.js';
 import {
   adminCreateProduct,
   adminDeleteProduct,
@@ -41,6 +42,7 @@ const router = Router();
 router.use(requireAdmin);
 
 router.get('/overview', getOverview);
+router.post('/upload', uploadProductImage);
 
 router.get('/products', adminGetProducts);
 router.post('/products', validateBody(productPayloadSchema), adminCreateProduct);

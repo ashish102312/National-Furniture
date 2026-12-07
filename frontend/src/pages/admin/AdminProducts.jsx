@@ -273,13 +273,40 @@ export default function AdminProducts() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs uppercase tracking-wider text-stone mb-1">
-                Primary Image URL
+                Primary Image URL (or Browse from Device)
               </label>
-              <input
-                className={inputClass}
-                value={form.imageUrl}
-                onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-              />
+              <div className="flex gap-2">
+                <input
+                  className={inputClass}
+                  value={form.imageUrl}
+                  onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                  placeholder="https://... or upload from device"
+                />
+                <label className="shrink-0 px-3 py-2 bg-charcoal text-ivory text-xs uppercase tracking-wider cursor-pointer hover:bg-teak-dark flex items-center">
+                  <span>Browse</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = async () => {
+                        try {
+                          const res = await api.adminUploadImage(reader.result);
+                          if (res?.data?.url) {
+                            setForm((prev) => ({ ...prev, imageUrl: res.data.url }));
+                          }
+                        } catch (err) {
+                          setError(err.message || 'Image upload failed.');
+                        }
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                  />
+                </label>
+              </div>
             </div>
             <div>
               <label className="block text-xs uppercase tracking-wider text-stone mb-1">
