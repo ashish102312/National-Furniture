@@ -23,7 +23,7 @@ export const FIXED_ADMIN = memAdmin;
 
 async function getOrSeedAdmin() {
   if (!isMongoConnected()) return memAdmin;
-  let admin = await Admin.findOne({ role: 'admin' });
+  let admin = await Admin.findOne({ role: 'admin' }).select('+passwordHash');
   if (!admin) {
     const email = (process.env.ADMIN_EMAIL || 'owner@nationalfurniture.in').trim().toLowerCase();
     const password = process.env.ADMIN_PASSWORD || 'NfiAtelier#2026!';
