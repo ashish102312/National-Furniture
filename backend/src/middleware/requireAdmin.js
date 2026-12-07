@@ -14,15 +14,15 @@ export async function requireAdmin(req, res, next) {
     const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
     const decoded = jwt.verify(token, secret);
 
-    if (decoded.sub !== FIXED_ADMIN.id || !decoded.sid || decoded.sid !== getActiveSessionId()) {
-      return sendError(res, 'Session expired or signed in on another device.', 401);
+    if (!decoded?.sub || !['admin', 'superadmin'].includes(decoded.role)) {
+      return sendError(res, 'Session expired or invalid admin token.', 401);
     }
 
     req.admin = {
-      id: FIXED_ADMIN.id,
-      name: FIXED_ADMIN.name,
-      email: FIXED_ADMIN.email,
-      role: FIXED_ADMIN.role,
+      id: decoded.sub,
+      name: decoded.name || FIXED_ADMIN.name,
+      email: decoded.email || FIXED_ADMIN.email,
+      role: decoded.role,
     };
 
     return next();
