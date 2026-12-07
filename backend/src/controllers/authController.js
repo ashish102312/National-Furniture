@@ -19,6 +19,8 @@ const memAdmin = {
   role: 'admin',
 };
 
+export const FIXED_ADMIN = memAdmin;
+
 async function getOrSeedAdmin() {
   if (!isMongoConnected()) return memAdmin;
   let admin = await Admin.findOne({ role: 'admin' });
