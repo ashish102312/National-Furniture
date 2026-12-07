@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { isMongoConnected } from '../config/db.js';
 import Notification from '../models/Notification.js';
@@ -64,6 +65,7 @@ function sanitizeInternalLink(link = '/furniture') {
 }
 
 export async function createEventNotification({
+  recipientKey = 'public',
   type,
   category = 'transactional',
   title,
@@ -78,7 +80,7 @@ export async function createEventNotification({
       if (existing) return existing;
     }
     return Notification.create({
-      recipientKey: 'public',
+      recipientKey,
       type,
       category,
       title,
@@ -93,7 +95,7 @@ export async function createEventNotification({
   }
   const created = {
     _id: `notif-${crypto.randomBytes(6).toString('hex')}`,
-    recipientKey: 'public',
+    recipientKey,
     type,
     category,
     title,
@@ -108,8 +110,23 @@ export async function createEventNotification({
   return created;
 }
 
-export async function getNotifications(_req, res, next) {
+function isAdminRequest(req) {
   try {
+    const authHeader = req.headers?.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    if (!token) return false;
+    const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
+    const decoded = jwt.verify(token, secret);
+    return Boolean(decoded?.sub && ['admin', 'superadmin'].includes(decoded.role));
+  } catch {
+    return false;
+  }
+}
+
+export async function getNotifications(req, res, next) {
+  try {
+    const includeAdmin = isAdminRequest(req);
+    const allowedKeys = includeAdmin ? ['public', 'admin'] : ['public'];
     let items = [];
     if (isMongoConnected()) {
       const count = await Notification.countDocuments();
@@ -119,12 +136,14 @@ export async function getNotifications(_req, res, next) {
           { ordered: false }
         ).catch(() => {});
       }
-      items = await Notification.find({ recipientKey: 'public' })
+      items = await Notification.find({ recipientKey: { $in: allowedKeys } })
         .sort({ createdAt: -1 })
         .limit(20)
         .lean();
     } else {
-      items = memStore.notifications.slice(0, 20);
+      items = memStore.notifications
+        .filter((n) => allowedKeys.includes(n.recipientKey || 'public'))
+        .slice(0, 20);
     }
 
     const unreadCount = items.filter((n) => !n.read).length;

@@ -34,6 +34,7 @@ export async function createOrder(req, res, next) {
 
     try {
       await createEventNotification({
+        recipientKey: 'admin',
         type: 'order.placed',
         category: 'order_updates',
         title: `New Order ${docData.orderId}`,

@@ -211,10 +211,12 @@ export const api = {
   // Notification System (/api/v1)
   getNotifications: (params = {}) => {
     const qs = new URLSearchParams(params).toString();
-    return request(`/v1/notifications${qs ? `?${qs}` : ''}`);
+    return request(`/v1/notifications${qs ? `?${qs}` : ''}`, { auth: Boolean(getAuthToken()) });
   },
-  markNotificationRead: (id) => request(`/v1/notifications/${id}/read`, { method: 'PATCH' }),
-  markAllNotificationsRead: () => request('/v1/notifications/read-all', { method: 'PATCH' }),
+  markNotificationRead: (id) =>
+    request(`/v1/notifications/${id}/read`, { method: 'PATCH', auth: Boolean(getAuthToken()) }),
+  markAllNotificationsRead: () =>
+    request('/v1/notifications/read-all', { method: 'PATCH', auth: Boolean(getAuthToken()) }),
   getNotificationPreferences: () => request('/v1/notification-preferences'),
   updateNotificationPreferences: (data) => request('/v1/notification-preferences', { method: 'PATCH', body: data }),
   adminGetCampaigns: () => request('/v1/admin/notifications/campaigns', { auth: true }),

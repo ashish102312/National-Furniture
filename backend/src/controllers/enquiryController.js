@@ -7,11 +7,12 @@ export async function submitEnquiry(req, res, next) {
     const created = await createEnquiry(req.validatedBody);
     try {
       await createEventNotification({
+        recipientKey: 'admin',
         type: 'enquiry.received',
         category: 'transactional',
         title: 'Consultation Request Received',
-        body: `Thank you, ${created.fullName}. Your ${created.interest} consultation request has been received.`,
-        link: '/design-services#consultation',
+        body: `New consultation request from ${created.fullName} for ${created.interest}.`,
+        link: '/admin/enquiries',
         idempotencyKey: `enquiry:${created._id}`,
       });
     } catch {
