@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { api } from '../services/api';
+import { FALLBACK_COLLECTIONS } from '../data/fallbackData';
 import EditorialImage from '../components/EditorialImage';
 import CollectionCardSkeleton from '../components/skeletons/CollectionCardSkeleton';
 import { SkeletonRegion } from '../components/skeletons/SkeletonBlock';
@@ -13,8 +14,11 @@ export default function Collections() {
   useEffect(() => {
     api
       .getCollections()
-      .then((res) => setCollections(res.data || []))
-      .catch(() => {})
+      .then((res) => {
+        const list = Array.isArray(res?.data) && res.data.length > 0 ? res.data : FALLBACK_COLLECTIONS;
+        setCollections(list);
+      })
+      .catch(() => setCollections(FALLBACK_COLLECTIONS))
       .finally(() => setLoading(false));
   }, []);
 
