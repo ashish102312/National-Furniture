@@ -16,6 +16,7 @@ const EMPTY_FORM = {
   imageUrl: '',
   materials: '',
   dimensions: '',
+  extraImages: [],
   finishOptions: '',
   stockStatus: 'made-to-order',
   leadTime: '4–6 weeks bespoke crafting',
@@ -72,6 +73,7 @@ export default function AdminProducts() {
       price: prod.price ?? '',
       compareAtPrice: prod.compareAtPrice ?? '',
       imageUrl: prod.images?.[0]?.url || '',
+      extraImages: (prod.images || []).slice(1).map((img) => img.url).filter(Boolean),
       materials: (prod.materials || []).join(', '),
       dimensions: prod.dimensions || '',
       finishOptions: (prod.finishOptions || []).join(', '),
@@ -98,7 +100,12 @@ export default function AdminProducts() {
       description: form.description,
       price: form.price === '' ? null : Number(form.price),
       compareAtPrice: form.compareAtPrice === '' ? null : Number(form.compareAtPrice),
-      images: form.imageUrl ? [{ url: form.imageUrl, alt: form.name, isPrimary: true }] : [],
+      images: [
+        ...(form.imageUrl ? [{ url: form.imageUrl, alt: form.name, isPrimary: true }] : []),
+        ...(form.extraImages || [])
+          .filter(Boolean)
+          .map((url, idx) => ({ url, alt: `${form.name} view ${idx + 2}`, isPrimary: false })),
+      ],
       materials: form.materials
         .split(',')
         .map((s) => s.trim())
@@ -307,6 +314,79 @@ export default function AdminProducts() {
                   />
                 </label>
               </div>
+            </div>
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-stone mb-1">
+                Additional Angle / View Images
+              </label>
+              <div className="flex gap-2 mb-2">
+                <label className="px-3 py-2 bg-ivory border border-hairline text-xs uppercase tracking-wider text-charcoal cursor-pointer hover:border-teak flex items-center">
+                  <span>+ Upload Angle from Device</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files || []);
+                      files.forEach((file) => {
+                        const reader = new FileReader();
+                        reader.onload = async () => {
+                          try {
+                            const res = await api.adminUploadImage(reader.result);
+                            if (res?.data?.url) {
+                              setForm((prev) => ({
+                                ...prev,
+                                extraImages: [...(prev.extraImages || []), res.data.url],
+                              }));
+                            }
+                          } catch (err) {
+                            setFeedback({ type: 'error', message: err.message || 'Angle upload failed.' });
+                          }
+                        };
+                        reader.readAsDataURL(file);
+                      });
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = window.prompt('Paste angle image URL:');
+                    if (url && url.trim()) {
+                      setForm((prev) => ({
+                        ...prev,
+                        extraImages: [...(prev.extraImages || []), url.trim()],
+                      }));
+                    }
+                  }}
+                  className="px-3 py-2 bg-ivory border border-hairline text-xs uppercase tracking-wider text-charcoal hover:border-teak"
+                >
+                  + Add URL
+                </button>
+              </div>
+              {form.extraImages?.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {form.extraImages.map((url, idx) => (
+                    <div key={`${url}-${idx}`} className="relative w-14 h-14 border border-hairline bg-ivory overflow-hidden">
+                      <img src={url} alt={`Angle ${idx + 2}`} className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm((prev) => ({
+                            ...prev,
+                            extraImages: prev.extraImages.filter((_, i) => i !== idx),
+                          }))
+                        }
+                        aria-label="Remove angle"
+                        className="absolute top-0 right-0 bg-charcoal/80 text-ivory text-[10px] px-1 leading-tight"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div>
               <label className="block text-xs uppercase tracking-wider text-stone mb-1">
