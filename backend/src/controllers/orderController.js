@@ -94,3 +94,42 @@ export async function adminUpdateOrderStatus(req, res, next) {
     return next(err);
   }
 }
+
+export async function trackOrder(req, res, next) {
+  try {
+    const orderId = String(req.query.orderId || '').trim();
+    const contact = String(req.query.contact || '').trim().toLowerCase();
+    if (!orderId || !contact) {
+      return sendError(res, 'Order ID and phone or email are required.', 400);
+    }
+
+    let order;
+    if (isMongoConnected()) {
+      order = await Order.findOne({ orderId }).lean();
+    } else {
+      order = memOrders.find((o) => o.orderId === orderId);
+    }
+
+    if (!order) {
+      return sendError(res, 'Order not found. Please check your Order ID.', 404);
+    }
+
+    const phoneMatch = String(order.customer?.phone || '').trim().toLowerCase() === contact;
+    const emailMatch = String(order.customer?.email || '').trim().toLowerCase() === contact;
+    if (!phoneMatch && !emailMatch) {
+      return sendError(res, 'Contact details do not match this order.', 403);
+    }
+
+    return sendSuccess(res, {
+      orderId: order.orderId,
+      paymentStatus: order.paymentStatus,
+      paymentMethod: order.paymentMethod,
+      total: order.total,
+      items: order.items,
+      createdAt: order.createdAt,
+      customerName: order.customer?.fullName,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}

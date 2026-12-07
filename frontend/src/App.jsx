@@ -16,6 +16,8 @@ import ArticleDetails from './pages/ArticleDetails';
 import OurStory from './pages/OurStory';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
+import PolicyPage from './pages/PolicyPage';
+import TrackOrder from './pages/TrackOrder';
 import NotFound from './pages/NotFound';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -25,6 +27,7 @@ import AdminCategories from './pages/admin/AdminCategories';
 import AdminEnquiries from './pages/admin/AdminEnquiries';
 import AdminNotifications from './pages/admin/AdminNotifications';
 import AdminSettings from './pages/admin/AdminSettings';
+import AdminCoupons from './pages/admin/AdminCoupons';
 import AdminNewsletter from './pages/admin/AdminNewsletter';
 import AdminOrders from './pages/admin/AdminOrders';
 
@@ -61,6 +64,7 @@ export default function App() {
             <Route path="enquiries" element={<AdminEnquiries />} />
             <Route path="notifications" element={<AdminNotifications />} />
             <Route path="settings" element={<AdminSettings />} />
+            <Route path="coupons" element={<AdminCoupons />} />
             <Route path="newsletter" element={<AdminNewsletter />} />
             <Route path="orders" element={<AdminOrders />} />
           </Route>
@@ -86,6 +90,10 @@ export default function App() {
                   <Route path="/our-story" element={<OurStory />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/terms" element={<PolicyPage type="terms" />} />
+                  <Route path="/refund-policy" element={<PolicyPage type="refund" />} />
+                  <Route path="/shipping-policy" element={<PolicyPage type="shipping" />} />
+                  <Route path="/track-order" element={<TrackOrder />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Layout>

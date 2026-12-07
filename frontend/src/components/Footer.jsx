@@ -15,7 +15,11 @@ const PATRON_CARE_LINKS = [
   { label: 'Our Heritage', to: '/our-story' },
   { label: 'Flagship Experience Studio', to: '/contact' },
   { label: 'Custom Dimension Enquiries', to: '/contact#enquiry' },
+  { label: 'Track Your Order', to: '/track-order' },
   { label: 'Privacy & DPDP Compliance', to: '/privacy' },
+  { label: 'Terms & Conditions', to: '/terms' },
+  { label: 'Refund & Cancellation Policy', to: '/refund-policy' },
+  { label: 'Shipping & Delivery', to: '/shipping-policy' },
   { label: 'Atelier Admin Login', to: '/admin/login' },
 ];
 

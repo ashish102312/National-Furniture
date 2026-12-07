@@ -7,6 +7,7 @@ import {
   Mail,
   Bell,
   Settings,
+  Ticket,
   IndianRupee,
   LogOut,
   ExternalLink,
@@ -22,6 +23,7 @@ const ADMIN_NAV = [
   { label: 'Enquiries', to: '/admin/enquiries', icon: MessageSquare },
   { label: 'Newsletter', to: '/admin/newsletter', icon: Mail },
   { label: 'Notifications', to: '/admin/notifications', icon: Bell },
+  { label: 'Coupons', to: '/admin/coupons', icon: Ticket },
   { label: 'Security', to: '/admin/settings', icon: Settings },
 ];
 

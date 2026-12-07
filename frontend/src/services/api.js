@@ -235,4 +235,15 @@ export const api = {
 
   // Cloudinary Image Upload
   adminUploadImage: (imageData) => request('/admin/upload', { method: 'POST', body: { imageData }, auth: true }),
+
+  // Order Tracking, Reviews & Coupons
+  trackOrder: (orderId, contact) =>
+    request(`/orders/track?orderId=${encodeURIComponent(orderId)}&contact=${encodeURIComponent(contact)}`),
+  getProductReviews: (slug) => request(`/products/${encodeURIComponent(slug)}/reviews`),
+  createProductReview: (slug, data) =>
+    request(`/products/${encodeURIComponent(slug)}/reviews`, { method: 'POST', body: data }),
+  validateCoupon: (code, subtotal) => request('/coupons/validate', { method: 'POST', body: { code, subtotal } }),
+  adminGetCoupons: () => request('/admin/coupons', { auth: true }),
+  adminCreateCoupon: (data) => request('/admin/coupons', { method: 'POST', body: data, auth: true }),
+  adminToggleCoupon: (id, active) => request(`/admin/coupons/${id}`, { method: 'PATCH', body: { active }, auth: true }),
 };

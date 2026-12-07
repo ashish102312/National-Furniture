@@ -16,6 +16,8 @@ import adminRoutes from './routes/adminRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import razorpayRoutes from './routes/razorpayRoutes.js';
+import reviewRoutes from './routes/reviewRoutes.js';
+import couponRoutes from './routes/couponRoutes.js';
 import { razorpayWebhook } from './controllers/razorpayController.js';
 
 const app = express();
@@ -78,6 +80,8 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/v1', notificationRoutes);
 app.use('/api', orderRoutes);
 app.use('/api', razorpayRoutes);
+app.use('/api', reviewRoutes);
+app.use('/api', couponRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
