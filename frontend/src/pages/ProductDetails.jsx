@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import ProductReviews from '../components/ProductReviews';
 import {
   ArrowLeft,
   Ruler,
@@ -571,6 +572,10 @@ export default function ProductDetails() {
           </div>
         </div>
       )}
+
+      <div className="wrap pb-16">
+        <ProductReviews slug={product.slug} />
+      </div>
     </div>
   );
 }
