@@ -95,12 +95,12 @@ export async function logout(_req, res) {
 
 export async function updateCredentials(req, res, next) {
   try {
-    const { currentPassword, newEmail, newPassword } = req.body || {};
+    const { currentPassword, newName, newEmail, newPassword } = req.body || {};
     if (!currentPassword) {
       return sendError(res, 'Current password is required.', 400);
     }
-    if (!newEmail && !newPassword) {
-      return sendError(res, 'Provide a new email or a new password.', 400);
+    if (!newName && !newEmail && !newPassword) {
+      return sendError(res, 'Provide a new name, email, or password.', 400);
     }
     if (newPassword && String(newPassword).length < 8) {
       return sendError(res, 'New password must be at least 8 characters.', 400);
@@ -112,6 +112,9 @@ export async function updateCredentials(req, res, next) {
       return sendError(res, 'Current password is incorrect.', 401);
     }
 
+    if (newName) {
+      admin.name = String(newName).trim();
+    }
     if (newEmail) {
       admin.email = String(newEmail).trim().toLowerCase();
     }
@@ -158,6 +161,9 @@ export async function recoverCredentials(req, res, next) {
     }
 
     const admin = await getOrSeedAdmin();
+    if (newName) {
+      admin.name = String(newName).trim();
+    }
     if (newEmail) {
       admin.email = String(newEmail).trim().toLowerCase();
     }

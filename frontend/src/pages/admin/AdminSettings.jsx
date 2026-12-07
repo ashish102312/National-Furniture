@@ -1,14 +1,18 @@
 import { useState } from 'react';
-import { ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 
 export default function AdminSettings() {
   const { admin } = useAuth();
   const [currentPassword, setCurrentPassword] = useState('');
+  const [newName, setNewName] = useState(admin?.name || '');
   const [newEmail, setNewEmail] = useState(admin?.email || '');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showCurrent, setShowCurrent] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
 
@@ -25,6 +29,7 @@ export default function AdminSettings() {
     try {
       const res = await api.updateAdminCredentials({
         currentPassword,
+        newName: newName.trim() || undefined,
         newEmail: newEmail.trim() || undefined,
         newPassword: newPassword || undefined,
       });
@@ -50,7 +55,7 @@ export default function AdminSettings() {
           Admin Credentials &amp; Security
         </h2>
         <p className="text-sm text-mute mt-1">
-          Update your admin sign-in email (username) or password anytime.
+          Update your admin display name, sign-in email (username), or password anytime.
         </p>
       </div>
 
@@ -64,27 +69,51 @@ export default function AdminSettings() {
           <label className="block text-xs uppercase tracking-wider text-mute mb-1">
             Current Password *
           </label>
-          <input
-            type="password"
-            required
-            value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
-            placeholder="Enter current password"
-            className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
-          />
+          <div className="relative">
+            <input
+              type={showCurrent ? 'text' : 'password'}
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Enter current password"
+              className="w-full rounded-lg bg-ivory border border-line px-3 py-2 pr-10 text-sm text-ink focus:outline-none focus:border-teak"
+            />
+            <button
+              type="button"
+              onClick={() => setShowCurrent((v) => !v)}
+              aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-mute hover:text-ink"
+            >
+              {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
-        <div>
-          <label className="block text-xs uppercase tracking-wider text-mute mb-1">
-            Admin Email (Username)
-          </label>
-          <input
-            type="email"
-            value={newEmail}
-            onChange={(e) => setNewEmail(e.target.value)}
-            placeholder="owner@nationalfurniture.in"
-            className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
-          />
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-mute mb-1">
+              Admin Display Name
+            </label>
+            <input
+              type="text"
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              placeholder="NFI Atelier Admin"
+              className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
+            />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-mute mb-1">
+              Admin Email (Login Username)
+            </label>
+            <input
+              type="email"
+              value={newEmail}
+              onChange={(e) => setNewEmail(e.target.value)}
+              placeholder="owner@nationalfurniture.in"
+              className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
+            />
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
@@ -92,27 +121,47 @@ export default function AdminSettings() {
             <label className="block text-xs uppercase tracking-wider text-mute mb-1">
               New Password (optional, min 8 chars)
             </label>
-            <input
-              type="password"
-              minLength={8}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Leave blank to keep current"
-              className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
-            />
+            <div className="relative">
+              <input
+                type={showNew ? 'text' : 'password'}
+                minLength={8}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Leave blank to keep current"
+                className="w-full rounded-lg bg-ivory border border-line px-3 py-2 pr-10 text-sm text-ink focus:outline-none focus:border-teak"
+              />
+              <button
+                type="button"
+                onClick={() => setShowNew((v) => !v)}
+                aria-label={showNew ? 'Hide new password' : 'Show new password'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-mute hover:text-ink"
+              >
+                {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
           <div>
             <label className="block text-xs uppercase tracking-wider text-mute mb-1">
               Confirm New Password
             </label>
-            <input
-              type="password"
-              minLength={8}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Repeat new password"
-              className="w-full rounded-lg bg-ivory border border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-teak"
-            />
+            <div className="relative">
+              <input
+                type={showConfirm ? 'text' : 'password'}
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repeat new password"
+                className="w-full rounded-lg bg-ivory border border-line px-3 py-2 pr-10 text-sm text-ink focus:outline-none focus:border-teak"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((v) => !v)}
+                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-mute hover:text-ink"
+              >
+                {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
         </div>
 
