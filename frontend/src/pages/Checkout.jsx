@@ -172,9 +172,71 @@ export default function Checkout() {
     setError('');
     if (paymentMethod === 'cod') {
       await finalizeOrder();
-    } else {
-      setRazorpayOpen(true);
+      return;
     }
+
+    if (typeof window !== 'undefined' && window.Razorpay) {
+      try {
+        const rzpOrder = await api.createRazorpayOrder({ items });
+        if (rzpOrder?.id && rzpOrder?.key_id) {
+          const snapshot = {
+            orderId: rzpOrder.id,
+            customer: { ...form },
+            paymentMethod,
+            items: [...items],
+            subtotal: rzpOrder.subtotal ?? subtotal,
+            discount: rzpOrder.discount ?? discount,
+            total: rzpOrder.total ?? total,
+            createdAt: new Date().toISOString(),
+          };
+          const options = {
+            key: rzpOrder.key_id,
+            amount: rzpOrder.amount,
+            currency: rzpOrder.currency || 'INR',
+            name: 'National Furniture & Interiors',
+            description: 'Bespoke Furniture Order',
+            order_id: rzpOrder.id,
+            prefill: {
+              name: form.fullName,
+              email: form.email || '',
+              contact: form.phone,
+            },
+            theme: { color: '#7c5c3e' },
+            handler: async (response) => {
+              try {
+                const verify = await api.verifyRazorpayPayment({
+                  ...response,
+                  orderSnapshot: snapshot,
+                });
+                if (verify?.success) {
+                  const paidOrder = {
+                    ...snapshot,
+                    paymentId: response.razorpay_payment_id,
+                    paymentStatus: 'paid',
+                  };
+                  setOrder(paidOrder);
+                  clearCart();
+                } else {
+                  setError('Payment verification failed. Please contact support.');
+                }
+              } catch (err) {
+                setError(err.message || 'Payment verification failed.');
+              }
+            },
+          };
+          const rzp = new window.Razorpay(options);
+          rzp.on('payment.failed', (resp) => {
+            setError(`Payment failed: ${resp?.error?.description || 'Please try again.'}`);
+          });
+          rzp.open();
+          return;
+        }
+      } catch {
+        // If Razorpay keys are not yet configured on server, fall back to demo modal
+      }
+    }
+
+    setRazorpayOpen(true);
   };
 
   if (order) {

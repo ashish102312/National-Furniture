@@ -228,4 +228,8 @@ export const api = {
   // Admin Credentials & Recovery
   updateAdminCredentials: (data) => request('/auth/credentials', { method: 'PATCH', body: data, auth: true }),
   recoverAdminCredentials: (data) => request('/auth/recover', { method: 'POST', body: data }),
+
+  // Razorpay Live Gateway
+  createRazorpayOrder: (data) => request('/create-order', { method: 'POST', body: data }),
+  verifyRazorpayPayment: (data) => request('/verify-payment', { method: 'POST', body: data }),
 };

@@ -15,6 +15,8 @@ import newsletterRoutes from './routes/newsletterRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
+import razorpayRoutes from './routes/razorpayRoutes.js';
+import { razorpayWebhook } from './controllers/razorpayController.js';
 
 const app = express();
 
@@ -39,6 +41,9 @@ app.use(
     credentials: true,
   })
 );
+
+// Razorpay webhook requires raw body BEFORE express.json()
+app.post('/api/razorpay-webhook', express.raw({ type: 'application/json' }), razorpayWebhook);
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -72,6 +77,7 @@ app.use('/api/newsletter', newsletterRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/v1', notificationRoutes);
 app.use('/api', orderRoutes);
+app.use('/api', razorpayRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
