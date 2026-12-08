@@ -156,7 +156,7 @@ export default function Checkout() {
     try {
       const prevOrders = JSON.parse(localStorage.getItem('nfi_orders_history') || '[]');
       localStorage.setItem('nfi_orders_history', JSON.stringify([snapshot, ...prevOrders]));
-    } catch {}
+    } catch { }
     setOrder(snapshot);
     clearCart();
     setRazorpayOpen(false);
@@ -262,7 +262,7 @@ export default function Checkout() {
             </p>
             <p>
               <span className="text-mute">Payment Mode:</span>{' '}
-              <strong className="text-ink uppercase">{order.paymentMethod}</strong> (Demo Razorpay Gateway)
+              <strong className="text-ink uppercase">{order.paymentMethod}</strong> (Payment is successfull)
             </p>
             <p>
               <span className="text-mute">Delivery Address:</span> {order.customer.address},{' '}
@@ -439,9 +439,8 @@ export default function Checkout() {
                   return (
                     <label
                       key={m.id}
-                      className={`flex items-center gap-3 p-4 border cursor-pointer transition-colors ${
-                        active ? 'border-teak bg-ivory' : 'border-line hover:border-ink/40'
-                      }`}
+                      className={`flex items-center gap-3 p-4 border cursor-pointer transition-colors ${active ? 'border-teak bg-ivory' : 'border-line hover:border-ink/40'
+                        }`}
                     >
                       <input
                         type="radio"
