@@ -91,7 +91,7 @@ export default function UserAuthModal() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Ashish Bhardwaj"
+                placeholder="e.g., Your Name"
                 className="w-full bg-ivory border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-teak"
               />
             </div>
