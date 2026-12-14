@@ -242,6 +242,7 @@ export const api = {
     request('/users/me', {
       headers: { Authorization: `Bearer ${token}` },
     }),
+  getMyEnquiries: (email) => request(`/enquiries/mine?email=${encodeURIComponent(email)}`),
   verifyRazorpayPayment: (data) => request('/verify-payment', { method: 'POST', body: data }),
 
   // Cloudinary Image Upload
