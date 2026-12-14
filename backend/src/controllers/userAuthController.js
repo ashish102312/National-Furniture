@@ -1,10 +1,12 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { OAuth2Client } from 'google-auth-library';
 import User from '../models/User.js';
 import { isMongoConnected } from '../config/db.js';
 import { sendError, sendSuccess } from '../utils/apiResponse.js';
 
 const memUsers = new Map();
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 function issueUserToken(user) {
   const secret = process.env.JWT_SECRET || 'dev_only_fallback_secret_change_in_production';
@@ -14,6 +16,8 @@ function issueUserToken(user) {
       sub: String(user._id || user.id),
       email: user.email,
       name: user.name,
+      picture: user.picture || '',
+      provider: user.provider || 'local',
       role: 'customer',
     },
     secret,
@@ -77,7 +81,7 @@ export async function loginUser(req, res, next) {
       user = await User.findOne({ email }).select('+passwordHash');
     }
 
-    if (!user) {
+    if (!user || !user.passwordHash) {
       return sendError(res, 'Invalid email or password.', 401);
     }
 
@@ -110,9 +114,118 @@ export async function getUserMe(req, res) {
       return sendError(res, 'Invalid user session.', 401);
     }
     return sendSuccess(res, {
-      user: { id: decoded.sub, name: decoded.name, email: decoded.email },
+      user: {
+        id: decoded.sub,
+        name: decoded.name,
+        email: decoded.email,
+        picture: decoded.picture || '',
+        provider: decoded.provider || 'local',
+      },
     });
   } catch {
     return sendError(res, 'Invalid or expired session.', 401);
+  }
+}
+
+export async function googleAuth(req, res, next) {
+  try {
+    const credential = String(req.body?.credential || '');
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+
+    if (!credential) {
+      return sendError(res, 'Google credential is required.', 400);
+    }
+    if (!clientId) {
+      return sendError(res, 'Google OAuth is not configured on the server.', 500);
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: clientId,
+    });
+    const payload = ticket.getPayload();
+    if (!payload || !payload.sub || !payload.email) {
+      return sendError(res, 'Invalid Google token payload.', 401);
+    }
+    if (!payload.email_verified) {
+      return sendError(res, 'Google email is not verified.', 401);
+    }
+
+    const googleId = payload.sub;
+    const email = payload.email.trim().toLowerCase();
+    const name = payload.name || email.split('@')[0];
+    const picture = payload.picture || '';
+
+    if (!isMongoConnected()) {
+      let user = memUsers.get(email);
+      if (!user) {
+        user = {
+          id: `google-${googleId}`,
+          googleId,
+          name,
+          email,
+          picture,
+          emailVerified: true,
+          provider: 'google',
+        };
+        memUsers.set(email, user);
+      }
+      const token = issueUserToken(user);
+      return sendSuccess(
+        res,
+        {
+          token,
+          user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            picture: user.picture || '',
+            provider: user.provider,
+          },
+        },
+        'Signed in with Google.'
+      );
+    }
+
+    let user = await User.findOne({ googleId });
+    if (!user) {
+      user = await User.findOne({ email });
+      if (user) {
+        user.googleId = googleId;
+        user.emailVerified = true;
+        if (!user.picture && picture) user.picture = picture;
+        await user.save();
+      } else {
+        user = await User.create({
+          name,
+          email,
+          googleId,
+          picture,
+          emailVerified: true,
+          provider: 'google',
+        });
+      }
+    } else if (picture && user.picture !== picture) {
+      user.picture = picture;
+      await user.save();
+    }
+
+    const token = issueUserToken(user);
+    return sendSuccess(
+      res,
+      {
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          picture: user.picture || '',
+          provider: user.provider,
+        },
+      },
+      'Signed in with Google.'
+    );
+  } catch (err) {
+    return next(err);
   }
 }
