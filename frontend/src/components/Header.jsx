@@ -378,6 +378,13 @@ export default function Header() {
                         <p className="text-xs font-semibold text-ink truncate">{user.name}</p>
                         <p className="text-[11px] text-mute truncate">{user.email}</p>
                       </div>
+                      <Link
+                        to="/account"
+                        onClick={() => setOpenUtility(null)}
+                        className="block px-4 py-2.5 text-sm font-medium text-ink hover:bg-ivory hover:text-teak transition-colors"
+                      >
+                        My Account
+                      </Link>
                       <button
                         type="button"
                         onClick={() => {

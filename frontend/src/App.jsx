@@ -20,6 +20,7 @@ import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import PolicyPage from './pages/PolicyPage';
 import TrackOrder from './pages/TrackOrder';
+import UserDashboard from './pages/UserDashboard';
 import NotFound from './pages/NotFound';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -98,6 +99,7 @@ export default function App() {
                   <Route path="/refund-policy" element={<PolicyPage type="refund" />} />
                   <Route path="/shipping-policy" element={<PolicyPage type="shipping" />} />
                   <Route path="/track-order" element={<TrackOrder />} />
+                  <Route path="/account" element={<UserDashboard />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Layout>
