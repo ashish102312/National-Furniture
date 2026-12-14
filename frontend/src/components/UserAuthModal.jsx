@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import { X, Lock, UserPlus, LogIn } from 'lucide-react';
+import { GoogleLogin } from '@react-oauth/google';
 import { useUserAuth } from '../context/UserAuthContext';
 
 export default function UserAuthModal() {
-  const { authModalOpen, authModalMode, setAuthModalMode, closeAuthModal, login, register } =
-    useUserAuth();
+  const {
+    authModalOpen,
+    authModalMode,
+    setAuthModalMode,
+    closeAuthModal,
+    login,
+    register,
+    loginWithGoogle,
+  } = useUserAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -132,6 +140,33 @@ export default function UserAuthModal() {
                   : 'Sign In & Continue'}
             </span>
           </button>
+
+          <div className="pt-3 space-y-3">
+            <div className="relative flex items-center justify-center">
+              <span className="h-px flex-1 bg-line" />
+              <span className="px-3 text-[10px] uppercase tracking-[0.16em] text-mute">or</span>
+              <span className="h-px flex-1 bg-line" />
+            </div>
+            <div className="flex justify-center">
+              <GoogleLogin
+                onSuccess={async (credRes) => {
+                  setError('');
+                  setSubmitting(true);
+                  try {
+                    await loginWithGoogle(credRes.credential);
+                  } catch (err) {
+                    setError(err.message || 'Google sign-in failed.');
+                  } finally {
+                    setSubmitting(false);
+                  }
+                }}
+                onError={() => setError('Google sign-in was cancelled or failed.')}
+                text={isRegister ? 'signup_with' : 'signin_with'}
+                shape="rectangular"
+                width="360"
+              />
+            </div>
+          </div>
 
           <div className="pt-2 border-t border-line text-center text-xs text-mute">
             {isRegister ? (
