@@ -67,6 +67,15 @@ export function UserAuthProvider({ children }) {
     [completeAuth]
   );
 
+  const loginWithGoogle = useCallback(
+    async (credential) => {
+      const res = await api.userGoogleAuth(credential);
+      completeAuth(res.data.token, res.data.user);
+      return res.data.user;
+    },
+    [completeAuth]
+  );
+
   const logout = useCallback(() => {
     localStorage.removeItem(USER_TOKEN_KEY);
     setUser(null);
@@ -84,6 +93,7 @@ export function UserAuthProvider({ children }) {
         closeAuthModal,
         login,
         register,
+        loginWithGoogle,
         logout,
       }}
     >
