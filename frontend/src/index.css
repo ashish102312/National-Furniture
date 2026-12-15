@@ -11,11 +11,16 @@
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
     background-color: #F7F3EA;
     color: #26231F;
     font-feature-settings: 'kern' 1, 'liga' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   body {
