@@ -321,7 +321,7 @@ export default function Header() {
             })}
           </nav>
 
-          <div ref={utilityRef} className="flex items-center gap-4">
+          <div ref={utilityRef} className="flex items-center gap-1.5 sm:gap-4 shrink-0">
             {/* Search */}
             <div className="relative">
               <button
